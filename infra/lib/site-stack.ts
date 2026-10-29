@@ -29,8 +29,7 @@ export interface SiteStackProps extends StackProps {
  *   starts an Amplify build.
  * - Amplify app: builds the Next.js site from GitHub and serves it (SSR).
  *
- * Secrets are created empty or referenced by name; their values are set by hand
- * after the first deploy, never committed.
+ * Secrets are referenced by name; they are created by hand, never committed.
  */
 export class SiteStack extends Stack {
   constructor(scope: Construct, id: string, props: SiteStackProps) {
@@ -46,11 +45,10 @@ export class SiteStack extends Stack {
       removalPolicy: RemovalPolicy.RETAIN,
     });
 
-    const tvfyKey = new secretsmanager.Secret(this, "TvfyApiKey", {
-      secretName: "political-tracker/tvfy-api-key",
-      description: "They Vote For You API key (plain text). Set the value after the first deploy.",
-    });
-    // A GitHub token with read access to the repository, created by hand before deploying (see infra/README.md).
+    // Both secrets are created by hand as plain text (see infra/README.md), so their values never pass through code.
+    const tvfyKeyName = "political-tracker/tvfy-api-key";
+    const tvfyKey = secretsmanager.Secret.fromSecretNameV2(this, "TvfyApiKey", tvfyKeyName);
+    // A GitHub token with read access to the repository.
     const githubTokenName = "political-tracker/github-token";
     const githubToken = secretsmanager.Secret.fromSecretNameV2(this, "GithubToken", githubTokenName);
 
@@ -103,7 +101,7 @@ export class SiteStack extends Stack {
         AMPLIFY_APP_ID: { value: appId },
         BRANCH: { value: props.branch },
         REPO_PATH: { value: repoPath },
-        TVFY_API_KEY: { type: codebuild.BuildEnvironmentVariableType.SECRETS_MANAGER, value: tvfyKey.secretArn },
+        TVFY_API_KEY: { type: codebuild.BuildEnvironmentVariableType.SECRETS_MANAGER, value: tvfyKeyName },
         GITHUB_TOKEN: { type: codebuild.BuildEnvironmentVariableType.SECRETS_MANAGER, value: githubTokenName },
       },
       buildSpec: codebuild.BuildSpec.fromObject({
@@ -156,7 +154,6 @@ export class SiteStack extends Stack {
     new CfnOutput(this, "DataBucket", { value: bucket.bucketName });
     new CfnOutput(this, "AmplifyAppId", { value: appId });
     new CfnOutput(this, "SiteUrl", { value: `https://${props.branch}.${defaultDomain}` });
-    new CfnOutput(this, "TvfyApiKeySecret", { value: tvfyKey.secretName });
   }
 
   /** Amplify issues the certificate and adds the DNS records to the Route 53 zone. */

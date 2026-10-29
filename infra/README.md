@@ -18,20 +18,20 @@ GitHub ──push──▶ Amplify Hosting (Next.js SSR) ◀── site/tracker.
 
 Prerequisites: the code pushed to a GitHub repository, AWS credentials for the target account, and Node 20+.
 
-1. **Create a GitHub token** with read access to the repository (a fine-grained token with *Contents: Read* and *Metadata: Read*, or a classic token with `repo`). Amplify uses it to install its webhook and CodeBuild uses it to clone the code. Store it in Secrets Manager in Sydney as plain text named `political-tracker/github-token` (AWS console → Secrets Manager → Store a new secret → Other type of secret → Plaintext).
-2. **Install and bootstrap** (bootstrap is once per account and region):
+1. **Store the They Vote For You key** in Secrets Manager in Sydney as plain text named `political-tracker/tvfy-api-key` (the key only).
+2. **Create a GitHub token** with read access to the repository (a fine-grained token with *Contents: Read* and *Metadata: Read*, or a classic token with `repo`). Amplify uses it to install its webhook and CodeBuild uses it to clone the code. Store it in Secrets Manager in Sydney as plain text named `political-tracker/github-token` (AWS console → Secrets Manager → Store a new secret → Other type of secret → Plaintext).
+3. **Install and bootstrap** (bootstrap is once per account and region):
    ```sh
    cd infra
    npm install
    npx cdk bootstrap aws://ACCOUNT_ID/ap-southeast-2
    ```
-3. **Review, then deploy.** Leave out `-c domain=...` until the domain's hosted zone is in Route 53:
+4. **Review, then deploy.** Leave out `-c domain=...` until the domain's hosted zone is in Route 53:
    ```sh
    npx cdk diff   -c repository=https://github.com/OWNER/REPO
    npx cdk deploy -c repository=https://github.com/OWNER/REPO
    ```
    The outputs list the data bucket, the Amplify app ID and the site address.
-4. **Set the They Vote For You key** in the secret `political-tracker/tvfy-api-key` (Secrets Manager → Retrieve secret value → Edit; plain text, the key only).
 5. **Seed the bucket** from your local data, so the first build has a database and the first nightly run doesn't refetch everything:
    ```sh
    cd .. && npm run publish-db && cd infra
