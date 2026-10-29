@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* Colour tokens. Chart values follow the validated reference palette (see README). */
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6f6d68;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.1);
+  --accent: #1c5cab;
+
+  /* Agreement scale: diverging red (against) -> grey -> blue (for) */
+  --against: #d03b3b;
+  --mixed: #898781;
+  --for: #2a78d6;
+
+  /* Single-series bars, and the two parts of a policy record */
+  --bar: #2a78d6;
+  --inline: #2a78d6;
+  --offline: #8b929c;
+  --accent-soft: #e6effb;
+  --warn-soft: #fdf1d6;
+
+  /* Comparison series */
+  --series-a: #2a78d6;
+  --series-b: #eb6834;
+
+  /* Parties (always shown beside their name, never colour alone) */
+  --party-labor: #e34948;
+  --party-liberal: #2a78d6;
+  --party-greens: #008300;
+  --party-nationals: #eda100;
+  --party-onenation: #e87ba4;
+  --party-independent: #6250d6;
+  --party-other: #898781;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --muted: #9a988f;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #86b6ef;
+    --against: #e66767;
+    --mixed: #898781;
+    --for: #3987e5;
+    --series-a: #3987e5;
+    --series-b: #d95926;
+    --bar: #3987e5;
+    --inline: #3987e5;
+    --offline: #6b7280;
+    --accent-soft: #1d2b3d;
+    --warn-soft: #3a3020;
+    --party-labor: #e66767;
+    --party-liberal: #3987e5;
+    --party-nationals: #c98500;
+    --party-onenation: #d55181;
+    --party-independent: #9085e9;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --muted: #9a988f;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #86b6ef;
+  --against: #e66767;
+  --mixed: #898781;
+  --for: #3987e5;
+  --series-a: #3987e5;
+  --series-b: #d95926;
+  --bar: #3987e5;
+  --inline: #3987e5;
+  --offline: #6b7280;
+  --accent-soft: #1d2b3d;
+  --warn-soft: #3a3020;
+  --party-labor: #e66767;
+  --party-liberal: #3987e5;
+  --party-nationals: #c98500;
+  --party-onenation: #d55181;
+  --party-independent: #9085e9;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-grid: var(--grid);
+  --color-axis: var(--axis);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+a.link {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a.link:hover {
+  text-decoration: underline;
+}
+
+/* Hover tooltip, positioned by <Tooltip /> */
+.viz-tip {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: pre-line;
+}

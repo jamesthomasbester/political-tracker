@@ -1,0 +1,159 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getPolicy, getPolicyDivisions, getPolicyMembers } from "@/lib/queries";
+import { capitalise, formatDate, houseLabel } from "@/lib/format";
+import { BANDS, BandLegend, DataTable, PartyBadge, StackedBar, bandIndex } from "@/components/viz";
+
+export const dynamic = "force-dynamic";
+
+export default async function PolicyPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ house?: string }>;
+}) {
+  const { id } = await params;
+  const house = (await searchParams).house === "senate" ? "senate" : "representatives";
+  const policy = getPolicy(Number(id));
+  if (!policy) notFound();
+
+  const members = getPolicyMembers(policy.id, house);
+  const divisions = getPolicyDivisions(policy.id);
+
+  // Count members in each agreement band, per party.
+  const byParty = new Map<string, number[]>();
+  for (const m of members) {
+    const counts = byParty.get(m.party) ?? BANDS.map(() => 0);
+    counts[bandIndex(m.agreement)]++;
+    byParty.set(m.party, counts);
+  }
+  const parties = [...byParty.entries()].sort((x, y) => sum(y[1]) - sum(x[1]));
+
+  return (
+    <div className="space-y-8">
+      <header>
+        <p className="text-sm text-ink-2">Policy{policy.provisional ? " · provisional" : ""}</p>
+        <h1 className="text-3xl font-semibold">{capitalise(policy.name)}</h1>
+        <p className="mt-2 max-w-3xl text-ink-2">
+          People who support this policy believe that {policy.description.replace(/\.$/, "")}.
+        </p>
+        <a
+          href={`https://theyvoteforyou.org.au/policies/${policy.id}`}
+          className="mt-2 inline-block text-sm text-accent hover:underline"
+        >
+          View on They Vote For You →
+        </a>
+      </header>
+
+      <section className="card p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-xl font-semibold">How each party&apos;s members voted</h2>
+          <nav className="flex gap-3 text-sm">
+            {(["representatives", "senate"] as const).map((h) => (
+              <Link
+                key={h}
+                href={`?house=${h}`}
+                className={h === house ? "font-medium text-ink" : "text-accent hover:underline"}
+                aria-current={h === house ? "page" : undefined}
+              >
+                {houseLabel(h)}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <p className="mt-1 mb-3 text-sm text-ink-2">
+          Each bar splits a party&apos;s current members by how consistently they voted for this policy.
+        </p>
+        <BandLegend />
+
+        {parties.length === 0 ? (
+          <p className="mt-4 text-sm text-ink-2">No current members of this chamber have voted on this policy.</p>
+        ) : (
+          <div className="mt-4 grid grid-cols-[minmax(110px,auto)_1fr_auto] items-center gap-x-4 gap-y-3">
+            {parties.map(([name, counts]) => (
+              <div key={name} className="contents">
+                <PartyBadge name={name} />
+                <StackedBar
+                  segments={counts.map((n, i) => ({
+                    key: BANDS[i].key,
+                    value: n,
+                    color: BANDS[i].color,
+                    tip: `${name}\n${BANDS[i].label}: ${n} ${n === 1 ? "member" : "members"}`,
+                  }))}
+                />
+                <span className="text-xs text-muted tabular">{sum(counts)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <DataTable summary={`All ${members.length} members, by agreement`}>
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs text-muted">
+              <tr className="border-b border-line">
+                <th className="py-1 pr-4 font-normal">Member</th>
+                <th className="py-1 pr-4 font-normal">Party</th>
+                <th className="py-1 pr-4 font-normal">Position</th>
+                <th className="py-1 text-right font-normal">Agreement</th>
+              </tr>
+            </thead>
+            <tbody>
+              {members.map((m) => (
+                <tr key={m.id} className="border-b border-line">
+                  <td className="py-1 pr-4">
+                    <Link href={`/members/${m.id}`} className="hover:underline">
+                      {m.first_name} {m.last_name}
+                    </Link>{" "}
+                    <span className="text-muted">({m.electorate})</span>
+                  </td>
+                  <td className="py-1 pr-4"><PartyBadge name={m.party} /></td>
+                  <td className="py-1 pr-4 text-ink-2">{BANDS[bandIndex(m.agreement)].label}</td>
+                  <td className="py-1 text-right tabular">{m.agreement.toFixed(0)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </DataTable>
+      </section>
+
+      <section className="card p-5">
+        <h2 className="text-xl font-semibold">Votes that make up this policy</h2>
+        <p className="mt-1 text-sm text-ink-2">
+          The policy position on each vote. Strong votes count more towards a member&apos;s agreement score.
+        </p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs text-muted">
+              <tr className="border-b border-line">
+                <th className="py-2 pr-4 font-normal">Date</th>
+                <th className="py-2 pr-4 font-normal">Chamber</th>
+                <th className="py-2 pr-4 font-normal">Division</th>
+                <th className="py-2 font-normal">Policy votes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {divisions.map((d) => (
+                <tr key={d.id} className="border-b border-line align-top">
+                  <td className="py-2 pr-4 whitespace-nowrap text-ink-2 tabular">{formatDate(d.date)}</td>
+                  <td className="py-2 pr-4 whitespace-nowrap text-ink-2">{d.house === "senate" ? "Senate" : "House"}</td>
+                  <td className="py-2 pr-4">
+                    <Link href={`/divisions/${d.id}`} className="hover:underline">{d.name}</Link>
+                  </td>
+                  <td className="py-2 whitespace-nowrap">
+                    {d.policy_vote.startsWith("aye") ? "Aye" : "No"}
+                    {d.policy_vote.endsWith("3") && <span className="text-muted"> (strong)</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function sum(xs: number[]) {
+  return xs.reduce((s, x) => s + x, 0);
+}

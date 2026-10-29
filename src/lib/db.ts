@@ -1,0 +1,249 @@
+import Database from "better-sqlite3";
+import fs from "node:fs";
+import path from "node:path";
+
+export const DB_PATH = path.resolve(/*turbopackIgnore: true*/ process.env.DATABASE_PATH ?? "data/tracker.db");
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS people (
+  id              INTEGER PRIMARY KEY,
+  first_name      TEXT NOT NULL,
+  last_name       TEXT NOT NULL,
+  electorate      TEXT NOT NULL,
+  house           TEXT NOT NULL,          -- 'representatives' | 'senate'
+  party           TEXT NOT NULL,
+  rebellions      INTEGER,
+  votes_attended  INTEGER,
+  votes_possible  INTEGER,
+  offices         TEXT                    -- JSON array of current positions
+);
+
+CREATE TABLE IF NOT EXISTS policies (
+  id              INTEGER PRIMARY KEY,
+  name            TEXT NOT NULL,
+  description     TEXT NOT NULL,
+  provisional     INTEGER NOT NULL DEFAULT 0,
+  last_edited_at  TEXT
+);
+
+-- How closely a person's votes match a policy position (0-100).
+CREATE TABLE IF NOT EXISTS person_policy (
+  person_id  INTEGER NOT NULL REFERENCES people(id),
+  policy_id  INTEGER NOT NULL REFERENCES policies(id),
+  agreement  REAL,
+  voted      INTEGER NOT NULL,
+  PRIMARY KEY (person_id, policy_id)
+);
+
+CREATE TABLE IF NOT EXISTS divisions (
+  id               INTEGER PRIMARY KEY,
+  house            TEXT NOT NULL,
+  name             TEXT NOT NULL,
+  date             TEXT NOT NULL,
+  number           INTEGER,
+  clock_time       TEXT,
+  aye_votes        INTEGER,
+  no_votes         INTEGER,
+  possible_turnout INTEGER,
+  rebellions       INTEGER,
+  summary          TEXT
+);
+CREATE INDEX IF NOT EXISTS divisions_date ON divisions(date);
+
+CREATE TABLE IF NOT EXISTS votes (
+  division_id INTEGER NOT NULL REFERENCES divisions(id),
+  person_id   INTEGER NOT NULL REFERENCES people(id),
+  vote        TEXT NOT NULL,              -- 'aye' | 'no'
+  PRIMARY KEY (division_id, person_id)
+);
+CREATE INDEX IF NOT EXISTS votes_person ON votes(person_id);
+
+-- Which divisions make up a policy, and which way the policy votes.
+CREATE TABLE IF NOT EXISTS policy_divisions (
+  policy_id   INTEGER NOT NULL REFERENCES policies(id),
+  division_id INTEGER NOT NULL REFERENCES divisions(id),
+  vote        TEXT NOT NULL,              -- 'aye' | 'no' | 'aye3' | 'no3' (strong)
+  PRIMARY KEY (policy_id, division_id)
+);
+
+-- Which electorates each postcode overlaps, by share of residents (see scripts/build_postcodes.py).
+CREATE TABLE IF NOT EXISTS postcode_electorates (
+  postcode   TEXT NOT NULL,
+  electorate TEXT NOT NULL,
+  state      TEXT NOT NULL,
+  share      REAL NOT NULL,
+  PRIMARY KEY (postcode, electorate)
+);
+
+-- Register of interests (from Peculiar Interests, see scripts/ingest-interests.ts).
+CREATE TABLE IF NOT EXISTS interest_statements (
+  aph_id         TEXT PRIMARY KEY,
+  person_id      INTEGER REFERENCES people(id),
+  chamber        TEXT NOT NULL,
+  display_name   TEXT NOT NULL,
+  last_updated   TEXT,
+  source_url     TEXT,
+  method         TEXT NOT NULL,          -- 'pdf-text' | 'senate-api' | 'ocr'
+  unverified     INTEGER NOT NULL,       -- 1 = transcribed from a scan, not yet checked by a person
+  notes          TEXT                    -- JSON array of extraction notes
+);
+CREATE INDEX IF NOT EXISTS interest_statements_person ON interest_statements(person_id);
+
+CREATE TABLE IF NOT EXISTS interests (
+  id        INTEGER PRIMARY KEY,
+  aph_id    TEXT NOT NULL REFERENCES interest_statements(aph_id),
+  category  TEXT NOT NULL,
+  holder    TEXT NOT NULL,               -- 'self' | 'spouse' | 'dependent' | 'unspecified'
+  summary   TEXT NOT NULL,               -- the declared fields joined into one line
+  fields    TEXT NOT NULL                -- JSON object as declared
+);
+CREATE INDEX IF NOT EXISTS interests_aph ON interests(aph_id);
+
+-- Additions and deletions notified after the statement was lodged.
+CREATE TABLE IF NOT EXISTS interest_alterations (
+  id        INTEGER PRIMARY KEY,
+  aph_id    TEXT NOT NULL REFERENCES interest_statements(aph_id),
+  kind      TEXT NOT NULL,               -- 'addition' | 'deletion'
+  category  TEXT,
+  holder    TEXT NOT NULL,
+  details   TEXT NOT NULL,
+  date      TEXT
+);
+CREATE INDEX IF NOT EXISTS interest_alterations_aph ON interest_alterations(aph_id);
+
+-- Federal elections (AEC), see data/elections.json and scripts/ingest-elections.ts.
+CREATE TABLE IF NOT EXISTS elections (
+  id      INTEGER PRIMARY KEY,           -- AEC event id
+  name    TEXT NOT NULL,
+  date    TEXT,
+  status  TEXT NOT NULL                  -- 'final' (results in) | 'upcoming' (candidates only)
+);
+
+CREATE TABLE IF NOT EXISTS election_candidates (
+  election_id      INTEGER NOT NULL REFERENCES elections(id),
+  candidate_id     INTEGER NOT NULL,     -- AEC candidate id
+  electorate       TEXT NOT NULL,
+  state            TEXT NOT NULL,
+  given_name       TEXT NOT NULL,
+  surname          TEXT NOT NULL,
+  party_ab         TEXT,
+  party            TEXT NOT NULL,
+  ballot_position  INTEGER,
+  elected          INTEGER NOT NULL DEFAULT 0,
+  sitting          INTEGER NOT NULL DEFAULT 0,  -- held the seat going into the election
+  first_votes      INTEGER,
+  first_pct        REAL,
+  first_swing      REAL,
+  tcp_votes        INTEGER,              -- two-candidate preferred (final two only)
+  tcp_pct          REAL,
+  person_id        INTEGER REFERENCES people(id),
+  PRIMARY KEY (election_id, candidate_id)
+);
+CREATE INDEX IF NOT EXISTS election_candidates_electorate ON election_candidates(electorate);
+
+-- Hand-curated announcements before the AEC list exists (data/candidates.csv).
+CREATE TABLE IF NOT EXISTS announced_candidates (
+  electorate  TEXT NOT NULL,
+  name        TEXT NOT NULL,
+  party       TEXT NOT NULL,
+  announced   TEXT,
+  source_url  TEXT NOT NULL,
+  person_id   INTEGER REFERENCES people(id),
+  PRIMARY KEY (electorate, name)
+);
+
+-- Donations (AEC Transparency Register, see scripts/ingest-donations.ts).
+-- Candidate election returns: one per candidate per election or by-election.
+CREATE TABLE IF NOT EXISTS donation_returns (
+  id                INTEGER PRIMARY KEY,
+  event             TEXT NOT NULL,       -- e.g. "2025 Federal Election", "Farrer by-election"
+  event_date        TEXT,                -- latest gift date in the event, for ordering
+  recipient         TEXT NOT NULL,       -- AEC name, "SURNAME, Given Names"
+  electorate        TEXT,
+  state             TEXT,
+  party             TEXT,                -- party branch as named on the return
+  nil_return        INTEGER NOT NULL,
+  total_gifts       REAL NOT NULL,
+  donor_count       INTEGER NOT NULL,
+  total_expenditure REAL,
+  person_id         INTEGER REFERENCES people(id)
+);
+CREATE INDEX IF NOT EXISTS donation_returns_person ON donation_returns(person_id);
+
+-- Gifts itemised on candidate returns (only gifts above the disclosure threshold must be).
+CREATE TABLE IF NOT EXISTS candidate_donations (
+  return_id  INTEGER NOT NULL REFERENCES donation_returns(id),
+  donor      TEXT NOT NULL,
+  date       TEXT,
+  value      REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS candidate_donations_return ON candidate_donations(return_id);
+
+-- Annual returns lodged by sitting MPs and senators (from 2020-21).
+CREATE TABLE IF NOT EXISTS mp_returns (
+  financial_year TEXT NOT NULL,
+  recipient      TEXT NOT NULL,          -- e.g. "Dr Monique Ryan MP"
+  total          REAL NOT NULL,
+  donor_count    INTEGER NOT NULL,
+  person_id      INTEGER REFERENCES people(id),
+  PRIMARY KEY (financial_year, recipient)
+);
+CREATE TABLE IF NOT EXISTS mp_receipts (
+  financial_year TEXT NOT NULL,
+  recipient      TEXT NOT NULL,
+  donor          TEXT NOT NULL,
+  receipt_type   TEXT NOT NULL,
+  value          REAL NOT NULL
+);
+
+-- What each party branch received, by financial year.
+CREATE TABLE IF NOT EXISTS party_receipts (
+  financial_year TEXT NOT NULL,
+  party          TEXT NOT NULL,
+  donor          TEXT NOT NULL,
+  receipt_type   TEXT NOT NULL,          -- 'Donation Received' | 'Other Receipt' | 'Subscription' | ...
+  value          REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS party_receipts_party ON party_receipts(party, financial_year);
+
+-- Which party branch a member belongs to, derived from candidate returns.
+CREATE TABLE IF NOT EXISTS person_party_branch (
+  person_id INTEGER PRIMARY KEY REFERENCES people(id),
+  branch    TEXT NOT NULL
+);
+`;
+
+let readonlyDb: Database.Database | null = null;
+
+/** Read-only handle for the web app. */
+export function getDb(): Database.Database {
+  if (!readonlyDb) {
+    if (!fs.existsSync(/*turbopackIgnore: true*/ DB_PATH)) {
+      throw new Error(
+        `No database at ${DB_PATH}. Run "npm run ingest" first.`,
+      );
+    }
+    readonlyDb = new Database(/*turbopackIgnore: true*/ DB_PATH, { readonly: true, fileMustExist: true });
+  }
+  return readonlyDb;
+}
+
+/** Writable handle for ingestion scripts; creates the schema if needed. */
+export function openWritableDb(): Database.Database {
+  fs.mkdirSync(/*turbopackIgnore: true*/ path.dirname(DB_PATH), { recursive: true });
+  const db = new Database(DB_PATH);
+  db.pragma("journal_mode = WAL");
+  db.pragma("foreign_keys = ON");
+  db.exec(SCHEMA);
+  return db;
+}
+
+export function setMeta(db: Database.Database, key: string, value: string) {
+  db.prepare("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+    .run(key, value);
+}

@@ -1,0 +1,120 @@
+type Party = { short: string; color: "labor" | "liberal" | "greens" | "nationals" | "onenation" | "independent" | "other" };
+
+/** Map TVFY party names to a short label and a colour token. Order matters: most specific first. */
+const PARTIES: [RegExp, Party][] = [
+  [/labor/i, { short: "Labor", color: "labor" }],
+  [/liberal national|^LNP$/i, { short: "LNP", color: "liberal" }],
+  [/country liberal|\bCLP\b/i, { short: "CLP", color: "liberal" }],
+  [/liberal/i, { short: "Liberal", color: "liberal" }],
+  [/national/i, { short: "Nationals", color: "nationals" }],
+  [/green/i, { short: "Greens", color: "greens" }],
+  [/one nation/i, { short: "One Nation", color: "onenation" }],
+  [/katter/i, { short: "Katter's Australian", color: "other" }],
+  [/independent/i, { short: "Independent", color: "independent" }],
+  // Presiding officers are listed by office rather than party.
+  [/^SPK$/, { short: "Speaker", color: "other" }],
+  [/^PRES$/, { short: "Senate President", color: "other" }],
+  [/^DPRES$/, { short: "Deputy Senate President", color: "other" }],
+];
+
+/** Full party name for display; presiding officers' codes become their office. */
+export function partyName(name: string): string {
+  return /^(SPK|PRES|DPRES)$/.test(name) ? party(name).short : name;
+}
+
+export function party(name: string): Party {
+  for (const [re, p] of PARTIES) if (re.test(name)) return p;
+  return { short: name.replace(/^Australian /, "").replace(/ Party$/, ""), color: "other" };
+}
+
+/**
+ * Plain-English band for a policy agreement score, matching the wording
+ * They Vote For You uses so the two sites read consistently.
+ */
+export function agreementLabel(agreement: number | null, voted: boolean): string {
+  if (!voted || agreement === null) return "Has never voted on";
+  if (agreement >= 95) return "Voted consistently for";
+  if (agreement >= 85) return "Voted almost always for";
+  if (agreement >= 60) return "Voted generally for";
+  if (agreement > 40) return "Voted a mixture of for and against";
+  if (agreement > 15) return "Voted generally against";
+  if (agreement > 5) return "Voted almost always against";
+  return "Voted consistently against";
+}
+
+export function pct(n: number | null | undefined, digits = 0): string {
+  return n === null || n === undefined || Number.isNaN(n) ? "—" : `${n.toFixed(digits)}%`;
+}
+
+export function formatDate(iso: string): string {
+  return new Date(iso + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+}
+
+export function houseLabel(house: string): string {
+  return house === "senate" ? "Senate" : "House of Representatives";
+}
+
+/** TVFY policy names are lowercase sentence fragments ("same-sex marriage equality"). */
+export function capitalise(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** Register of interests categories, in the order of the official form. */
+export const INTEREST_CATEGORIES: Record<string, { label: string; hint: string }> = {
+  shareholdings: { label: "Shareholdings", hint: "Shares in public and private companies" },
+  trusts: { label: "Trusts", hint: "Family and business trusts they benefit from or control" },
+  "real-estate": { label: "Real estate", hint: "Homes, investment properties and land" },
+  directorships: { label: "Company directorships", hint: "Companies they are a director of" },
+  partnerships: { label: "Partnerships", hint: "Business partnerships" },
+  liabilities: { label: "Liabilities", hint: "Mortgages, loans and other debts" },
+  investments: { label: "Bonds and investments", hint: "Bonds, debentures and other investments" },
+  accounts: { label: "Bank accounts", hint: "Savings and investment accounts" },
+  "other-assets": { label: "Other assets", hint: "Superannuation, vehicles, collections and other assets over $7,500" },
+  "other-income": { label: "Other income", hint: "Income from sources other than their parliamentary salary" },
+  gifts: { label: "Gifts", hint: "Gifts over the declarable value, including airline lounge memberships" },
+  "travel-hospitality": { label: "Sponsored travel and hospitality", hint: "Flights, accommodation and hospitality paid for by others" },
+  memberships: { label: "Memberships", hint: "Organisations where membership could be seen as a conflict" },
+  "other-interests": { label: "Other interests", hint: "Anything else that could be seen as a conflict of interest" },
+};
+
+export function categoryLabel(category: string | null): string {
+  return (category && INTEREST_CATEGORIES[category]?.label) ?? "Uncategorised";
+}
+
+export function holderLabel(holder: string): string | null {
+  return { self: "Self", spouse: "Spouse or partner", dependent: "Dependent child" }[holder] ?? null;
+}
+
+/** URL slug for a party, shared by every TVFY/AEC spelling of its name ("Labor", "Australian Labor Party"). */
+export function partySlug(name: string): string {
+  return party(name)
+    .short.toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Independents and presiding officers have no party record to show. */
+export function hasPartyRecord(name: string): boolean {
+  return !/independent/i.test(name) && !/^(SPK|PRES|DPRES)$/.test(name);
+}
+
+/**
+ * TVFY division names look like "Bills — Online Safety Bill 2026; Third Reading".
+ * Split into a readable title and the procedural stage.
+ */
+export function splitDivisionName(name: string): { title: string; stage: string | null } {
+  const withoutKind = name.replace(/^(Bills|Motions|Business|Documents|Committees|Matters of Public Importance)\s*[—–-]\s*/i, "");
+  const i = withoutKind.lastIndexOf(";");
+  if (i === -1) return { title: withoutKind, stage: null };
+  return { title: withoutKind.slice(0, i).trim(), stage: withoutKind.slice(i + 1).trim() };
+}
+
+export function shortDate(iso: string): string {
+  return new Date(iso + "T00:00:00").toLocaleDateString("en-AU", { day: "2-digit", month: "short" });
+}
+
+/** "$84,000"; with `compact`, "$1.8M" from a million up. */
+export function money(n: number, compact = false): string {
+  if (compact && Math.abs(n) >= 1_000_000) return `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M`;
+  return n.toLocaleString("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 });
+}

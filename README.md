@@ -1,0 +1,105 @@
+# Political Tracker
+
+Helping Australians understand their federal MP: how they vote, where they stand on issues, and how they
+compare with other members.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env          # add your They Vote For You API key
+npm run ingest                # ~30 min first run; later runs reuse data/cache
+npm run dev                   # http://localhost:3000
+```
+
+`npm run ingest` loads everything: votes and policies (They Vote For You), registers of interests, election
+results and candidates, and postcodes. You can refresh parts on their own:
+
+- `npm run ingest:interests`: registers of interests (a few seconds; the source updates nightly)
+- `npm run ingest:elections`: AEC results, the official candidate list, and `data/candidates.csv`
+- `npm run ingest:donations`: AEC Transparency Register (a few seconds; run after `ingest:elections`)
+
+Ingest options:
+
+- `--since 2022-07-01`: earliest date for individual division votes (default `2022-07-01`)
+- `--skip-divisions`: only refresh members and policy scores (fast, about 3 min)
+
+## What's here
+
+| Page | What it shows |
+| --- | --- |
+| `/` | Find your member and senators by postcode, or members by name or electorate; each chamber's composition by party |
+| `/members/[id]` | Attendance, votes against their party, declared interests, last election result, position on every policy, recent votes |
+| `/members/[id]/donations` | Their own candidate and annual returns, plus their party branch's donors, each shown as a separate recipient |
+| `/members/[id]/interests` | Their full register of interests, plus every change notified since |
+| `/interests` | Search every parliamentarian's declarations (e.g. "Qantas"), category overview, latest declarations |
+| `/electorates/[name]` | Sitting member, next-election candidates, last result (first preferences and final two), postcodes |
+| `/elections` | Next-election candidates and every seat ranked by margin |
+| `/parties/[slug]` | A party's average voting record on every policy, as context for candidates without their own record |
+| `/compare?a=&b=` | How often two members vote together, their biggest policy differences, recent votes where they split |
+| `/policies`, `/policies/[id]` | How each party's members line up on an issue, and the votes behind it |
+| `/divisions`, `/divisions/[id]` | Recent recorded votes, with results by party and how every member voted |
+
+## How it works
+
+```
+They Vote For You API ──► scripts/ingest.ts ──► data/tracker.db (SQLite) ──► Next.js server components
+```
+
+- `src/lib/db.ts`: schema and connections (read-only for the app)
+- `src/lib/queries.ts`: every SQL query the pages use
+- `src/components/viz.tsx`: chart primitives (agreement tracks, stacked bars, stat tiles)
+- Colours are tokens in `src/app/globals.css`, with separate light and dark values. Party colours always
+  appear next to the party name, never as colour alone. The 7-step agreement scale is diverging
+  (red ↔ grey ↔ blue), and both arms have been checked for even lightness steps.
+
+## Postcode lookup
+
+`data/postcodes.csv` maps each postcode to the electorates it overlaps, with the share of its residents in
+each. It's committed to the repo, and `npm run ingest` (or `npm run load:postcodes`) loads it into SQLite.
+
+To rebuild it, for example after an electoral redistribution, run `npm run build:postcodes` (needs
+[uv](https://docs.astral.sh/uv/)). The script downloads ABS Mesh Block allocation files for postal areas
+(POA 2021) and electorates (CED 2025), joins them, and weights each postcode–electorate pair by 2021 Census
+population. To move to new boundaries, change the CED file in `scripts/build_postcodes.py`.
+
+Limitations: ABS postal areas approximate Australia Post postcodes, and PO-box-only postcodes aren't included.
+Where a postcode is split, the site lists every electorate and links to the AEC electorate finder.
+
+## Candidates for the next election
+
+The AEC only publishes the official candidate list after nominations close. Until then:
+
+- **Announced candidates** go in `data/candidates.csv`, one per row:
+  `electorate,name,party,announced,source_url`. The electorate must match an AEC name (e.g. `Eden-Monaro`),
+  `announced` is `YYYY-MM-DD`, and `source_url` is required. The import refuses rows without a source, because
+  this is information about real people.
+- **When the election is called,** add the AEC event to `data/elections.json` with `"status": "upcoming"`
+  (and a `downloads` URL for its tally room). Then run `npm run ingest:elections`. Electorate pages switch to
+  the official list automatically.
+- **After the count is final,** change the status to `"final"` and re-run to load results.
+
+Candidates who are, or were, MPs link to their own voting record. A name only matches when it's in the same
+state, so a namesake elsewhere isn't linked. Other candidates link to their party's average record.
+
+## Data sources and licence
+
+- Voting data: [They Vote For You](https://theyvoteforyou.org.au) (OpenAustralia Foundation), built from
+  the Parliament of Australia's Hansard. Credit them wherever the data is shown.
+- Registers of interests: [Peculiar Interests](https://anucybernetics.github.io/peculiar-interests/)
+  (ANU Cybernetic Studio), CC BY 4.0, extracted from the official House PDFs and Senate register.
+  Statements transcribed from handwritten scans are flagged as unverified in the UI until a person has
+  checked them.
+- Election results and candidates: [Australian Electoral Commission](https://results.aec.gov.au/).
+- Donations: [AEC Transparency Register](https://transparency.aec.gov.au/). This includes candidate
+  election returns since 2022 (by-elections too), MPs' own annual returns, and party-branch receipts for the
+  latest three financial years. Donor names appear exactly as the AEC publishes them.
+- Postcodes and electorates: Australian Bureau of Statistics, ASGS Edition 3 and Census 2021 Mesh Block
+  counts, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Roadmap
+
+1. **Senate elections.** Add Senate results and candidate tickets by state.
+2. **Party-line view.** For each division, show who crossed the floor.
+3. **Interest–vote links.** Flag votes on policies that touch a member's declared interests (e.g.
+   shareholdings in an affected industry). This needs careful, transparent matching rules.
