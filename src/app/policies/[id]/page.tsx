@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPolicy, getPolicyDivisions, getPolicyMembers } from "@/lib/queries";
 import { capitalise, formatDate, houseLabel } from "@/lib/format";
 import { BANDS, BandLegend, DataTable, PartyBadge, StackedBar, bandIndex } from "@/components/viz";
+import { Eyebrow, SegmentedLinks } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -33,37 +34,31 @@ export default async function PolicyPage({
   return (
     <div className="space-y-8">
       <header>
-        <p className="text-sm text-ink-2">Policy{policy.provisional ? " · provisional" : ""}</p>
-        <h1 className="text-3xl font-semibold">{capitalise(policy.name)}</h1>
+        <Eyebrow parts={[{ label: "Policies", href: "/policies" }, { label: `Federal Parliament${policy.provisional ? " · provisional policy" : ""}` }]} />
+        <h1 className="mt-3 serif text-[2rem] leading-tight font-semibold sm:text-5xl">{capitalise(policy.name)}</h1>
         <p className="mt-2 max-w-3xl text-ink-2">
           People who support this policy believe that {policy.description.replace(/\.$/, "")}.
         </p>
         <a
           href={`https://theyvoteforyou.org.au/policies/${policy.id}`}
-          className="mt-2 inline-block text-sm text-accent hover:underline"
+          className="mt-2 inline-block text-sm link"
         >
           View on They Vote For You →
         </a>
       </header>
 
-      <section className="card p-5">
+      <section className="border-t border-ink/80 pt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-semibold">How each party&apos;s members voted</h2>
-          <nav className="flex gap-3 text-sm">
-            {(["representatives", "senate"] as const).map((h) => (
-              <Link
-                key={h}
-                href={`?house=${h}`}
-                className={h === house ? "font-medium text-ink" : "text-accent hover:underline"}
-                aria-current={h === house ? "page" : undefined}
-              >
-                {houseLabel(h)}
-              </Link>
-            ))}
-          </nav>
+          <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">How each party&apos;s members voted</h2>
+          <SegmentedLinks
+            active={house}
+            options={(["representatives", "senate"] as const).map((h) => ({ key: h, label: houseLabel(h), href: `?house=${h}` }))}
+          />
         </div>
-        <p className="mt-1 mb-3 text-sm text-ink-2">
-          Each bar splits a party&apos;s current members by how consistently they voted for this policy.
+        <p className="mt-2 mb-3 text-sm text-ink-2">
+          Each bar is 100% of a party&apos;s current members in the {houseLabel(house)} who have a record on this policy, split
+          by They Vote For You&apos;s seven agreement groups. Bars show percentages of members, not vote totals. The number
+          beside each bar is how many members that is.
         </p>
         <BandLegend />
 
@@ -82,10 +77,39 @@ export default async function PolicyPage({
                     tip: `${name}\n${BANDS[i].label}: ${n} ${n === 1 ? "member" : "members"}`,
                   }))}
                 />
-                <span className="text-xs text-muted tabular">{sum(counts)}</span>
+                <span className="text-sm text-ink-2 tabular">
+                  {sum(counts)} {sum(counts) === 1 ? "member" : "members"}
+                </span>
               </div>
             ))}
           </div>
+        )}
+
+        {parties.length > 0 && (
+          <DataTable summary="Party breakdown as a table (number of members in each group)">
+            <table className="w-full text-sm">
+              <thead className="text-left text-xs text-ink-2">
+                <tr className="border-b border-line">
+                  <th className="py-1.5 pr-3 font-normal">Party</th>
+                  {BANDS.map((b) => (
+                    <th key={b.key} className="py-1.5 pr-3 text-right font-normal">{b.label}</th>
+                  ))}
+                  <th className="py-1.5 text-right font-normal">Members</th>
+                </tr>
+              </thead>
+              <tbody>
+                {parties.map(([name, counts]) => (
+                  <tr key={name} className="border-b border-line">
+                    <td className="py-1.5 pr-3"><PartyBadge name={name} /></td>
+                    {counts.map((n, i) => (
+                      <td key={i} className="py-1.5 pr-3 text-right">{n}</td>
+                    ))}
+                    <td className="py-1.5 text-right font-semibold">{sum(counts)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </DataTable>
         )}
 
         <DataTable summary={`All ${members.length} members, by agreement`}>
@@ -117,8 +141,8 @@ export default async function PolicyPage({
         </DataTable>
       </section>
 
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">Votes that make up this policy</h2>
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">Votes that make up this policy</h2>
         <p className="mt-1 text-sm text-ink-2">
           The policy position on each vote. Strong votes count more towards a member&apos;s agreement score.
         </p>

@@ -77,6 +77,7 @@ type ApiDivisionSummary = {
   no_votes?: number;
   possible_turnout?: number;
   rebellions?: number;
+  edited?: boolean;
 };
 type ApiDivision = ApiDivisionSummary & {
   summary?: string;
@@ -150,11 +151,11 @@ const upsertPersonPolicy = db.prepare(`
   ON CONFLICT(person_id, policy_id) DO UPDATE SET agreement = excluded.agreement, voted = excluded.voted
 `);
 const upsertDivision = db.prepare(`
-  INSERT INTO divisions (id, house, name, date, number, clock_time, aye_votes, no_votes, possible_turnout, rebellions, summary)
-  VALUES (@id, @house, @name, @date, @number, @clock_time, @aye_votes, @no_votes, @possible_turnout, @rebellions, @summary)
+  INSERT INTO divisions (id, house, name, date, number, clock_time, aye_votes, no_votes, possible_turnout, rebellions, summary, edited)
+  VALUES (@id, @house, @name, @date, @number, @clock_time, @aye_votes, @no_votes, @possible_turnout, @rebellions, @summary, @edited)
   ON CONFLICT(id) DO UPDATE SET name = excluded.name, aye_votes = excluded.aye_votes, no_votes = excluded.no_votes,
     possible_turnout = excluded.possible_turnout, rebellions = excluded.rebellions,
-    summary = COALESCE(excluded.summary, divisions.summary)
+    summary = COALESCE(excluded.summary, divisions.summary), edited = COALESCE(excluded.edited, divisions.edited)
 `);
 const upsertVote = db.prepare(`
   INSERT INTO votes (division_id, person_id, vote) VALUES (?, ?, ?)
@@ -189,6 +190,7 @@ function divisionRow(d: ApiDivisionSummary & { summary?: string }) {
     possible_turnout: d.possible_turnout ?? null,
     rebellions: d.rebellions ?? null,
     summary: d.summary ?? null,
+    edited: d.edited === undefined ? null : d.edited ? 1 : 0,
   };
 }
 

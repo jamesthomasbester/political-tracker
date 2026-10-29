@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPerson, personState } from "@/lib/queries";
 import { houseLabel, partyName } from "@/lib/format";
-import { Eyebrow, Chip } from "@/components/ui";
+import { Chip, Eyebrow, Initials, Kicker } from "@/components/ui";
+import { partyColor } from "@/components/viz";
 import { Tabs } from "@/components/Tabs";
 
 export default async function MemberLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
@@ -18,25 +19,35 @@ export default async function MemberLayout({ children, params }: { children: Rea
   return (
     <div className="space-y-8">
       <header className="space-y-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <Eyebrow parts={[{ label: "Members", href: "/" }, { label: houseLabel(person.house), href: person.house === "senate" ? "/?house=senate" : "/" }]} />
-            <h1 className="mt-3 text-4xl font-semibold">
+        <Eyebrow
+          parts={[
+            { label: "Members", href: "/" },
+            { label: houseLabel(person.house), href: person.house === "senate" ? "/?house=senate#browse" : "/#browse" },
+            { label: `${person.first_name} ${person.last_name}` },
+          ]}
+        />
+        <div className="flex flex-wrap items-start gap-5">
+          <Initials name={`${person.first_name} ${person.last_name}`} size={88} edge={partyColor(person.party)} />
+          <div className="min-w-0 flex-1 space-y-2">
+            <Kicker>Federal Parliament · {houseLabel(person.house)}</Kicker>
+            <h1 className="serif text-[2.25rem] leading-tight font-semibold sm:text-5xl">
               {person.first_name} {person.last_name}
             </h1>
-            <p className="mt-2 text-lg text-ink-2">
+            <p className="text-lg text-ink-2">
               {[role, partyName(person.party), person.house === "representatives" ? state : null].filter(Boolean).join(" · ")}
               {person.votes_possible === null && " · Former member"}
             </p>
+            {offices.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {offices.map((o) => (
+                  <Chip key={o}>{o}</Chip>
+                ))}
+              </div>
+            )}
           </div>
-          <div className="flex flex-wrap gap-2">
-            {offices.map((o) => (
-              <Chip key={o} tone="accent">{o}</Chip>
-            ))}
-            <Link href={`/compare?a=${person.id}`} className="rounded-md border border-line px-3 py-1 text-sm hover:border-accent">
-              Compare
-            </Link>
-          </div>
+          <Link href={`/compare?a=${person.id}`} className="btn-secondary text-sm">
+            Compare with another member
+          </Link>
         </div>
         <Tabs
           tabs={[

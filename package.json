@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
     "ingest": "tsx scripts/ingest.ts",
     "load:postcodes": "tsx scripts/load-postcodes.ts",
     "ingest:interests": "tsx scripts/ingest-interests.ts",

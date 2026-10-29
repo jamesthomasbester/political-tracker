@@ -1,35 +1,51 @@
 @import "tailwindcss";
 
-/* Colour tokens. Chart values follow the validated reference palette (see README). */
+/*
+ * Civic Journal design tokens. Four colour families stay separate:
+ *  - brand (accent green, ochre): identity, primary actions and selected state only;
+ *  - charts (bar, inline/offline, band-*): neutral slate/grey and a brown↔slate-blue
+ *    diverging scale, so no voting category looks like the brand or a party;
+ *  - parties (party-*): identity only, always beside the party name;
+ *  - status (warn): review and caution notices.
+ * Text pairs were checked with the dataviz validator (≥ 4.5:1 for text, ≥ 3:1 for
+ * chart marks; the mid band and offline grey always come with labels and tables).
+ */
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #6f6d68;
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.1);
-  --accent: #1c5cab;
+  --page: #f7f5ef;
+  --surface: #fffefa;
+  --surface-2: #eeeae0;
+  --ink: #182822;
+  --ink-2: #59635c;
+  --muted: #59635c;
+  --rule: #d7d8ce;
+  --grid: #e6e4da;
+  --axis: #a9ab9f;
+  --border: #d7d8ce;
+  --accent: #285347;
+  --accent-ink: #fffefa;
+  --accent-soft: #e3ebe5;
+  --ochre: #85601f;
+  --warn-soft: #f6ead0;
+  --focus: #285347;
 
-  /* Agreement scale: diverging red (against) -> grey -> blue (for) */
-  --against: #d03b3b;
-  --mixed: #898781;
-  --for: #2a78d6;
+  /* Charts */
+  --bar: #285347;
+  --inline: #2f3b40;
+  --offline: #8d9088;
+  --marker-a: #182822;
+  --marker-b: #182822;
 
-  /* Single-series bars, and the two parts of a policy record */
-  --bar: #2a78d6;
-  --inline: #2a78d6;
-  --offline: #8b929c;
-  --accent-soft: #e6effb;
-  --warn-soft: #fdf1d6;
+  /* Policy agreement: against (brown) -> mixed (grey) -> for (slate blue) */
+  --band-0: #6b4612;
+  --band-1: #9a6f2e;
+  --band-2: #c9a46a;
+  --band-3: #bcbab0;
+  --band-4: #9fb0c9;
+  --band-5: #6a7f9f;
+  --band-6: #3b4c6b;
 
-  /* Comparison series */
-  --series-a: #2a78d6;
-  --series-b: #eb6834;
-
-  /* Parties (always shown beside their name, never colour alone) */
+  /* Parties (identity only; never recoloured to match the brand) */
   --party-labor: #e34948;
   --party-liberal: #2a78d6;
   --party-greens: #008300;
@@ -42,25 +58,34 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --muted: #9a988f;
-    --grid: #2c2c2a;
-    --axis: #383835;
-    --border: rgba(255, 255, 255, 0.1);
-    --accent: #86b6ef;
-    --against: #e66767;
-    --mixed: #898781;
-    --for: #3987e5;
-    --series-a: #3987e5;
-    --series-b: #d95926;
-    --bar: #3987e5;
-    --inline: #3987e5;
-    --offline: #6b7280;
-    --accent-soft: #1d2b3d;
+    --page: #1b1d1a;
+    --surface: #22241f;
+    --surface-2: #2a2c27;
+    --ink: #ece8dd;
+    --ink-2: #b4b5a9;
+    --muted: #b4b5a9;
+    --rule: #3a3d36;
+    --grid: #30332d;
+    --axis: #5d6057;
+    --border: #3a3d36;
+    --accent: #8fc3ae;
+    --accent-ink: #1b1d1a;
+    --accent-soft: #2c3a33;
+    --ochre: #d4a65e;
     --warn-soft: #3a3020;
+    --focus: #8fc3ae;
+    --bar: #8fc3ae;
+    --inline: #d9dcd2;
+    --offline: #6f7268;
+    --marker-a: #ece8dd;
+    --marker-b: #ece8dd;
+    --band-0: #7a5420;
+    --band-1: #a97d3d;
+    --band-2: #d6b07a;
+    --band-3: #5d6057;
+    --band-4: #46597b;
+    --band-5: #6b80a2;
+    --band-6: #a5b6d0;
     --party-labor: #e66767;
     --party-liberal: #3987e5;
     --party-nationals: #c98500;
@@ -70,25 +95,34 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0d0d0d;
-  --surface: #1a1a19;
-  --ink: #f0efec;
-  --ink-2: #c3c2b7;
-  --muted: #9a988f;
-  --grid: #2c2c2a;
-  --axis: #383835;
-  --border: rgba(255, 255, 255, 0.1);
-  --accent: #86b6ef;
-  --against: #e66767;
-  --mixed: #898781;
-  --for: #3987e5;
-  --series-a: #3987e5;
-  --series-b: #d95926;
-  --bar: #3987e5;
-  --inline: #3987e5;
-  --offline: #6b7280;
-  --accent-soft: #1d2b3d;
+  --page: #1b1d1a;
+  --surface: #22241f;
+  --surface-2: #2a2c27;
+  --ink: #ece8dd;
+  --ink-2: #b4b5a9;
+  --muted: #b4b5a9;
+  --rule: #3a3d36;
+  --grid: #30332d;
+  --axis: #5d6057;
+  --border: #3a3d36;
+  --accent: #8fc3ae;
+  --accent-ink: #1b1d1a;
+  --accent-soft: #2c3a33;
+  --ochre: #d4a65e;
   --warn-soft: #3a3020;
+  --focus: #8fc3ae;
+  --bar: #8fc3ae;
+  --inline: #d9dcd2;
+  --offline: #6f7268;
+  --marker-a: #ece8dd;
+  --marker-b: #ece8dd;
+  --band-0: #7a5420;
+  --band-1: #a97d3d;
+  --band-2: #d6b07a;
+  --band-3: #5d6057;
+  --band-4: #46597b;
+  --band-5: #6b80a2;
+  --band-6: #a5b6d0;
   --party-labor: #e66767;
   --party-liberal: #3987e5;
   --party-nationals: #c98500;
@@ -99,55 +133,174 @@
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-grid: var(--grid);
   --color-axis: var(--axis);
   --color-line: var(--border);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-ochre: var(--ochre);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --font-sans: var(--font-source-sans), "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Type scale: 17px body, 14–15px supporting, 13px metadata (never smaller). */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
+/* Long official titles, names and URLs wrap instead of widening the page. */
+p,
+li,
+td,
+dd,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+td,
+th,
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Editorial serif, used selectively: wordmark, page titles, major section headings. */
+.serif {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase kicker above titles and sections. */
+.kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+
+/* A genuinely distinct block (controls, summaries). Most sections use rules instead. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
 a.link {
-  color: var(--accent);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--axis);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 a.link:hover {
-  text-decoration: underline;
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
-/* Hover tooltip, positioned by <Tooltip /> */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--axis);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.field {
+  min-height: 2.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--axis);
+  background: var(--surface);
+  padding: 0 0.75rem;
+  color: var(--ink);
+}
+
+/* Hover/focus tooltip, positioned by <Tooltip />. Never the only place a value appears. */
 .viz-tip {
   position: fixed;
   z-index: 50;
   pointer-events: none;
   max-width: 280px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   font-size: 13px;
-  line-height: 1.35;
+  line-height: 1.4;
   white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

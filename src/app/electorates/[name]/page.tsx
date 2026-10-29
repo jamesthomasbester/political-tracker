@@ -8,8 +8,8 @@ import {
   latestElection,
   memberForElectorate,
 } from "@/lib/queries";
-import { formatDate, party, partyName } from "@/lib/format";
-import { Callout, Card, Eyebrow, StatStrip, WithAside } from "@/components/ui";
+import { formatDate, party, partyName, formatMargin } from "@/lib/format";
+import { Callout, Card, Kicker, PageHeader, StatStrip, WithAside } from "@/components/ui";
 import { CandidateList } from "@/components/CandidateList";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
 
@@ -38,6 +38,7 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
           party: c.party,
           person_id: c.person_id,
           sitting: !!c.sitting,
+          status: "Nominated (AEC list)",
         }))
       : [
           ...(member
@@ -50,6 +51,7 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
               name: a.name,
               party: a.party,
               person_id: a.person_id,
+              status: "Announced, not yet nominated",
               note: (
                 <>
                   Announced{a.announced ? ` ${formatDate(a.announced)}` : ""} · <a href={a.source_url} className="link">source</a>
@@ -59,20 +61,30 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
         ];
 
   return (
-    <div className="space-y-8">
-      <header>
-        <Eyebrow parts={[{ label: "Electorates", href: "/elections" }, { label: state ?? "Federal" }]} />
-        <h1 className="mt-3 text-4xl font-semibold">{name}</h1>
-        {member && (
-          <p className="mt-2 text-lg text-ink-2">
-            Represented by{" "}
-            <Link href={`/members/${member.id}`} className="link">
-              {member.first_name} {member.last_name}
-            </Link>{" "}
-            · {partyName(member.party)}
-          </p>
-        )}
-      </header>
+    <div className="space-y-10">
+      <PageHeader
+        size="display"
+        crumbs={[{ label: "Elections", href: "/elections" }, { label: "Federal electorates" }, { label: name }]}
+        kicker={`Federal electorate · House of Representatives${state ? ` · ${state}` : ""}`}
+        title={name}
+        meta={
+          <div className="pt-1">
+            <Kicker>Current member</Kicker>
+            <p className="mt-0.5 text-ink">
+              {member ? (
+                <>
+                  <Link href={`/members/${member.id}`} className="link">
+                    {member.first_name} {member.last_name}
+                  </Link>
+                  , {partyName(member.party)}
+                </>
+              ) : (
+                "No current member found for this electorate."
+              )}
+            </p>
+          </div>
+        }
+      />
 
       {past && two.length === 2 && (
         <StatStrip
@@ -82,7 +94,7 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
               value: party(two[0].party).short,
               note: `${two[0].given_name} ${two[0].surname}${two[0].sitting ? ", re-elected" : ", gained the seat"}`,
             },
-            { label: "Margin after preferences", value: `${margin!.toFixed(1)} pts`, note: `A ${marginLabel(margin!)} seat` },
+            { label: "Margin after preferences", value: formatMargin(margin!), note: `A ${marginLabel(margin!)} seat` },
             {
               label: "Candidates next election",
               value: nominated.length > 0 ? String(nominated.length) : String(candidates.length),

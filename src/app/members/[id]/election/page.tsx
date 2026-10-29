@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAnnouncedCandidates, getElectionCandidates, getPerson, getPersonElectionResult, latestElection } from "@/lib/queries";
-import { party } from "@/lib/format";
+import { party, formatMargin } from "@/lib/format";
 import { Callout, Card, RowList, StatStrip, WithAside } from "@/components/ui";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
 import { PartyBadge } from "@/components/viz";
@@ -53,7 +53,7 @@ export default async function MemberElectionPage({ params }: { params: Promise<{
           },
           {
             label: me.elected ? "Winning margin" : "Lost by",
-            value: margin === null ? "—" : `${margin.toFixed(1)} pts`,
+            value: margin === null ? "—" : formatMargin(margin),
             note: margin === null ? undefined : `A ${marginLabel(margin)} seat`,
           },
         ]}
@@ -77,7 +77,7 @@ export default async function MemberElectionPage({ params }: { params: Promise<{
             ) : (
               <p className="text-sm text-ink-2">No other candidates announced yet.</p>
             )}
-            <Link href={electoratePage} className="mt-4 inline-block text-sm text-accent hover:underline">
+            <Link href={electoratePage} className="mt-4 inline-block text-sm link">
               Candidates and postcodes for {me.electorate} →
             </Link>
             <div className="mt-4">

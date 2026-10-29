@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStateElection, latestContests, stateCandidates, stateDistricts, stateMembers, statePostcodeDistricts } from "@/lib/state";
-import { formatDate, party, slugify } from "@/lib/format";
-import { BarList, Callout, Card, Eyebrow, SegmentedLinks, StatStrip, WithAside } from "@/components/ui";
+import { formatDate, party, residentShare, slugify, formatMargin } from "@/lib/format";
+import { BarList, Callout, Card, PageHeader, SegmentedLinks, StatStrip, WithAside } from "@/components/ui";
 import { KeyDates } from "@/components/StateElection";
 import { partyColor } from "@/components/viz";
 import { marginLabel } from "@/components/ElectionResult";
@@ -56,14 +56,58 @@ export default async function StateElectionPage({ params, searchParams }: { para
 
   return (
     <div className="space-y-8">
-      <header>
-        <Eyebrow parts={[{ label: "Elections", href: "/elections" }, { label: "Victoria" }]} />
-        <h1 className="mt-3 text-4xl font-semibold">{election.name}</h1>
-        <p className="mt-2 text-lg text-ink-2">
-          {new Date(election.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} ·{" "}
-          {election.house}, {districts.length} districts
-        </p>
-      </header>
+      <PageHeader
+        size="display"
+        crumbs={[{ label: "Elections", href: "/elections" }, { label: election.name }]}
+        kicker={`Victorian state election · ${election.house}`}
+        title={election.name}
+        lede={`${new Date(election.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}. All ${districts.length} Legislative Assembly districts: who is running, and how close each seat was last time.`}
+      />
+
+      <Card boxed title="Find your district">
+        <form action={base} className="flex flex-wrap gap-2">
+          <input
+            name="postcode"
+            defaultValue={postcode ?? ""}
+            inputMode="numeric"
+            placeholder="Victorian postcode, e.g. 3040"
+            className="min-w-0 flex-1 basis-48 rounded-md border border-line bg-page px-3 py-2"
+          />
+          <button className="rounded-md bg-accent px-4 py-2 font-medium text-surface">Find</button>
+        </form>
+        {postcode && (
+          <div className="mt-4 text-sm">
+            {postcodeMatches.length === 0 ? (
+              <p className="text-ink-2">Postcode {postcode} isn&apos;t a Victorian residential postcode.</p>
+            ) : (
+              <>
+                <p className="text-ink-2">
+                  {postcodeMatches.length === 1
+                    ? `Postcode ${postcode} is in:`
+                    : `Postcode ${postcode} is split across ${postcodeMatches.length} districts. Which one you're in depends on your street address:`}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {postcodeMatches.map((m) => (
+                    <li key={m.district}>
+                      <Link href={`${base}/${slugify(m.district)}`} className="inline-block rounded-md border border-accent bg-accent-soft px-3 py-1.5 font-medium">
+                        {m.district}
+                        {" "}→
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                {postcodeMatches.length > 1 && (
+                  <p className="mt-3 text-ink-2">
+                    {postcodeMatches.map((m) => `${residentShare(m.share)} of the postcode's residents live in ${m.district}`).join("; ")}{" "}
+                    (2021 Census). To confirm your district,{" "}
+                    <a className="link" href="https://www.vec.vic.gov.au/enrolment/check-my-enrolment">check your enrolment with the VEC</a>.
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        )}
+      </Card>
 
       <KeyDates dates={election.info.key_dates} today={today} />
 
@@ -78,44 +122,6 @@ export default async function StateElectionPage({ params, searchParams }: { para
       <WithAside
         main={
           <>
-            <Card title="Find your district">
-              <form action={base} className="flex flex-wrap gap-2">
-                <input
-                  name="postcode"
-                  defaultValue={postcode ?? ""}
-                  inputMode="numeric"
-                  placeholder="Victorian postcode, e.g. 3040"
-                  className="min-w-0 flex-1 basis-48 rounded-md border border-line bg-page px-3 py-2"
-                />
-                <button className="rounded-md bg-accent px-4 py-2 font-medium text-surface">Find</button>
-              </form>
-              {postcode && (
-                <div className="mt-4 text-sm">
-                  {postcodeMatches.length === 0 ? (
-                    <p className="text-ink-2">Postcode {postcode} isn&apos;t a Victorian residential postcode.</p>
-                  ) : (
-                    <>
-                      <p className="text-ink-2">
-                        {postcodeMatches.length === 1
-                          ? `Postcode ${postcode} is in:`
-                          : `Postcode ${postcode} is split across ${postcodeMatches.length} districts. Which one you're in depends on your address:`}
-                      </p>
-                      <ul className="mt-2 flex flex-wrap gap-2">
-                        {postcodeMatches.map((m) => (
-                          <li key={m.district}>
-                            <Link href={`${base}/${slugify(m.district)}`} className="inline-block rounded-md border border-accent bg-accent-soft px-3 py-1.5 font-medium">
-                              {m.district}
-                              {postcodeMatches.length > 1 && <span className="font-normal text-ink-2"> · {Math.round(m.share * 100)}%</span>} →
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </div>
-              )}
-            </Card>
-
             <Card
               title="Every district"
               subtitle="Margin at the last contest after preferences. Bar colour shows the party that won it."
@@ -145,7 +151,7 @@ export default async function StateElectionPage({ params, searchParams }: { para
                     label: r.district,
                     href: `${base}/${slugify(r.district)}`,
                     value: r.margin === 99 ? 0 : r.margin,
-                    display: r.margin === 99 ? "—" : `${r.margin.toFixed(1)} pts`,
+                    display: r.margin === 99 ? "—" : formatMargin(r.margin),
                     color: r.tcp[0] ? partyColor(r.tcp[0].party) : undefined,
                     sub: r.member?.name
                       ? `${r.member.name} (${party(r.member.party!).short})`

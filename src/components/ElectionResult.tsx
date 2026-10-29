@@ -1,6 +1,7 @@
 import type { Candidate } from "@/lib/queries";
-import { party } from "@/lib/format";
-import { BarList, Card } from "./ui";
+import { party, formatMargin } from "@/lib/format";
+import { Card } from "./ui";
+import { ResultTable, TcpBar } from "./StateElection";
 import { DataTable, StackedBar, partyColor } from "./viz";
 
 /** AEC convention: under 6 points is marginal, 6–10 fairly safe, over 10 safe. */
@@ -19,53 +20,31 @@ export function ElectionResultCard({ title, results, electionId }: { title: stri
   const two = finalTwo(results);
   return (
     <Card title={title} subtitle="Bar colours show each candidate's party.">
+      <h3 className="mb-2 font-semibold">First preferences</h3>
+      <ResultTable
+        showSwing
+        caption={`${title}, first preferences`}
+        rows={results.map((c) => ({
+          name: `${c.given_name} ${c.surname}`,
+          party: c.party,
+          votes: c.first_votes ?? 0,
+          pct: c.first_pct ?? 0,
+          swing: c.first_swing,
+          elected: !!c.elected,
+          href: c.person_id ? `/members/${c.person_id}` : undefined,
+        }))}
+      />
+
       {two.length === 2 && (
-        <div className="mb-8">
-          <h3 className="text-sm font-semibold">After preferences</h3>
-          <div className="mt-3 mb-2 flex justify-between gap-3 text-sm">
-            <span>
-              <span className="font-semibold tabular">{two[0].tcp_pct!.toFixed(1)}%</span> {two[0].given_name} {two[0].surname}{" "}
-              <span className="text-ink-2">({party(two[0].party).short})</span>
-            </span>
-            <span className="text-right">
-              {two[1].given_name} {two[1].surname} <span className="text-ink-2">({party(two[1].party).short})</span>{" "}
-              <span className="font-semibold tabular">{two[1].tcp_pct!.toFixed(1)}%</span>
-            </span>
-          </div>
-          <StackedBar
-            height={12}
-            segments={two.map((c) => ({
-              key: String(c.candidate_id),
-              value: c.tcp_pct!,
-              color: partyColor(c.party),
-              tip: `${c.given_name} ${c.surname}, ${c.party}\n${c.tcp_pct}% after preferences (${c.tcp_votes?.toLocaleString()} votes)`,
-            }))}
-          />
+        <div className="mt-8">
+          <h3 className="mb-2 font-semibold">After preferences (two-candidate preferred)</h3>
+          <TcpBar rows={two.map((c) => ({ name: `${c.given_name} ${c.surname}`, party: c.party, pct: c.tcp_pct! }))} />
           <p className="mt-2 text-sm text-ink-2">
-            Margin {(two[0].tcp_pct! - 50).toFixed(1)} pts, a {marginLabel(two[0].tcp_pct! - 50)} seat.
+            Margin {formatMargin(two[0].tcp_pct! - 50)} ({party(two[0].party).short}), a {marginLabel(two[0].tcp_pct! - 50)} seat.
           </p>
         </div>
       )}
 
-      <h3 className="mb-4 text-sm font-semibold">First preferences</h3>
-      <BarList
-        items={results.map((c) => ({
-          key: String(c.candidate_id),
-          label: (
-            <>
-              {c.given_name} {c.surname}
-              {c.elected ? <span className="ml-2 text-xs font-normal text-ink-2">Elected</span> : null}
-            </>
-          ),
-          href: c.person_id ? `/members/${c.person_id}` : undefined,
-          value: c.first_pct ?? 0,
-          display: `${c.first_pct?.toFixed(1)}%`,
-          color: partyColor(c.party),
-          sub: c.party,
-          subRight: `${c.first_votes?.toLocaleString()} votes${c.first_swing !== null ? ` · ${swing(c.first_swing)}` : ""}`,
-          tip: `${c.given_name} ${c.surname}, ${c.party}\n${c.first_pct}% first preferences`,
-        }))}
-      />
       <DataTable summary="Results as a table">
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-muted">

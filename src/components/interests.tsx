@@ -11,7 +11,7 @@ export function HolderTag({ holder }: { holder: string }) {
 /** Shown whenever a statement was transcribed from a handwritten scan and not yet checked by a person. */
 export function UnverifiedNotice({ sourceUrl }: { sourceUrl: string | null }) {
   return (
-    <div role="note" className="card flex gap-3 border-l-4 p-4 text-sm" style={{ borderLeftColor: "#fab219" }}>
+    <div role="note" className="card flex gap-3 border-l-4 p-4 text-sm" style={{ borderLeftColor: "var(--axis)" }}>
       <span aria-hidden className="text-lg leading-none">⚠</span>
       <div>
         <strong>Not yet verified.</strong> This member lodged a handwritten statement. It was transcribed automatically

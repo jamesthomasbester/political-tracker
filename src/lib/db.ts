@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS divisions (
   no_votes         INTEGER,
   possible_turnout INTEGER,
   rebellions       INTEGER,
-  summary          TEXT
+  summary          TEXT,
+  edited           INTEGER                -- 1 = They Vote For You has a written summary; 0 = Hansard text only
 );
 CREATE INDEX IF NOT EXISTS divisions_date ON divisions(date);
 
@@ -277,7 +278,8 @@ CREATE TABLE IF NOT EXISTS state_postcodes (
 
 CREATE TABLE IF NOT EXISTS person_party_branch (
   person_id INTEGER PRIMARY KEY REFERENCES people(id),
-  branch    TEXT NOT NULL
+  branch    TEXT NOT NULL,
+  basis     TEXT                         -- 'own-return': named on their candidate return; 'party-state': same party and state
 );
 `;
 
@@ -302,8 +304,21 @@ export function openWritableDb(): Database.Database {
   const db = new Database(DB_PATH);
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
-  db.exec(SCHEMA);
+  applySchema(db);
   return db;
+}
+
+/** Creates any missing tables and columns (also used by tests on in-memory databases). */
+export function applySchema(db: Database.Database) {
+  db.exec(SCHEMA);
+  migrate(db);
+}
+
+/** Columns added after a table was first created (CREATE TABLE IF NOT EXISTS won't add them). */
+function migrate(db: Database.Database) {
+  const columns = (table: string) => (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((c) => c.name);
+  if (!columns("divisions").includes("edited")) db.exec("ALTER TABLE divisions ADD COLUMN edited INTEGER");
+  if (!columns("person_party_branch").includes("basis")) db.exec("ALTER TABLE person_party_branch ADD COLUMN basis TEXT");
 }
 
 export function setMeta(db: Database.Database, key: string, value: string) {

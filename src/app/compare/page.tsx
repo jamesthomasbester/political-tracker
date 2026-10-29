@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { compareVotes, comparePolicies, getDisagreements, getPerson, listMembers, type Person } from "@/lib/queries";
+import { compareVotes, comparePolicies, getDisagreements, getPerson, getPolicyVotes, listMembers, sharedVoteRange, type Person } from "@/lib/queries";
 import { capitalise, formatDate, party, pct } from "@/lib/format";
-import { DataTable, Track, TrackAxis, VotePill } from "@/components/viz";
-import { Eyebrow, StatStrip } from "@/components/ui";
+import { DataTable, VotePill } from "@/components/viz";
+import { Eyebrow } from "@/components/ui";
+import { CompareChart } from "@/components/CompareChart";
+import topicData from "../../../data/policy-topics.json";
 import { MemberPicker } from "@/components/MemberPicker";
 
 export const dynamic = "force-dynamic";
-
-const LIMIT = 30;
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ a?: string; b?: string }> }) {
   const sp = await searchParams;
@@ -24,7 +24,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     <div className="space-y-8">
       <header>
         <Eyebrow parts={[{ label: "Members", href: "/" }, { label: "Compare" }]} />
-        <h1 className="mt-3 text-4xl font-semibold">Compare members</h1>
+        <h1 className="mt-3 serif text-[2rem] leading-tight font-semibold sm:text-5xl">Compare members</h1>
         <p className="mt-2 max-w-2xl text-ink-2">
           Pick two members to see how often they vote together and where their policy positions differ most.
         </p>
@@ -45,97 +45,110 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
 function Comparison({ a, b }: { a: Person; b: Person }) {
   const policies = comparePolicies(a.id, b.id);
   const votes = compareVotes(a.id, b.id);
+  const range = sharedVoteRange(a.id, b.id);
   const disagreements = getDisagreements(a.id, b.id);
   const shared = votes.together + votes.apart;
   const meanGap = policies.length ? policies.reduce((s, p) => s + Math.abs(p.a! - p.b!), 0) / policies.length : null;
+  const aName = `${a.first_name} ${a.last_name}`;
+  const bName = `${b.first_name} ${b.last_name}`;
+  const topics = topicData.assignments as Record<string, string>;
 
-  const legend = (
-    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-      {[
-        [a, "var(--series-a)"],
-        [b, "var(--series-b)"],
-      ].map(([p, color]) => {
-        const m = p as Person;
-        return (
-          <li key={m.id} className="inline-flex items-center gap-1.5">
-            <span className="inline-block size-3 rounded-full" style={{ background: color as string }} aria-hidden />
-            <Link href={`/members/${m.id}`} className="hover:underline">
-              {m.first_name} {m.last_name}
-            </Link>
-            <span className="text-muted">· {party(m.party).short}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  // Sample size per policy: each member's counted votes on that policy's divisions.
+  const countVotes = (personId: number) => {
+    const n = new Map<number, number>();
+    for (const v of getPolicyVotes(personId)) if (v.vote !== null) n.set(v.policy_id, (n.get(v.policy_id) ?? 0) + 1);
+    return n;
+  };
+  const aCounts = countVotes(a.id);
+  const bCounts = countVotes(b.id);
 
   return (
     <>
-      <StatStrip
-        items={[
-          {
-            label: "Voted the same way",
-            value: shared ? pct((votes.together / shared) * 100) : "—",
-            note: shared ? `${votes.together} of ${shared} divisions they both voted in` : "No shared divisions loaded",
-          },
-          { label: "Policies both have voted on", value: policies.length.toString(), note: "Compared below, biggest gaps first" },
-          {
-            label: "Average policy gap",
-            value: meanGap === null ? "—" : `${meanGap.toFixed(0)} pts`,
-            note: "0 = identical positions, 100 = opposite",
-          },
-        ]}
-      />
+      <section aria-labelledby="together" className="border-t border-ink/80 pt-5">
+        <h2 id="together" className="serif text-2xl font-semibold sm:text-[1.75rem]">How often they voted the same way</h2>
+        {shared ? (
+          <>
+            <p className="serif mt-3 text-5xl font-semibold tabular">{pct((votes.together / shared) * 100)}</p>
+            <p className="mt-1 text-ink-2">
+              Same vote in <strong className="text-ink tabular">{votes.together.toLocaleString()}</strong> of{" "}
+              <strong className="text-ink tabular">{shared.toLocaleString()}</strong> divisions where both voted
+              {range.first && range.last ? `, ${formatDate(range.first)} to ${formatDate(range.last)}` : ""}.
+            </p>
+            <p className="mt-2 text-sm text-ink-2">
+              Only divisions where both were present and voted are counted. Members of different chambers never share a
+              division.
+            </p>
+          </>
+        ) : (
+          <p className="mt-3 text-ink-2">
+            They haven&apos;t voted in the same division in the data loaded here, for example because they sit in different
+            chambers or at different times.
+          </p>
+        )}
+      </section>
 
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">Biggest policy differences</h2>
-        <p className="mt-1 mb-3 text-sm text-ink-2">
-          Policies sorted by how far apart the two members&apos; voting records are.
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">Policy scores side by side</h2>
+        <p className="mt-1 mb-5 text-sm text-ink-2">
+          Each score is They Vote For You&apos;s weighted agreement between a member&apos;s votes and a policy, from 0% (always
+          voted against) to 100% (always voted for). The vote counts show how much evidence each score rests on. {policies.length}{" "}
+          policies have scores for both members.
         </p>
-        {legend}
-        <div className="mt-4 grid grid-cols-[1fr_minmax(140px,40%)] items-center gap-x-4 gap-y-1">
-          <div />
-          <TrackAxis />
-          {policies.slice(0, LIMIT).map((p) => (
-            <div key={p.policy_id} className="contents">
-              <Link href={`/policies/${p.policy_id}`} className="py-1 text-sm hover:underline">
-                {capitalise(p.name)}
-              </Link>
-              <Track
-                dots={[
-                  { value: p.a!, color: "var(--series-a)", tip: `${a.first_name} ${a.last_name}: ${p.a!.toFixed(0)}% agreement\n${p.name}` },
-                  { value: p.b!, color: "var(--series-b)", tip: `${b.first_name} ${b.last_name}: ${p.b!.toFixed(0)}% agreement\n${p.name}` },
-                ]}
-              />
-            </div>
-          ))}
-        </div>
+        {policies.length ? (
+          <CompareChart
+            aName={aName}
+            bName={bName}
+            rows={policies.map((p) => ({
+              policy_id: p.policy_id,
+              name: p.name,
+              topic: topics[String(p.policy_id)] ?? null,
+              a: p.a!,
+              b: p.b!,
+              aVotes: aCounts.get(p.policy_id) ?? 0,
+              bVotes: bCounts.get(p.policy_id) ?? 0,
+            }))}
+          />
+        ) : (
+          <p className="text-ink-2">No policies have scores for both members.</p>
+        )}
         <DataTable summary={`All ${policies.length} shared policies as a table`}>
           <table className="w-full text-sm">
-            <thead className="text-left text-xs text-muted">
+            <thead className="text-left text-xs text-ink-2">
               <tr className="border-b border-line">
-                <th className="py-1 pr-4 font-normal">Policy</th>
-                <th className="py-1 pr-4 text-right font-normal">{a.last_name}</th>
-                <th className="py-1 pr-4 text-right font-normal">{b.last_name}</th>
-                <th className="py-1 text-right font-normal">Gap</th>
+                <th className="py-1.5 pr-4 font-normal">Policy</th>
+                <th className="py-1.5 pr-4 text-right font-normal">{a.last_name} score</th>
+                <th className="py-1.5 pr-4 text-right font-normal">votes</th>
+                <th className="py-1.5 pr-4 text-right font-normal">{b.last_name} score</th>
+                <th className="py-1.5 text-right font-normal">votes</th>
               </tr>
             </thead>
-            <tbody className="tabular">
+            <tbody>
               {policies.map((p) => (
                 <tr key={p.policy_id} className="border-b border-line">
-                  <td className="py-1 pr-4">{capitalise(p.name)}</td>
-                  <td className="py-1 pr-4 text-right">{p.a!.toFixed(0)}%</td>
-                  <td className="py-1 pr-4 text-right">{p.b!.toFixed(0)}%</td>
-                  <td className="py-1 text-right">{Math.abs(p.a! - p.b!).toFixed(0)}</td>
+                  <td className="py-1.5 pr-4">{capitalise(p.name)}</td>
+                  <td className="py-1.5 pr-4 text-right">{p.a!.toFixed(0)}%</td>
+                  <td className="py-1.5 pr-4 text-right">{aCounts.get(p.policy_id) ?? 0}</td>
+                  <td className="py-1.5 pr-4 text-right">{p.b!.toFixed(0)}%</td>
+                  <td className="py-1.5 text-right">{bCounts.get(p.policy_id) ?? 0}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </DataTable>
+        {meanGap !== null && (
+          <details className="mt-3 text-sm">
+            <summary className="cursor-pointer text-ink-2 hover:text-ink">Average difference in scores</summary>
+            <p className="mt-2 text-ink-2">
+              Across the {policies.length} policies both have scores for, their scores differ by an average of{" "}
+              <span className="tabular">{meanGap.toFixed(0)}</span> percentage points. This depends on which policies happen to have
+              records for both members, so it isn&apos;t a measure of overall political distance.
+            </p>
+          </details>
+        )}
       </section>
 
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">Recent votes where they disagreed</h2>
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">Recent votes where they disagreed</h2>
         {disagreements.length === 0 ? (
           <p className="mt-3 text-sm text-ink-2">No disagreements found in the loaded divisions.</p>
         ) : (

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPerson, getPolicyPositions, getPolicyVotes, getRecentVotes, type PolicyVote } from "@/lib/queries";
-import { pct, shortDate, splitDivisionName } from "@/lib/format";
+import { PARTICIPATION_DEFINITION, formatDate, pct, shortDate, splitDivisionName } from "@/lib/format";
+import topicData from "../../../../data/policy-topics.json";
 import { Callout, Card, Chip, RowList, StatStrip, WithAside } from "@/components/ui";
 import { PolicyRecord } from "@/components/PolicyRecord";
 
@@ -14,9 +15,12 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
 
   const positions = getPolicyPositions(person.id).filter((p) => p.voted && p.agreement !== null);
   const votesByPolicy = new Map<number, PolicyVote[]>();
-  for (const v of getPolicyVotes(person.id)) {
+  const policyVotes = getPolicyVotes(person.id);
+  for (const v of policyVotes) {
     votesByPolicy.set(v.policy_id, [...(votesByPolicy.get(v.policy_id) ?? []), v]);
   }
+  const counted = policyVotes.filter((v) => v.vote !== null).map((v) => v.date).sort();
+  const topics = topicData.assignments as Record<string, string>;
   // A bill often gets several divisions in a day; show each bill once, at its latest stage.
   const recent: (ReturnType<typeof getRecentVotes>[number] & { others: number })[] = [];
   for (const v of getRecentVotes(person.id, 60)) {
@@ -38,13 +42,13 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
             {
               label: "Recorded-vote participation",
               value: pct(person.votes_possible ? (attended / person.votes_possible) * 100 : null),
-              note: `${attended.toLocaleString()} of ${person.votes_possible.toLocaleString()} eligible divisions`,
+              note: `${attended.toLocaleString()} of ${person.votes_possible.toLocaleString()} eligible divisions, full record`,
             },
             canRebel
               ? {
                   label: "Voted with party majority",
                   value: pct(attended ? (withParty / attended) * 100 : null, withParty === attended ? 0 : 1),
-                  note: `${withParty.toLocaleString()} of ${attended.toLocaleString()} votes cast`,
+                  note: `${withParty.toLocaleString()} of ${attended.toLocaleString()} votes cast, full record`,
                 }
               : { label: "Voted with party majority", value: "—", note: "Independent: no party line" },
             {
@@ -55,17 +59,34 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
           ]}
         />
       )}
+      {person.votes_possible !== null && (
+        <p className="-mt-3 text-xs text-ink-2">
+          Recorded-vote participation: {PARTICIPATION_DEFINITION} &ldquo;Voted with party majority&rdquo; counts votes where they voted
+          the same way as most members of their party.
+        </p>
+      )}
 
       <WithAside
         main={
-          <Card title="How they voted on policies" subtitle="Each policy groups related votes. Select a count to see the votes behind it.">
+          <Card
+            title="How they voted on policies"
+            subtitle={
+              <>
+                Each policy groups related divisions. Counts are this member&apos;s recorded votes
+                {counted.length ? ` from ${formatDate(counted[0])} to ${formatDate(counted[counted.length - 1])}` : ""}; the score is
+                They Vote For You&apos;s weighted agreement across all years. A voting record shows how someone voted, not
+                necessarily what they personally believe.
+              </>
+            }
+          >
             {positions.length > 0 ? (
               <PolicyRecord
                 items={positions.map((p) => ({
                   policy_id: p.policy_id,
                   name: p.name,
                   agreement: p.agreement!,
-                  votes: votesByPolicy.get(p.policy_id),
+                  topic: topics[String(p.policy_id)] ?? null,
+                  votes: votesByPolicy.get(p.policy_id) ?? [],
                 }))}
               />
             ) : (
@@ -86,7 +107,7 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
                   return (
                     <li key={v.id} className="py-4 first:pt-0">
                       <div className="flex flex-wrap gap-1.5">
-                        <Chip tone="accent">
+                        <Chip>
                           {shortDate(v.date)} · Voted {v.vote === "aye" ? "Aye" : "No"}
                         </Chip>
                         {rebelled && <Chip tone="warn">Against party</Chip>}

@@ -23,13 +23,13 @@ export function PartyBadge({ name, full = false }: { name: string; full?: boolea
  * Diverging: red arm, grey midpoint, blue arm.
  */
 export const BANDS = [
-  { key: "against3", label: "Consistently against", max: 5, color: "#a32323" },
-  { key: "against2", label: "Almost always against", max: 15, color: "#d03b3b" },
-  { key: "against1", label: "Generally against", max: 40, color: "#ec9a99" },
-  { key: "mixed", label: "Mixture", max: 60, color: "#b5b3ab" },
-  { key: "for1", label: "Generally for", max: 85, color: "#86b6ef" },
-  { key: "for2", label: "Almost always for", max: 95, color: "#2a78d6" },
-  { key: "for3", label: "Consistently for", max: 100, color: "#184f95" },
+  { key: "against3", label: "Consistently against", max: 5, color: "var(--band-0)" },
+  { key: "against2", label: "Almost always against", max: 15, color: "var(--band-1)" },
+  { key: "against1", label: "Generally against", max: 40, color: "var(--band-2)" },
+  { key: "mixed", label: "Mixture", max: 60, color: "var(--band-3)" },
+  { key: "for1", label: "Generally for", max: 85, color: "var(--band-4)" },
+  { key: "for2", label: "Almost always for", max: 95, color: "var(--band-5)" },
+  { key: "for3", label: "Consistently for", max: 100, color: "var(--band-6)" },
 ] as const;
 
 export function bandIndex(agreement: number): number {

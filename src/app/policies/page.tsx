@@ -11,7 +11,7 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-semibold">Policies</h1>
+        <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">Policies</h1>
         <p className="mt-2 max-w-2xl text-ink-2">
           A policy groups related parliamentary votes on one issue, so you can see where members stand without
           reading every division. Policies are written and maintained by They Vote For You volunteers.

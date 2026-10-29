@@ -12,7 +12,7 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-semibold">Recent votes</h1>
+        <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">Recent votes</h1>
         <p className="mt-2 max-w-2xl text-ink-2">
           A division is a formal recorded vote, where every member present is counted as Aye or No.
         </p>
@@ -21,7 +21,7 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
             <Link
               key={h}
               href={`?house=${h}`}
-              className={h === house ? "font-medium" : "text-accent hover:underline"}
+              className={h === house ? "font-medium" : "link"}
               aria-current={h === house ? "page" : undefined}
             >
               {houseLabel(h)}
@@ -50,8 +50,8 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
                   <StackedBar
                     height={8}
                     segments={[
-                      { key: "aye", value: aye, color: "var(--for)", tip: `Aye: ${aye}` },
-                      { key: "no", value: no, color: "var(--against)", tip: `No: ${no}` },
+                      { key: "aye", value: aye, color: "var(--inline)", tip: `Aye: ${aye}` },
+                      { key: "no", value: no, color: "var(--offline)", tip: `No: ${no}` },
                     ]}
                   />
                 </div>

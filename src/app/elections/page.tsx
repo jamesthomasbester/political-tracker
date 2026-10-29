@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getAnnouncedCandidates, latestElection, seatMargins } from "@/lib/queries";
-import { formatDate, party } from "@/lib/format";
+import { formatDate, party, formatMargin } from "@/lib/format";
 import { DataTable, PartyBadge, partyColor } from "@/components/viz";
 import { marginLabel } from "@/components/ElectionResult";
-import { BarList, Card, Eyebrow, StatStrip } from "@/components/ui";
+import { BarList, Card, Kicker, PageHeader, StatStrip } from "@/components/ui";
 import { listStateElections, stateCandidates } from "@/lib/state";
 
 export const dynamic = "force-dynamic";
@@ -23,31 +23,47 @@ export default function ElectionsPage() {
   };
 
   return (
-    <div className="space-y-8">
-      <header>
-        <Eyebrow parts={[{ label: "Elections" }, { label: "House of Representatives" }]} />
-        <h1 className="mt-3 text-4xl font-semibold">Elections and candidates</h1>
-        <p className="mt-2 max-w-2xl text-ink-2">
-          Who is running where, and how close each seat was last time. Find your electorate by searching your postcode
-          on the <Link href="/" className="link">home page</Link>.
-        </p>
-      </header>
+    <div className="space-y-10">
+      <PageHeader
+        crumbs={[{ label: "Elections" }]}
+        title="Elections"
+        lede="Upcoming elections, who is running, and how close each seat was last time. Federal and state elections are covered separately."
+      />
 
-      {listStateElections()
-        .filter((e) => e.date >= new Date().toISOString().slice(0, 10))
-        .map((e) => (
-          <Link key={e.id} href={`/elections/${e.id}`} className="card block border-l-4 p-6 hover:border-accent" style={{ borderLeftColor: "var(--accent)" }}>
-            <p className="text-xs font-semibold tracking-wider text-ink-2 uppercase">Upcoming</p>
-            <h2 className="mt-1 text-2xl font-semibold">{e.name} →</h2>
-            <p className="mt-1 text-ink-2">
-              {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" })} ·{" "}
-              {stateCandidates(e.id).length} candidates announced so far · results, candidates and profiles for every district
-            </p>
-          </Link>
-        ))}
+      <form action="/" className="card flex flex-wrap items-end gap-3 p-5">
+        <label className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
+          <span className="font-semibold">Find your electorate</span>
+          <span className="text-sm text-ink-2">Enter a postcode to see your federal electorate and, in Victoria, your state district.</span>
+          <input name="q" inputMode="numeric" placeholder="Postcode, e.g. 3040" className="field mt-1" />
+        </label>
+        <button className="btn-primary">Find</button>
+      </form>
 
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">{upcoming ? upcoming.name : "Next federal election"}</h2>
+      <section aria-labelledby="state" className="space-y-4">
+        <div className="border-t border-ink/80 pt-5">
+          <Kicker>State</Kicker>
+          <h2 id="state" className="serif mt-1 text-3xl font-semibold">State elections</h2>
+        </div>
+        {listStateElections()
+          .filter((e) => e.date >= new Date().toISOString().slice(0, 10))
+          .map((e) => (
+            <Link key={e.id} href={`/elections/${e.id}`} className="group block rounded-md bg-surface-2 p-5 hover:bg-accent-soft">
+              <Kicker>Upcoming · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</Kicker>
+              <p className="serif mt-1 text-2xl font-semibold group-hover:underline">{e.name} →</p>
+              <p className="mt-1 text-ink-2">
+                {e.house}: {stateCandidates(e.id).length} candidates announced so far, with previous results and profiles for every district.
+              </p>
+            </Link>
+          ))}
+      </section>
+
+      <section aria-labelledby="federal" className="space-y-6">
+        <div className="border-t border-ink/80 pt-5">
+          <Kicker>Federal · House of Representatives</Kicker>
+          <h2 id="federal" className="serif mt-1 text-3xl font-semibold">Federal elections</h2>
+        </div>
+      <section>
+        <h3 className="text-xl font-semibold">{upcoming ? upcoming.name : "Next federal election"}</h3>
         {upcoming ? (
           <p className="mt-1 text-sm text-ink-2">
             Nominations have closed and the AEC has published the official candidate list. Open any electorate below to
@@ -120,7 +136,7 @@ export default function ElectionsPage() {
                 ),
                 href: `/electorates/${encodeURIComponent(s.electorate)}`,
                 value: margin(s),
-                display: `${margin(s).toFixed(1)} pts`,
+                display: formatMargin(margin(s)),
                 color: partyColor(s.winner_party),
                 sub: `${s.winner} (${party(s.winner_party).short}) over ${s.runner_up} (${party(s.runner_up_party).short})`,
                 subRight: s.changed_hands ? "Changed hands" : undefined,
@@ -159,6 +175,7 @@ export default function ElectionsPage() {
           </Card>
         </>
       )}
+      </section>
     </div>
   );
 }

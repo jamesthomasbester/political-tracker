@@ -2,7 +2,7 @@ import Link from "next/link";
 import { listSenators, lookupPostcode, type Person } from "@/lib/queries";
 import { PartyBadge, partyColor } from "./viz";
 import { listStateElections, statePostcodeDistricts } from "@/lib/state";
-import { slugify } from "@/lib/format";
+import { participation, residentShare, slugify } from "@/lib/format";
 
 const AEC_FINDER = "https://electorate.aec.gov.au/";
 
@@ -12,8 +12,8 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
 
   if (matches.length === 0) {
     return (
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">We couldn&apos;t find postcode {postcode}</h2>
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">We couldn&apos;t find postcode {postcode}</h2>
         <p className="mt-2 text-ink-2">
           It may be a PO box or business postcode, which don&apos;t cover a residential area. Try the postcode where
           you live, or use the <a className="link" href={AEC_FINDER}>AEC electorate finder</a>.
@@ -27,15 +27,15 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
 
   return (
     <div className="space-y-6">
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">
           {split
             ? `Postcode ${postcode} is split across ${matches.length} electorates`
             : `Postcode ${postcode} is in the electorate of ${matches[0].electorate}`}
         </h2>
         {split && (
           <p className="mt-1 text-sm text-ink-2">
-            Which one you&apos;re in depends on your street address. The bars show the share of the postcode&apos;s
+            Which one you&apos;re in depends on your street address. Each bar shows the share of the postcode&apos;s
             residents living in each electorate. To confirm yours, use the{" "}
             <a className="link" href={AEC_FINDER}>AEC electorate finder</a>.
           </p>
@@ -45,16 +45,16 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
           {matches.map((m) => (
             <li key={m.electorate} className="rounded-lg border border-line p-4">
               <div className="flex items-baseline justify-between gap-3">
-                <Link href={`/electorates/${encodeURIComponent(m.electorate)}`} className="text-sm text-accent hover:underline">
+                <Link href={`/electorates/${encodeURIComponent(m.electorate)}`} className="text-sm link">
                   {m.electorate}, {m.state}
                 </Link>
-                {split && <span className="text-sm font-medium tabular">{Math.round(m.share * 100)}%</span>}
+                {split && <span className="text-sm text-ink-2 tabular">{residentShare(m.share)} of residents</span>}
               </div>
               {split && (
                 <div className="mt-1.5 h-1.5 rounded-full bg-grid" aria-hidden>
                   <div
                     className="h-full rounded-full"
-                    style={{ width: `${Math.max(m.share * 100, 1.5)}%`, background: "var(--series-a)" }}
+                    style={{ width: `${Math.max(m.share * 100, 1.5)}%`, background: "var(--bar)" }}
                   />
                 </div>
               )}
@@ -81,7 +81,7 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
 }
 
 function MemberSummary({ person }: { person: Person }) {
-  const attendance = person.votes_possible ? (person.votes_attended! / person.votes_possible) * 100 : null;
+  const pct = participation(person.votes_attended, person.votes_possible);
   return (
     <div className="mt-3">
       <Link href={`/members/${person.id}`} className="text-lg font-semibold hover:underline">
@@ -89,7 +89,7 @@ function MemberSummary({ person }: { person: Person }) {
       </Link>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
         <PartyBadge name={person.party} full />
-        {attendance !== null && <span className="text-xs text-muted tabular">{attendance.toFixed(0)}% attendance</span>}
+        {pct !== null && <span className="text-xs text-ink-2 tabular">{pct.toFixed(0)}% recorded-vote participation</span>}
       </div>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link href={`/members/${person.id}`} className="link">
@@ -110,8 +110,8 @@ function Senators({ state }: { state: string }) {
   const senators = listSenators(state);
   if (senators.length === 0) return null;
   return (
-    <section className="card p-5">
-      <h2 className="text-xl font-semibold">Your senators for {state}</h2>
+    <section className="border-t border-ink/80 pt-5">
+      <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">Your senators for {state}</h2>
       <p className="mt-1 text-sm text-ink-2">
         {state === "ACT" || state === "NT"
           ? "Territories elect two senators each."
@@ -161,11 +161,17 @@ function StateElections({ postcode }: { postcode: string }) {
               <li key={d.district}>
                 <Link href={`/elections/${e.id}/${slugify(d.district)}`} className="inline-block rounded-md border border-accent bg-accent-soft px-3 py-1.5 font-medium">
                   {d.district}
-                  {districts.length > 1 && <span className="font-normal text-ink-2"> · {Math.round(d.share * 100)}%</span>} · candidates →
+                  {" "}→
                 </Link>
               </li>
             ))}
           </ul>
+          {districts.length > 1 && (
+            <p className="mt-3 text-sm text-ink-2">
+              {districts.map((d) => `${residentShare(d.share)} of residents in ${d.district}`).join("; ")} (2021 Census). To confirm,{" "}
+              <a className="link" href="https://www.vec.vic.gov.au/enrolment/check-my-enrolment">check your enrolment with the VEC</a>.
+            </p>
+          )}
         </section>
       ))}
     </>

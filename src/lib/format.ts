@@ -105,8 +105,11 @@ export function hasPartyRecord(name: string): boolean {
 export function splitDivisionName(name: string): { title: string; stage: string | null } {
   const withoutKind = name.replace(/^(Bills|Motions|Business|Documents|Committees|Matters of Public Importance)\s*[—–-]\s*/i, "");
   const i = withoutKind.lastIndexOf(";");
-  if (i === -1) return { title: withoutKind, stage: null };
-  return { title: withoutKind.slice(0, i).trim(), stage: withoutKind.slice(i + 1).trim() };
+  if (i !== -1) return { title: withoutKind.slice(0, i).trim(), stage: withoutKind.slice(i + 1).trim() };
+  // Older titles separate the bill or motion name from the stage with " - ".
+  const parts = withoutKind.split(" - ");
+  if (parts.length > 1) return { title: parts[0].trim(), stage: parts.slice(1).join(" - ").trim() };
+  return { title: withoutKind, stage: null };
 }
 
 export function shortDate(iso: string): string {
@@ -153,4 +156,59 @@ export function nameKey(name: string): string {
 /** "South-West Coast" -> "south-west-coast" */
 export function slugify(name: string): string {
   return name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export type DivisionKind = { label: string; detail: string } | null;
+
+/**
+ * What kind of question a division decided, read only from its official title
+ * (no interpretation): amendments and procedural motions are flagged; other
+ * bill stages are reported as named.
+ */
+export function divisionKind(officialTitle: string): DivisionKind {
+  // Only the stage text after the bill or motion name counts: bill names often
+  // contain "Amendment" ("Online Safety Amendment Bill"). Older titles use " - ".
+  const { stage } = splitDivisionName(officialTitle);
+  const stagePart = stage ?? officialTitle.split(" - ").slice(1).join(" - ");
+  if (/\bamendments?\b/i.test(stagePart)) {
+    return { label: "Amendment", detail: "A vote on changing the text of a bill or motion, not on passing it." };
+  }
+  if (/suspension of standing|standing and sessional orders|\bclosure\b|\bgag\b|adjourn|^business\b/i.test(officialTitle)) {
+    return { label: "Procedural motion", detail: "A vote on how Parliament conducts its business, not on a law itself." };
+  }
+  return null;
+}
+
+/**
+ * One definition of participation everywhere: the share of recorded votes
+ * (divisions) a member was eligible for in which they voted, over their whole
+ * record on They Vote For You.
+ */
+export const PARTICIPATION_LABEL = "Recorded-vote participation";
+export const PARTICIPATION_DEFINITION =
+  "The share of recorded votes (divisions) they were eligible for in which they voted, across their full record on They Vote For You. Divisions are only part of parliamentary work.";
+
+export function participation(attended: number | null, possible: number | null): number | null {
+  return attended === null || !possible ? null : (attended / possible) * 100;
+}
+
+/**
+ * Share of a postcode's residents in an area, for split postcodes. Shares come
+ * from 2021 Census population; tiny shares are shown as "under 1%" rather than 0%.
+ */
+export function residentShare(share: number): string {
+  const pct = share * 100;
+  return pct < 1 ? "under 1%" : `about ${Math.round(pct)}%`;
+}
+
+/**
+ * A winning margin in percentage points. Close margins keep more precision so a
+ * real (non-zero) margin never displays as "0.0"; anything under 0.01 says so.
+ */
+export function formatMargin(points: number): string {
+  const m = Math.abs(points);
+  if (m === 0) return "0 pts";
+  if (m < 0.01) return "under 0.01 pts";
+  if (m < 0.1) return `${m.toFixed(2)} pts`;
+  return `${m.toFixed(1)} pts`;
 }

@@ -1,0 +1,48 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { donorTotals, resolveRecipient, returnState } from "../src/lib/donations";
+
+test("no return is 'missing', not zero", () => {
+  assert.deepEqual(returnState(undefined, []), { kind: "missing" });
+});
+
+test("a nil return is distinct from a return that reports $0", () => {
+  assert.deepEqual(returnState({ nil_return: 1, total_gifts: 0, donor_count: 0 }, []), { kind: "nil" });
+  assert.deepEqual(returnState({ nil_return: 0, total_gifts: 0, donor_count: 0 }, []), { kind: "zero" });
+});
+
+test("named and unnamed amounts add up to the reported total", () => {
+  const s = returnState({ nil_return: 0, total_gifts: 1000, donor_count: 9 }, [
+    { donor: "A", date: null, value: 600 },
+    { donor: "B", date: null, value: 100 },
+  ]);
+  assert.equal(s.kind, "gifts");
+  if (s.kind === "gifts") {
+    assert.equal(s.named, 700);
+    assert.equal(s.unnamed, 300);
+    assert.equal(s.named + s.unnamed, s.total);
+  }
+});
+
+test("switching recipient scope", () => {
+  const all = { member: true, party: true };
+  assert.deepEqual(resolveRecipient(undefined, all), { recipient: "candidate", fellBack: false });
+  assert.deepEqual(resolveRecipient("party", all), { recipient: "party", fellBack: false });
+  assert.deepEqual(resolveRecipient("member", all), { recipient: "member", fellBack: false });
+});
+
+test("an unavailable recipient falls back visibly, never silently", () => {
+  assert.deepEqual(resolveRecipient("party", { member: true, party: false }), { recipient: "candidate", fellBack: true });
+  assert.deepEqual(resolveRecipient("member", { member: false, party: true }), { recipient: "candidate", fellBack: true });
+  assert.deepEqual(resolveRecipient("nonsense", { member: true, party: true }), { recipient: "candidate", fellBack: true });
+});
+
+test("donor totals merge spelling variants and sort by amount", () => {
+  const rows = donorTotals([
+    { donor: "Climate 200 Pty Limited", date: "2025-01-02", value: 100 },
+    { donor: "climate 200  pty limited", date: "2024-12-01", value: 50 },
+    { donor: "Someone", date: null, value: 120 },
+  ]);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows[0], { donor: "Climate 200 Pty Limited", value: 150, gifts: 2, first: "2024-12-01" });
+});

@@ -160,7 +160,7 @@ export default async function MemberInterestsPage({
                 <RowList>
                   {additions.slice(0, 6).map((a) => (
                     <li key={a.id} className="py-4 first:pt-0">
-                      <Chip tone="accent">
+                      <Chip>
                         {a.date ? shortDate(a.date) : "Undated"} · {categoryLabel(a.category)}
                       </Chip>
                       <p className="mt-2 line-clamp-3 text-sm leading-snug">{a.details}</p>
@@ -169,7 +169,7 @@ export default async function MemberInterestsPage({
                 </RowList>
               )}
               {register.alterations.length > 6 && (
-                <Link href="#changes" className="mt-3 inline-block text-sm text-accent hover:underline">
+                <Link href="#changes" className="mt-3 inline-block text-sm link">
                   All {register.alterations.length} changes →
                 </Link>
               )}

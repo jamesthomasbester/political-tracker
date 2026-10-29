@@ -249,12 +249,14 @@ function assignPartyBranches(db: Database.Database) {
     "New South Wales": "NSW", Victoria: "VIC", Queensland: "QLD", "Western Australia": "WA",
     "South Australia": "SA", Tasmania: "TAS", "Australian Capital Territory": "ACT", "Northern Territory": "NT",
   };
-  const insert = db.prepare("INSERT INTO person_party_branch (person_id, branch) VALUES (?, ?)");
+  const insert = db.prepare("INSERT INTO person_party_branch (person_id, branch, basis) VALUES (?, ?, ?)");
 
   for (const p of people) {
     if (/independent/i.test(p.party) || /^(SPK|PRES)$/.test(p.party)) continue;
     let b = branch.get(p.id);
+    let basis = "own-return";
     if (!b) {
+      basis = "party-state";
       const state =
         p.house === "senate"
           ? senateState[p.electorate] ?? p.electorate
@@ -264,7 +266,7 @@ function assignPartyBranches(db: Database.Database) {
       const counts = byPartyState.get(`${short}|${state}`);
       if (counts) b = [...counts.entries()].sort((x, y) => y[1] - x[1])[0][0];
     }
-    if (b) insert.run(p.id, b);
+    if (b) insert.run(p.id, b, basis);
   }
 }
 

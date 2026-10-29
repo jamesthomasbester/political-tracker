@@ -22,7 +22,7 @@ export default async function PartyPage({ params }: { params: Promise<{ slug: st
     <div className="space-y-8">
       <header>
         <Eyebrow parts={[{ label: "Parties" }, { label: party(names[0]).short }]} />
-        <h1 className="mt-3 text-4xl font-semibold">{party(names[0]).short}</h1>
+        <h1 className="mt-3 serif text-[2rem] leading-tight font-semibold sm:text-5xl">{party(names[0]).short}</h1>
         <div className="mt-2">
           <PartyBadge name={names[0]} full />
         </div>
@@ -32,8 +32,8 @@ export default async function PartyPage({ params }: { params: Promise<{ slug: st
         </p>
       </header>
 
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">How this party&apos;s parliamentarians vote</h2>
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">How this party&apos;s parliamentarians vote</h2>
         <p className="mt-1 mb-4 text-sm text-ink-2">
           The average agreement of the party&apos;s current MPs and senators with each policy, counting only those with
           a voting record on it (at least 3). New candidates have no record of their own, so this is the best guide to
@@ -53,8 +53,8 @@ export default async function PartyPage({ params }: { params: Promise<{ slug: st
         )}
       </section>
 
-      <section className="card p-5">
-        <h2 className="text-xl font-semibold">Current parliamentarians</h2>
+      <section className="border-t border-ink/80 pt-5">
+        <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">Current parliamentarians</h2>
         <ul className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
           {members.map((m) => (
             <li key={m.id}>

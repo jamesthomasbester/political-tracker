@@ -35,6 +35,7 @@ export type Division = {
   possible_turnout: number | null;
   rebellions: number | null;
   summary: string | null;
+  edited: number | null;
 };
 
 /** People with a policy comparison row are current members; others only appear in old votes. */
@@ -304,36 +305,6 @@ export function getInterestStatement(personId: number) {
   return { statement, interests, alterations };
 }
 
-export type InterestHit = Interest & {
-  person_id: number;
-  first_name: string;
-  last_name: string;
-  party: string;
-  electorate: string;
-  house: string;
-};
-
-/** Search every declared interest and later alteration across all members. */
-export function searchInterests(opts: { q?: string; category?: string; limit?: number }) {
-  const params = { q: opts.q ? `%${opts.q}%` : null, category: opts.category || null, limit: opts.limit ?? 200 };
-  return getDb()
-    .prepare(
-      `SELECT * FROM (
-         SELECT i.id, i.category, i.holder, i.summary, NULL AS date, 'statement' AS kind,
-                p.id AS person_id, p.first_name, p.last_name, p.party, p.electorate, p.house
-         FROM interests i JOIN interest_statements s ON s.aph_id = i.aph_id JOIN people p ON p.id = s.person_id
-         UNION ALL
-         SELECT a.id, a.category, a.holder, a.details, a.date, a.kind,
-                p.id, p.first_name, p.last_name, p.party, p.electorate, p.house
-         FROM interest_alterations a JOIN interest_statements s ON s.aph_id = a.aph_id JOIN people p ON p.id = s.person_id
-       )
-       WHERE (@q IS NULL OR summary LIKE @q) AND (@category IS NULL OR category = @category)
-       ORDER BY last_name, first_name
-       LIMIT @limit`,
-    )
-    .all(params) as (InterestHit & { date: string | null; kind: string })[];
-}
-
 /** How many members declared at least one interest in each category. */
 export function interestCategoryCounts() {
   return getDb()
@@ -591,8 +562,11 @@ export function getMpReturns(personId: number) {
   }));
 }
 
-export function getPartyBranch(personId: number): string | null {
-  return (getDb().prepare("SELECT branch FROM person_party_branch WHERE person_id = ?").get(personId) as { branch: string } | undefined)?.branch ?? null;
+/** The party branch linked to a member, and how that link was made (see person_party_branch). */
+export function getPartyBranch(personId: number): { branch: string; basis: "own-return" | "party-state" } | null {
+  return (getDb().prepare("SELECT branch, basis FROM person_party_branch WHERE person_id = ?").get(personId) as
+    | { branch: string; basis: "own-return" | "party-state" }
+    | undefined) ?? null;
 }
 
 export function partyFinancialYears(branch: string): string[] {
@@ -620,4 +594,15 @@ export function getPartyReceipts(branch: string, financialYear: string) {
     )
     .all(branch, financialYear) as { receipt_type: string; value: number }[];
   return { donors, byType };
+}
+
+/** Date range of the divisions both members voted in. */
+export function sharedVoteRange(aId: number, bId: number) {
+  return getDb()
+    .prepare(
+      `SELECT MIN(d.date) AS first, MAX(d.date) AS last FROM votes a
+       JOIN votes b ON b.division_id = a.division_id JOIN divisions d ON d.id = a.division_id
+       WHERE a.person_id = ? AND b.person_id = ?`,
+    )
+    .get(aId, bId) as { first: string | null; last: string | null };
 }

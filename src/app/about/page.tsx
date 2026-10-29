@@ -8,7 +8,7 @@ export default function AboutPage() {
 
   return (
     <article className="max-w-3xl space-y-6 text-ink-2">
-      <h1 className="text-3xl font-semibold text-ink">About the data</h1>
+      <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">About the data</h1>
       <p>
         Every vote shown here is public. This site doesn&apos;t add opinion or commentary. It reorganises the official
         record so it&apos;s easier to search, read and compare.

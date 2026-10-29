@@ -1,0 +1,39 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const LINKS = [
+  { href: "/", label: "Members", match: (p: string) => p === "/" || p.startsWith("/members") },
+  { href: "/elections", label: "Elections", match: (p: string) => p.startsWith("/elections") || p.startsWith("/electorates") },
+  { href: "/compare", label: "Compare", match: (p: string) => p.startsWith("/compare") },
+  { href: "/policies", label: "Policies", match: (p: string) => p.startsWith("/policies") || p.startsWith("/parties") },
+  { href: "/interests", label: "Interests", match: (p: string) => p.startsWith("/interests") },
+  { href: "/divisions", label: "Votes", match: (p: string) => p.startsWith("/divisions") },
+  { href: "/about", label: "About", match: (p: string) => p.startsWith("/about") },
+];
+
+/** Global navigation. The current section has a green underline and aria-current. */
+export function SiteNav() {
+  const pathname = usePathname();
+  return (
+    <ul className="flex flex-wrap gap-x-5 sm:gap-x-7">
+      {LINKS.map((l) => {
+        const active = l.match(pathname);
+        return (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-11 items-center border-b-[3px] pt-1 text-[0.9375rem] ${
+                active ? "border-accent font-semibold text-ink" : "border-transparent text-ink-2 hover:border-rule hover:text-ink"
+              }`}
+            >
+              {l.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

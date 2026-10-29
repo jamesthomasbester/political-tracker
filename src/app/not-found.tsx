@@ -2,10 +2,21 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="card p-8">
-      <h1 className="text-2xl font-semibold">Not found</h1>
-      <p className="mt-2 text-ink-2">That member, policy or vote isn&apos;t in the database.</p>
-      <Link href="/" className="mt-4 inline-block link">Back to members</Link>
+    <div className="max-w-2xl space-y-4">
+      <p className="kicker">Not found</p>
+      <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">We couldn&apos;t find that page</h1>
+      <p className="text-ink-2">
+        That member, policy, vote or electorate isn&apos;t in the data loaded here. It may have been renamed, or the link may be
+        mistyped.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/" className="btn-primary">
+          Search for a member
+        </Link>
+        <Link href="/elections" className="btn-secondary">
+          Browse elections
+        </Link>
+      </div>
     </div>
   );
 }
