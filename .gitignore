@@ -9,3 +9,7 @@ data/*.db-*
 data/cache/
 data/abs/
 data/*.log
+public/photos/
+data/publish/
+infra/node_modules/
+infra/cdk.out/

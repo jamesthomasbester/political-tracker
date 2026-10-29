@@ -306,6 +306,23 @@ CREATE TABLE IF NOT EXISTS office_terms (
   PRIMARY KEY (person_id, kind, role, start_date)
 );
 
+-- Each person's official Parliament (APH) ID, from OpenAustralia's people.csv.
+CREATE TABLE IF NOT EXISTS person_aph_ids (
+  person_id INTEGER PRIMARY KEY REFERENCES people(id),
+  aph_id    TEXT NOT NULL
+);
+
+-- Openly licensed photos from Wikimedia Commons, matched by APH ID through Wikidata.
+CREATE TABLE IF NOT EXISTS person_photos (
+  person_id   INTEGER PRIMARY KEY REFERENCES people(id),
+  file        TEXT NOT NULL,              -- served path, e.g. /photos/10809.jpg
+  source_url  TEXT NOT NULL,              -- the Commons file page
+  artist      TEXT,
+  credit      TEXT,
+  license     TEXT NOT NULL,
+  license_url TEXT
+);
+
 -- Time in the chair as Speaker (from data/presiding-officers.json).
 CREATE TABLE IF NOT EXISTS presiding_terms (
   person_id  INTEGER NOT NULL REFERENCES people(id),

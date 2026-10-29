@@ -1,0 +1,11 @@
+{
+  "app": "npx tsx bin/app.ts",
+  "context": {
+    "region": "ap-southeast-2",
+    "repository": "https://github.com/jamesthomasbester/political-tracker",
+    "branch": "main",
+    "domain": "",
+    "amplifyAppId": "d36hmb04okq68p",
+    "amplifyRoleArn": "arn:aws:iam::717279717442:role/service-role/AmplifySSRLoggingRole-d08b2c7e-32c8-40c8-a1da-6b5f293574e4"
+  }
+}

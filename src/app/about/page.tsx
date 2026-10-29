@@ -192,6 +192,19 @@ export default function AboutPage() {
             </dd>
           </div>
           <div>
+            <dt className="font-semibold text-ink">Photos</dt>
+            <dd>
+              Member photos come from{" "}
+              <a href="https://commons.wikimedia.org/" className="link">
+                Wikimedia Commons
+              </a>
+              , matched to each parliamentarian through their official Parliament ID on Wikidata. Only photos under Creative
+              Commons Attribution (including ShareAlike) licences, CC0 or in the public domain are used, and each is credited
+              with its author and licence on the member&apos;s page. Members without such a photo, and candidates who
+              haven&apos;t been in federal Parliament, are shown with their initials.
+            </dd>
+          </div>
+          <div>
             <dt className="font-semibold text-ink">Voted differently from party colleagues (calculated, v1)</dt>
             <dd>
               Compares a vote with how the member&apos;s party colleagues voted in the same division, using the party they

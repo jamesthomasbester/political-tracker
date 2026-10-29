@@ -69,7 +69,12 @@ export async function ingestService(db: Database.Database) {
   const unusedCorrections: string[] = [];
   db.transaction(() => {
     // Full replace: the source is the complete record.
-    db.exec("DELETE FROM service_terms; DELETE FROM presiding_terms; DELETE FROM office_terms;");
+    db.exec("DELETE FROM service_terms; DELETE FROM presiding_terms; DELETE FROM office_terms; DELETE FROM person_aph_ids;");
+    const insertAph = db.prepare("INSERT INTO person_aph_ids (person_id, aph_id) VALUES (?, ?)");
+    for (const r of people) {
+      const id = Number(r[0]) + TVFY_ID_OFFSET;
+      if (/^\d+$/.test(r[0]?.trim() ?? "") && r[1]?.trim() && known.has(id)) insertAph.run(id, r[1].trim().toUpperCase());
+    }
     for (const { terms } of parsed) {
       for (const t of terms) {
         const id = t.personCount + TVFY_ID_OFFSET;

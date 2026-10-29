@@ -83,6 +83,20 @@ export function getPerson(id: number): Person | undefined {
   return getDb().prepare("SELECT * FROM people WHERE id = ?").get(id) as Person | undefined;
 }
 
+export type Photo = {
+  person_id: number;
+  file: string;
+  source_url: string;
+  artist: string | null;
+  credit: string | null;
+  license: string;
+  license_url: string | null;
+};
+
+export function getPhoto(personId: number): Photo | undefined {
+  return getDb().prepare("SELECT * FROM person_photos WHERE person_id = ?").get(personId) as Photo | undefined;
+}
+
 export type ServiceTerm = { house: string; start_date: string; end_date: string | null; reason: string | null };
 export type OfficeTerm = { kind: "minister" | "shadow"; role: string; start_date: string; end_date: string | null; corrected: number };
 

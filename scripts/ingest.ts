@@ -16,6 +16,7 @@ import { ingestElections } from "./ingest-elections";
 import { ingestDonations } from "./ingest-donations";
 import { ingestVic } from "./ingest-vic";
 import { ingestService } from "./ingest-service";
+import { ingestPhotos } from "./ingest-photos";
 
 const API = "https://theyvoteforyou.org.au/api/v1";
 const CACHE_DIR = path.resolve("data/cache");
@@ -354,6 +355,7 @@ async function main() {
     await ingestPolicyDivisionVotes();
   }
   await ingestService(db);
+  await ingestPhotos(db);
   await ingestInterests(db);
   await ingestElections(db);
   await ingestDonations(db);

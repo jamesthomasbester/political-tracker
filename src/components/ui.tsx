@@ -240,6 +240,18 @@ export function SegmentedLinks({ options, active }: { options: { key: string; la
  * exists, so every person gets the same visual weight. An optional party
  * colour appears only as a thin edge, never as the fill.
  */
+/** A person's photo where an openly licensed one exists, otherwise their initials. Decorative: the name is always shown beside it. */
+export function Avatar({ name, photo, size = 64, edge }: { name: string; photo?: { file: string } | null; size?: number; edge?: string }) {
+  if (!photo) return <Initials name={name} size={size} edge={edge} />;
+  return (
+    <span aria-hidden className="relative inline-block shrink-0 overflow-hidden rounded-md bg-surface-2" style={{ width: size, height: size }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- small local thumbnails */}
+      <img src={photo.file} alt="" width={size} height={size} loading="lazy" className="size-full object-cover object-top" />
+      {edge && <span className="absolute inset-x-0 bottom-0 h-1" style={{ background: edge }} />}
+    </span>
+  );
+}
+
 export function Initials({ name, size = 64, edge }: { name: string; size?: number; edge?: string }) {
   const parts = name.split(/\s+/).filter(Boolean);
   const letters = ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();

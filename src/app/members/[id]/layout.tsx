@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCareer, getPerson, personState } from "@/lib/queries";
+import { getCareer, getPerson, getPhoto, personState } from "@/lib/queries";
 import { formatDate, houseLabel, partyName } from "@/lib/format";
-import { Chip, Eyebrow, Initials, Kicker } from "@/components/ui";
+import { Avatar, Chip, Eyebrow, Kicker } from "@/components/ui";
 import { partyColor } from "@/components/viz";
 import { Tabs } from "@/components/Tabs";
 
@@ -15,6 +15,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
   // When each current role began, where the role records have it.
   const since = new Map(getCareer(person.id).offices.filter((o) => !o.end_date).map((o) => [o.role, o.start_date]));
   const state = personState(person);
+  const photo = getPhoto(person.id);
   const base = `/members/${person.id}`;
   const role = person.house === "senate" ? `Senator for ${person.electorate}` : `Member for ${person.electorate}`;
 
@@ -29,7 +30,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
           ]}
         />
         <div className="flex flex-wrap items-start gap-5">
-          <Initials name={`${person.first_name} ${person.last_name}`} size={88} edge={partyColor(person.party)} />
+          <Avatar name={`${person.first_name} ${person.last_name}`} photo={photo} size={88} edge={partyColor(person.party)} />
           <div className="min-w-0 flex-1 space-y-2">
             <Kicker>Federal Parliament · {houseLabel(person.house)}</Kicker>
             <h1 className="serif text-[2.25rem] leading-tight font-semibold sm:text-5xl">
@@ -48,6 +49,23 @@ export default async function MemberLayout({ children, params }: { children: Rea
                   </Chip>
                 ))}
               </div>
+            )}
+            {photo && (
+              <p className="text-xs text-ink-2">
+                Photo:{" "}
+                <a href={photo.source_url} className="link">
+                  {photo.artist ?? "Wikimedia Commons"}
+                </a>
+                ,{" "}
+                {photo.license_url ? (
+                  <a href={photo.license_url} className="link">
+                    {photo.license}
+                  </a>
+                ) : (
+                  photo.license
+                )}
+                , via Wikimedia Commons
+              </p>
             )}
           </div>
           <Link href={`/compare?a=${person.id}`} className="btn-secondary text-sm">

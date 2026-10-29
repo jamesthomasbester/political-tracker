@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { hasPartyRecord, party, partySlug } from "@/lib/format";
-import { partyNamesInParliament } from "@/lib/queries";
+import { getPhoto, partyNamesInParliament } from "@/lib/queries";
 import { partyColor } from "./viz";
-import { Chip, Initials } from "./ui";
+import { Avatar, Chip } from "./ui";
 
 export type CandidateItem = {
   key: string;
@@ -24,7 +24,7 @@ export function CandidateList({ items }: { items: CandidateItem[] }) {
     <ul className="divide-y divide-rule">
       {items.map((c) => (
         <li key={c.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 py-5 sm:gap-x-5">
-          <Initials name={c.name} size={64} edge={partyColor(c.party)} />
+          <Avatar name={c.name} photo={c.person_id ? getPhoto(c.person_id) : null} size={64} edge={partyColor(c.party)} />
           <div className="min-w-0 space-y-1.5">
             <h3 className="serif text-xl font-semibold sm:text-2xl">{c.name}</h3>
             <p className="flex items-center gap-2 text-[0.9375rem]">
