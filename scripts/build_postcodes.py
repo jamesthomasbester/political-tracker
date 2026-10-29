@@ -30,11 +30,14 @@ import openpyxl
 ASGS = "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/allocation-files"
 SOURCES = {
     "CED_2025_AUST.xlsx": f"{ASGS}/CED_2025_AUST.xlsx",
+    "SED_2025_AUST.xlsx": f"{ASGS}/SED_2025_AUST.xlsx",
     "POA_2021_AUST.xlsx": f"{ASGS}/POA_2021_AUST.xlsx",
     "mb_counts_2021.xlsx": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
 }
 DOWNLOAD_DIR = Path("data/abs")
 OUTPUT = Path("data/postcodes.csv")
+# State districts, for state elections. Victoria's boundaries date from the 2021 redivision.
+STATE_OUTPUTS = {"VIC": Path("data/postcodes-vic.csv")}
 MIN_SHARE = 0.01  # drop slivers under 1% of a postcode's residents
 
 STATE_ABBR = {
@@ -85,20 +88,37 @@ def main():
         mb_pop[str(r["MB_CODE_2021"])] = int(r["Person"] or 0)
 
     print("Reading postal areas…")
+    mb_poa = {}
+    for r in rows(DOWNLOAD_DIR / "POA_2021_AUST.xlsx", "MB_CODE_2021"):
+        poa = str(r["POA_CODE_2021"])
+        if poa.isdigit():  # skip "No usual address" and similar non-spatial codes
+            mb_poa[str(r["MB_CODE_2021"])] = poa
+
+    write(allocate(mb_poa, mb_ced, mb_pop), OUTPUT, "electorate")
+
+    print("Reading state districts…")
+    mb_sed = {}
+    for r in rows(DOWNLOAD_DIR / "SED_2025_AUST.xlsx", "MB_CODE_2021"):
+        mb_sed[str(r["MB_CODE_2021"])] = (r["SED_NAME_2025"], STATE_ABBR.get(r["STATE_NAME_2021"], ""), r["AREA_ALBERS_SQKM"] or 0)
+    for state, path in STATE_OUTPUTS.items():
+        in_state = {mb: v for mb, v in mb_sed.items() if v[1] == state}
+        write(allocate(mb_poa, in_state, mb_pop), path, "district")
+
+
+def allocate(mb_poa, mb_division, mb_pop):
+    """Share of each postcode's residents (or land area, if unpopulated) in each division."""
     people = defaultdict(lambda: defaultdict(float))
     area = defaultdict(lambda: defaultdict(float))
     states = {}
-    for r in rows(DOWNLOAD_DIR / "POA_2021_AUST.xlsx", "MB_CODE_2021"):
-        mb = str(r["MB_CODE_2021"])
-        poa = str(r["POA_CODE_2021"])
-        if mb not in mb_ced or not poa.isdigit():
-            continue  # "No usual address" and similar non-spatial codes
-        ced, state, sqkm = mb_ced[mb]
-        if ced.startswith(("No usual", "Migratory")):
+    for mb, poa in mb_poa.items():
+        if mb not in mb_division:
             continue
-        people[poa][ced] += mb_pop.get(mb, 0)
-        area[poa][ced] += sqkm
-        states[ced] = state
+        division, state, sqkm = mb_division[mb]
+        if division.startswith(("No usual", "Migratory", "Unclassified")):
+            continue
+        people[poa][division] += mb_pop.get(mb, 0)
+        area[poa][division] += sqkm
+        states[division] = state
 
     out = []
     for poa in sorted(area):
@@ -112,13 +132,23 @@ def main():
             if i > 0 and share < MIN_SHARE:
                 break
             out.append((poa, ced, states[ced], round(share, 3)))
+    return out
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT, "w", newline="") as f:
+
+def write(out, path, column):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["postcode", "electorate", "state", "share"])
-        w.writerows(out)
-    print(f"Wrote {len(out)} rows for {len({r[0] for r in out})} postcodes to {OUTPUT}")
+        if column == "district":
+            # ABS names state districts with their upper-house region: "Essendon (Northern Metropolitan)".
+            w.writerow(["postcode", "district", "region", "state", "share"])
+            for poa, name, state, share in out:
+                district, _, region = name.partition(" (")
+                w.writerow([poa, district, region.rstrip(")"), state, share])
+        else:
+            w.writerow(["postcode", column, "state", "share"])
+            w.writerows(out)
+    print(f"Wrote {len(out)} rows for {len({r[0] for r in out})} postcodes to {path}")
 
 
 if __name__ == "__main__":

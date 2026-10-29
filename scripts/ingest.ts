@@ -14,6 +14,7 @@ import { loadPostcodes } from "./load-postcodes";
 import { ingestInterests } from "./ingest-interests";
 import { ingestElections } from "./ingest-elections";
 import { ingestDonations } from "./ingest-donations";
+import { ingestVic } from "./ingest-vic";
 
 const API = "https://theyvoteforyou.org.au/api/v1";
 const CACHE_DIR = path.resolve("data/cache");
@@ -325,6 +326,7 @@ async function main() {
   await ingestInterests(db);
   await ingestElections(db);
   await ingestDonations(db);
+  ingestVic(db);
   setMeta(db, "source", "theyvoteforyou");
   setMeta(db, "updated_at", new Date().toISOString());
   console.log("Done.");

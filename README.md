@@ -34,7 +34,9 @@ Ingest options:
 | `/members/[id]/interests` | Their full register of interests, plus every change notified since |
 | `/interests` | Search every parliamentarian's declarations (e.g. "Qantas"), category overview, latest declarations |
 | `/electorates/[name]` | Sitting member, next-election candidates, last result (first preferences and final two), postcodes |
-| `/elections` | Next-election candidates and every seat ranked by margin |
+| `/elections` | Upcoming elections, next-election candidates, and every federal seat ranked by margin |
+| `/elections/vic-2026` | Victorian state election: key dates, postcode finder, all 88 districts by margin, who's running |
+| `/elections/vic-2026/[district]` | ABC-style seat guide: last result (first preferences and final two), sitting member, 2026 candidates with sourced profiles |
 | `/parties/[slug]` | A party's average voting record on every policy, as context for candidates without their own record |
 | `/compare?a=&b=` | How often two members vote together, their biggest policy differences, recent votes where they split |
 | `/policies`, `/policies/[id]` | How each party's members line up on an issue, and the votes behind it |
@@ -66,7 +68,27 @@ population. To move to new boundaries, change the CED file in `scripts/build_pos
 Limitations: ABS postal areas approximate Australia Post postcodes, and PO-box-only postcodes aren't included.
 Where a postcode is split, the site lists every electorate and links to the AEC electorate finder.
 
-## Candidates for the next election
+## Victorian state election 2026
+
+Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`, which doesn't need the network.
+
+| File | Source | Refresh with |
+| --- | --- | --- |
+| `results.json` | VEC 2022 district results, plus by-elections since then; final-two counts from the VEC's indicative distributions | `npx tsx scripts/vic/fetch-results.ts` then `uv run scripts/vic/fill_tcp.py` (only when there's a new by-election) |
+| `members.json` | Current members, from the Hansard members list (corrected edition, 15 Oct 2026) | Edit by hand when a seat changes |
+| `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles | `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts` |
+| `election.json` | Key dates from the VEC | Edit by hand |
+| `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
+
+**Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,
+and each lists its sources. New profiles are saved with `"reviewed": false` and shown as "Draft profile ·
+not yet reviewed" until a person checks them against the sources and sets `"reviewed": true`. No photos are
+used, because candidate photos are copyrighted; the cards show initials instead.
+
+**After nominations close** (12 noon, 9 November 2026), the VEC publishes the official list. Import it,
+set `status` to `"nominated"`, and add ballot positions.
+
+## Candidates for the next federal election
 
 The AEC only publishes the official candidate list after nominations close. Until then:
 

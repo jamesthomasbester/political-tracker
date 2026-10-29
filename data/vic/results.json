@@ -1,0 +1,8459 @@
+[
+ {
+  "district": "Albert Park",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/albert-park-district-results",
+  "first_preferences": [
+   {
+    "name": "TAYLOR, Nina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14254,
+    "pct": 36.45
+   },
+   {
+    "name": "SHERSON, Lauren",
+    "party": "Liberal",
+    "votes": 11659,
+    "pct": 29.81
+   },
+   {
+    "name": "SAMIOTIS, Kim",
+    "party": "Australian Greens",
+    "votes": 8178,
+    "pct": 20.91
+   },
+   {
+    "name": "DRAGWIDGE, Georgie",
+    "party": "Independent",
+    "votes": 2294,
+    "pct": 5.87
+   },
+   {
+    "name": "WESTWOOD, Cassandra",
+    "party": "Animal Justice Party",
+    "votes": 1207,
+    "pct": 3.09
+   },
+   {
+    "name": "SMART, Lance",
+    "party": "Liberal Democrats",
+    "votes": 534,
+    "pct": 1.37
+   },
+   {
+    "name": "ANTUNOVIC, Elizabeth",
+    "party": "Freedom Party of Victoria",
+    "votes": 518,
+    "pct": 1.32
+   },
+   {
+    "name": "BRADEA, Viorel",
+    "party": "Family First Victoria",
+    "votes": 466,
+    "pct": 1.19
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "TAYLOR, Nina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23916,
+    "pct": 61.15
+   },
+   {
+    "name": "SHERSON, Lauren",
+    "party": "Liberal",
+    "votes": 15194,
+    "pct": 38.85
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "TAYLOR, Nina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23916,
+    "pct": 61.15
+   },
+   {
+    "name": "SHERSON, Lauren",
+    "party": "Liberal",
+    "votes": 15194,
+    "pct": 38.85
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/albert-park-district-results"
+ },
+ {
+  "district": "Ashwood",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ashwood-district-results",
+  "first_preferences": [
+   {
+    "name": "FREGON, Matt",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18014,
+    "pct": 40.29
+   },
+   {
+    "name": "JUDAH, Asher",
+    "party": "Liberal",
+    "votes": 16618,
+    "pct": 37.17
+   },
+   {
+    "name": "MORGAN, Peter",
+    "party": "Australian Greens",
+    "votes": 6612,
+    "pct": 14.79
+   },
+   {
+    "name": "GRIFFITHS, Milton",
+    "party": "Animal Justice Party",
+    "votes": 880,
+    "pct": 1.97
+   },
+   {
+    "name": "GEYER, Keith",
+    "party": "Family First Victoria",
+    "votes": 847,
+    "pct": 1.89
+   },
+   {
+    "name": "SALOUMI, Lynnette",
+    "party": "Independent",
+    "votes": 704,
+    "pct": 1.57
+   },
+   {
+    "name": "BAKER, Norman F.",
+    "party": "Freedom Party of Victoria",
+    "votes": 568,
+    "pct": 1.27
+   },
+   {
+    "name": "DOYLE, Michael",
+    "party": "Independent",
+    "votes": 467,
+    "pct": 1.04
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "FREGON, Matt",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25106,
+    "pct": 56.15
+   },
+   {
+    "name": "JUDAH, Asher",
+    "party": "Liberal",
+    "votes": 19604,
+    "pct": 43.85
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "FREGON, Matt",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25106,
+    "pct": 56.15
+   },
+   {
+    "name": "JUDAH, Asher",
+    "party": "Liberal",
+    "votes": 19604,
+    "pct": 43.85
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ashwood-district-results"
+ },
+ {
+  "district": "Bass",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bass-district-results",
+  "first_preferences": [
+   {
+    "name": "CRUGNALE, Jordan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13478,
+    "pct": 32.55
+   },
+   {
+    "name": "BROWN, Aaron",
+    "party": "Liberal",
+    "votes": 12482,
+    "pct": 30.15
+   },
+   {
+    "name": "TESSARI, Brett",
+    "party": "The Nationals",
+    "votes": 5506,
+    "pct": 13.3
+   },
+   {
+    "name": "BUGBIRD, Callum",
+    "party": "Australian Greens",
+    "votes": 3369,
+    "pct": 8.14
+   },
+   {
+    "name": "O'NEILL, Mark",
+    "party": "Labour DLP",
+    "votes": 1465,
+    "pct": 3.54
+   },
+   {
+    "name": "VERHAGEN, Martin",
+    "party": "Family First Victoria",
+    "votes": 1164,
+    "pct": 2.81
+   },
+   {
+    "name": "MOUSELLIS, Elly",
+    "party": "Animal Justice Party",
+    "votes": 1085,
+    "pct": 2.62
+   },
+   {
+    "name": "MUNDAY, Marcus",
+    "party": "Freedom Party of Victoria",
+    "votes": 1013,
+    "pct": 2.45
+   },
+   {
+    "name": "JOBE, Jeni",
+    "party": "Independent",
+    "votes": 970,
+    "pct": 2.34
+   },
+   {
+    "name": "EDWARDS, Meg",
+    "party": "Independent",
+    "votes": 872,
+    "pct": 2.11
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CRUGNALE, Jordan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20803,
+    "pct": 50.24
+   },
+   {
+    "name": "BROWN, Aaron",
+    "party": "Liberal",
+    "votes": 20601,
+    "pct": 49.76
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CRUGNALE, Jordan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20803,
+    "pct": 50.24
+   },
+   {
+    "name": "BROWN, Aaron",
+    "party": "Liberal",
+    "votes": 20601,
+    "pct": 49.76
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bass-district-results"
+ },
+ {
+  "district": "Bayswater",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bayswater-district-results",
+  "first_preferences": [
+   {
+    "name": "TAYLOR, Jackson",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17609,
+    "pct": 41.34
+   },
+   {
+    "name": "WAKELING, Nick",
+    "party": "Liberal",
+    "votes": 15174,
+    "pct": 35.62
+   },
+   {
+    "name": "SIRNINGER RANKIN, Nadia",
+    "party": "Australian Greens",
+    "votes": 3151,
+    "pct": 7.4
+   },
+   {
+    "name": "HEAP, Ashley",
+    "party": "Legalise Cannabis Victoria",
+    "votes": 1653,
+    "pct": 3.88
+   },
+   {
+    "name": "COOMBES, Gary",
+    "party": "Family First Victoria",
+    "votes": 1397,
+    "pct": 3.28
+   },
+   {
+    "name": "DOLAN, Thomas",
+    "party": "Labour DLP",
+    "votes": 948,
+    "pct": 2.23
+   },
+   {
+    "name": "FIELD, Chris",
+    "party": "Freedom Party of Victoria",
+    "votes": 937,
+    "pct": 2.2
+   },
+   {
+    "name": "MACKALLAH, Chloe",
+    "party": "Independent",
+    "votes": 890,
+    "pct": 2.09
+   },
+   {
+    "name": "WORMALD, Alyssa",
+    "party": "Animal Justice Party",
+    "votes": 840,
+    "pct": 1.97
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "TAYLOR, Jackson",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23101,
+    "pct": 54.23
+   },
+   {
+    "name": "WAKELING, Nick",
+    "party": "Liberal",
+    "votes": 19498,
+    "pct": 45.77
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "TAYLOR, Jackson",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23101,
+    "pct": 54.23
+   },
+   {
+    "name": "WAKELING, Nick",
+    "party": "Liberal",
+    "votes": 19498,
+    "pct": 45.77
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bayswater-district-results"
+ },
+ {
+  "district": "Bellarine",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bellarine-district-results",
+  "first_preferences": [
+   {
+    "name": "MARCHANT, Alison",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20103,
+    "pct": 42.63
+   },
+   {
+    "name": "GRIGAU, Donnie",
+    "party": "Liberal",
+    "votes": 15617,
+    "pct": 33.12
+   },
+   {
+    "name": "SEMMENS, Rachel",
+    "party": "Australian Greens",
+    "votes": 5537,
+    "pct": 11.74
+   },
+   {
+    "name": "FENTON, Sarah",
+    "party": "Independent",
+    "votes": 2158,
+    "pct": 4.58
+   },
+   {
+    "name": "CARDILINI, Adam",
+    "party": "Animal Justice Party",
+    "votes": 1088,
+    "pct": 2.31
+   },
+   {
+    "name": "MANUELL, Guy",
+    "party": "Family First Victoria",
+    "votes": 1033,
+    "pct": 2.19
+   },
+   {
+    "name": "RITCHIE, Brett Anthony",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 770,
+    "pct": 1.63
+   },
+   {
+    "name": "MUSE, Kylee",
+    "party": "Freedom Party of Victoria",
+    "votes": 458,
+    "pct": 0.97
+   },
+   {
+    "name": "TAYLOR, Brendan",
+    "party": "Angry Victorians Party",
+    "votes": 389,
+    "pct": 0.82
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "MARCHANT, Alison",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27567,
+    "pct": 58.46
+   },
+   {
+    "name": "GRIGAU, Donnie",
+    "party": "Liberal",
+    "votes": 19586,
+    "pct": 41.54
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "MARCHANT, Alison",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27567,
+    "pct": 58.46
+   },
+   {
+    "name": "GRIGAU, Donnie",
+    "party": "Liberal",
+    "votes": 19586,
+    "pct": 41.54
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bellarine-district-results"
+ },
+ {
+  "district": "Benambra",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/benambra-district-results",
+  "first_preferences": [
+   {
+    "name": "TILLEY, Bill",
+    "party": "Liberal",
+    "votes": 17658,
+    "pct": 42.93
+   },
+   {
+    "name": "HAWKINS, Jacqui",
+    "party": "Independent",
+    "votes": 13038,
+    "pct": 31.7
+   },
+   {
+    "name": "TAIT, Mark",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 5375,
+    "pct": 13.07
+   },
+   {
+    "name": "BRADY, Luke",
+    "party": "Australian Greens",
+    "votes": 1592,
+    "pct": 3.87
+   },
+   {
+    "name": "FUERY, Mike",
+    "party": "Animal Justice Party",
+    "votes": 1170,
+    "pct": 2.84
+   },
+   {
+    "name": "STRATTON, Janelle",
+    "party": "Family First Victoria",
+    "votes": 815,
+    "pct": 1.98
+   },
+   {
+    "name": "ROSSITER, Dean",
+    "party": "Liberal Democrats",
+    "votes": 804,
+    "pct": 1.95
+   },
+   {
+    "name": "O'BRIEN, Adrian James",
+    "party": "Freedom Party of Victoria",
+    "votes": 683,
+    "pct": 1.66
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "TILLEY, Bill",
+    "party": "Liberal",
+    "votes": 20956,
+    "pct": 50.94
+   },
+   {
+    "name": "HAWKINS, Jacqui",
+    "party": "Independent",
+    "votes": 20179,
+    "pct": 49.06
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "TILLEY, Bill",
+    "party": "Liberal",
+    "votes": 20956,
+    "pct": 50.94
+   },
+   {
+    "name": "HAWKINS, Jacqui",
+    "party": "Independent",
+    "votes": 20179,
+    "pct": 49.06
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/benambra-district-results"
+ },
+ {
+  "district": "Bendigo East",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bendigo-east-district-results",
+  "first_preferences": [
+   {
+    "name": "ALLAN, Jacinta",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22010,
+    "pct": 48.3
+   },
+   {
+    "name": "SCHADE, Darin",
+    "party": "Liberal",
+    "votes": 12478,
+    "pct": 27.38
+   },
+   {
+    "name": "TOLHURST, Michael James",
+    "party": "Australian Greens",
+    "votes": 3944,
+    "pct": 8.66
+   },
+   {
+    "name": "MIHAIL, Ben",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 2597,
+    "pct": 5.7
+   },
+   {
+    "name": "LAURIE, James",
+    "party": "Independent",
+    "votes": 1603,
+    "pct": 3.52
+   },
+   {
+    "name": "McLELLAND-HOWE, Vyonne",
+    "party": "Animal Justice Party",
+    "votes": 1574,
+    "pct": 3.45
+   },
+   {
+    "name": "KEETELAAR, Evelyn",
+    "party": "Family First Victoria",
+    "votes": 1362,
+    "pct": 2.99
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "ALLAN, Jacinta",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22802,
+    "pct": 50.04
+   },
+   {
+    "name": "SCHADE, Darin",
+    "party": "Liberal",
+    "votes": 13450,
+    "pct": 29.52
+   },
+   {
+    "name": "TOLHURST, Michael James",
+    "party": "Australian Greens",
+    "votes": 4929,
+    "pct": 10.82
+   },
+   {
+    "name": "MIHAIL, Ben",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 4387,
+    "pct": 9.63
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "ALLAN, Jacinta",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27727,
+    "pct": 60.85
+   },
+   {
+    "name": "SCHADE, Darin",
+    "party": "Liberal",
+    "votes": 17841,
+    "pct": 39.15
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/2c77f7d7a7934c4a85eb6b67aa65322f.xls"
+ },
+ {
+  "district": "Bendigo West",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bendigo-west-district-results",
+  "first_preferences": [
+   {
+    "name": "EDWARDS, Maree",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18704,
+    "pct": 46.47
+   },
+   {
+    "name": "PRICE, Ken",
+    "party": "Liberal",
+    "votes": 10057,
+    "pct": 24.99
+   },
+   {
+    "name": "SEARLE, James",
+    "party": "Australian Greens",
+    "votes": 4634,
+    "pct": 11.51
+   },
+   {
+    "name": "TAYLOR, Wayne",
+    "party": "Legalise Cannabis Victoria",
+    "votes": 2175,
+    "pct": 5.4
+   },
+   {
+    "name": "SERPELL, Steve",
+    "party": "Family First Victoria",
+    "votes": 1704,
+    "pct": 4.23
+   },
+   {
+    "name": "MAXWELL, Victoria",
+    "party": "Animal Justice Party",
+    "votes": 1040,
+    "pct": 2.58
+   },
+   {
+    "name": "BANSEMER, Matt",
+    "party": "Independent",
+    "votes": 979,
+    "pct": 2.43
+   },
+   {
+    "name": "WOOLLEY, Richard James",
+    "party": "Freedom Party of Victoria",
+    "votes": 606,
+    "pct": 1.51
+   },
+   {
+    "name": "NUSKE, Marilyn",
+    "party": "Independent",
+    "votes": 349,
+    "pct": 0.87
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "EDWARDS, Maree",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20396,
+    "pct": 50.68
+   },
+   {
+    "name": "PRICE, Ken",
+    "party": "Liberal",
+    "votes": 13233,
+    "pct": 32.88
+   },
+   {
+    "name": "SEARLE, James",
+    "party": "Australian Greens",
+    "votes": 6619,
+    "pct": 16.45
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "EDWARDS, Maree",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25999,
+    "pct": 64.6
+   },
+   {
+    "name": "PRICE, Ken",
+    "party": "Liberal",
+    "votes": 14249,
+    "pct": 35.4
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/7daa40951e124d2381095c214705fa59.xls"
+ },
+ {
+  "district": "Bentleigh",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bentleigh-district-results",
+  "first_preferences": [
+   {
+    "name": "STAIKOS, Nick",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20656,
+    "pct": 45.78
+   },
+   {
+    "name": "TAYLOR-HAYNES, Debbie",
+    "party": "Liberal",
+    "votes": 16401,
+    "pct": 36.35
+   },
+   {
+    "name": "GALLI-MCROSTIE, Alana",
+    "party": "Australian Greens",
+    "votes": 4845,
+    "pct": 10.74
+   },
+   {
+    "name": "RYAN, Paul",
+    "party": "Family First Victoria",
+    "votes": 1331,
+    "pct": 2.95
+   },
+   {
+    "name": "HARRIS, David",
+    "party": "Animal Justice Party",
+    "votes": 1098,
+    "pct": 2.43
+   },
+   {
+    "name": "GNIESLAW, Simon",
+    "party": "Independent",
+    "votes": 789,
+    "pct": 1.75
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "STAIKOS, Nick",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26188,
+    "pct": 58.04
+   },
+   {
+    "name": "TAYLOR-HAYNES, Debbie",
+    "party": "Liberal",
+    "votes": 18932,
+    "pct": 41.96
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "STAIKOS, Nick",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26188,
+    "pct": 58.04
+   },
+   {
+    "name": "TAYLOR-HAYNES, Debbie",
+    "party": "Liberal",
+    "votes": 18932,
+    "pct": 41.96
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bentleigh-district-results"
+ },
+ {
+  "district": "Berwick",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/berwick-district-results",
+  "first_preferences": [
+   {
+    "name": "BATTIN, Brad",
+    "party": "Liberal",
+    "votes": 20031,
+    "pct": 45.23
+   },
+   {
+    "name": "ZAVEER, Malik",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15874,
+    "pct": 35.84
+   },
+   {
+    "name": "PERRY, Hayley",
+    "party": "Australian Greens",
+    "votes": 4297,
+    "pct": 9.7
+   },
+   {
+    "name": "HAUPT, Kerry",
+    "party": "Freedom Party of Victoria",
+    "votes": 1570,
+    "pct": 3.54
+   },
+   {
+    "name": "van der HORST, Joel",
+    "party": "Family First Victoria",
+    "votes": 1488,
+    "pct": 3.36
+   },
+   {
+    "name": "DOLHEGUY, Katherine",
+    "party": "Animal Justice Party",
+    "votes": 1029,
+    "pct": 2.32
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "BATTIN, Brad",
+    "party": "Liberal",
+    "votes": 22192,
+    "pct": 50.11
+   },
+   {
+    "name": "ZAVEER, Malik",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16503,
+    "pct": 37.26
+   },
+   {
+    "name": "PERRY, Hayley",
+    "party": "Australian Greens",
+    "votes": 5594,
+    "pct": 12.63
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "BATTIN, Brad",
+    "party": "Liberal",
+    "votes": 24230,
+    "pct": 54.71
+   },
+   {
+    "name": "ZAVEER, Malik",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20058,
+    "pct": 45.29
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/4a79857f811b46ca98300bd7a4102f2f.xls"
+ },
+ {
+  "district": "Box Hill",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/box-hill-district-results",
+  "first_preferences": [
+   {
+    "name": "HAMER, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18340,
+    "pct": 41.35
+   },
+   {
+    "name": "WERNER, Nicole Ta-Ei",
+    "party": "Liberal",
+    "votes": 15593,
+    "pct": 35.15
+   },
+   {
+    "name": "SHAN, Joanne",
+    "party": "Australian Greens",
+    "votes": 6267,
+    "pct": 14.13
+   },
+   {
+    "name": "DEAN, Paul",
+    "party": "Labour DLP",
+    "votes": 1083,
+    "pct": 2.44
+   },
+   {
+    "name": "FOLLONI, Sebastian",
+    "party": "Animal Justice Party",
+    "votes": 824,
+    "pct": 1.86
+   },
+   {
+    "name": "ONG, Gary",
+    "party": "Family First Victoria",
+    "votes": 809,
+    "pct": 1.82
+   },
+   {
+    "name": "RIERA, Alicia",
+    "party": "Freedom Party of Victoria",
+    "votes": 541,
+    "pct": 1.22
+   },
+   {
+    "name": "TSENG, Wayne",
+    "party": "Independent",
+    "votes": 464,
+    "pct": 1.05
+   },
+   {
+    "name": "LISTON, Cameron",
+    "party": "Independent",
+    "votes": 435,
+    "pct": 0.98
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HAMER, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25383,
+    "pct": 57.23
+   },
+   {
+    "name": "WERNER, Nicole Ta-Ei",
+    "party": "Liberal",
+    "votes": 18973,
+    "pct": 42.77
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HAMER, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25383,
+    "pct": 57.23
+   },
+   {
+    "name": "WERNER, Nicole Ta-Ei",
+    "party": "Liberal",
+    "votes": 18973,
+    "pct": 42.77
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/box-hill-district-results"
+ },
+ {
+  "district": "Brighton",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/brighton-district-results",
+  "first_preferences": [
+   {
+    "name": "NEWBURY, James",
+    "party": "Liberal",
+    "votes": 18791,
+    "pct": 45.61
+   },
+   {
+    "name": "CRAWFORD, Louise",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10164,
+    "pct": 24.67
+   },
+   {
+    "name": "DEKIERE, Sarah",
+    "party": "Australian Greens",
+    "votes": 5680,
+    "pct": 13.79
+   },
+   {
+    "name": "FREDERICO, Felicity",
+    "party": "Independent",
+    "votes": 3749,
+    "pct": 9.1
+   },
+   {
+    "name": "GIBSON, Sally",
+    "party": "Independent",
+    "votes": 941,
+    "pct": 2.28
+   },
+   {
+    "name": "WALKER, Alicia",
+    "party": "Animal Justice Party",
+    "votes": 851,
+    "pct": 2.07
+   },
+   {
+    "name": "SCIOLA, Nick",
+    "party": "Family First Victoria",
+    "votes": 558,
+    "pct": 1.35
+   },
+   {
+    "name": "CASLEY, John Tiger",
+    "party": "Independent",
+    "votes": 251,
+    "pct": 0.61
+   },
+   {
+    "name": "TIMMS, Allan L.",
+    "party": "Independent",
+    "votes": 211,
+    "pct": 0.51
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "NEWBURY, James",
+    "party": "Liberal",
+    "votes": 20730,
+    "pct": 50.32
+   },
+   {
+    "name": "CRAWFORD, Louise",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 11850,
+    "pct": 28.76
+   },
+   {
+    "name": "DEKIERE, Sarah",
+    "party": "Australian Greens",
+    "votes": 8616,
+    "pct": 20.91
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "NEWBURY, James",
+    "party": "Liberal",
+    "votes": 22710,
+    "pct": 55.13
+   },
+   {
+    "name": "CRAWFORD, Louise",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18486,
+    "pct": 44.87
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/557b7dd359bb407795e1ca8e330dac6c.xlsx"
+ },
+ {
+  "district": "Broadmeadows",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/broadmeadows-district-results",
+  "first_preferences": [
+   {
+    "name": "MATTHEWS-WARD, Kathleen",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15899,
+    "pct": 45.71
+   },
+   {
+    "name": "DUZOVA, Baris",
+    "party": "Liberal",
+    "votes": 8044,
+    "pct": 23.13
+   },
+   {
+    "name": "AGUILUS, Joe",
+    "party": "Australian Greens",
+    "votes": 2908,
+    "pct": 8.36
+   },
+   {
+    "name": "HASSAN, Omar",
+    "party": "Victorian Socialists",
+    "votes": 2795,
+    "pct": 8.04
+   },
+   {
+    "name": "TAM, Bienne",
+    "party": "Family First Victoria",
+    "votes": 1611,
+    "pct": 4.63
+   },
+   {
+    "name": "ELMUSTAPHA, Mohamad",
+    "party": "Independent",
+    "votes": 1316,
+    "pct": 3.78
+   },
+   {
+    "name": "FEILD, Candace",
+    "party": "Animal Justice Party",
+    "votes": 1030,
+    "pct": 2.96
+   },
+   {
+    "name": "SUTTER, Ben",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 815,
+    "pct": 2.34
+   },
+   {
+    "name": "HUYBREGTS, Arie",
+    "party": "Independent",
+    "votes": 362,
+    "pct": 1.04
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "MATTHEWS-WARD, Kathleen",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18063,
+    "pct": 51.94
+   },
+   {
+    "name": "DUZOVA, Baris",
+    "party": "Liberal",
+    "votes": 10416,
+    "pct": 29.95
+   },
+   {
+    "name": "AGUILUS, Joe",
+    "party": "Australian Greens",
+    "votes": 6301,
+    "pct": 18.12
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "MATTHEWS-WARD, Kathleen",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22781,
+    "pct": 65.5
+   },
+   {
+    "name": "DUZOVA, Baris",
+    "party": "Liberal",
+    "votes": 11999,
+    "pct": 34.5
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/9d65e221c13548a7ae659cae20d6db77.xls"
+ },
+ {
+  "district": "Brunswick",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/brunswick-district-results",
+  "first_preferences": [
+   {
+    "name": "READ, Tim",
+    "party": "Australian Greens",
+    "votes": 18959,
+    "pct": 43.64
+   },
+   {
+    "name": "WILLIAMS, Mike",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12392,
+    "pct": 28.52
+   },
+   {
+    "name": "NGUYEN, Minh Quan",
+    "party": "Liberal",
+    "votes": 4723,
+    "pct": 10.87
+   },
+   {
+    "name": "JIMENEZ, Nahui",
+    "party": "Victorian Socialists",
+    "votes": 3506,
+    "pct": 8.07
+   },
+   {
+    "name": "EVANS, Shea",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 1933,
+    "pct": 4.45
+   },
+   {
+    "name": "LAMARCHE-BEAUCHESNE, Rachel",
+    "party": "Animal Justice Party",
+    "votes": 699,
+    "pct": 1.61
+   },
+   {
+    "name": "HELOU, Anthony",
+    "party": "Independent",
+    "votes": 551,
+    "pct": 1.27
+   },
+   {
+    "name": "SHAKER, Lilian Sabry",
+    "party": "Family First Victoria",
+    "votes": 529,
+    "pct": 1.22
+   },
+   {
+    "name": "TAYLOR, Kenneth Charles",
+    "party": "Independent",
+    "votes": 153,
+    "pct": 0.35
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "READ, Tim",
+    "party": "Australian Greens",
+    "votes": 23959,
+    "pct": 55.15
+   },
+   {
+    "name": "WILLIAMS, Mike",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13854,
+    "pct": 31.89
+   },
+   {
+    "name": "NGUYEN, Minh Quan",
+    "party": "Liberal",
+    "votes": 5632,
+    "pct": 12.96
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "READ, Tim",
+    "party": "Australian Greens",
+    "votes": 27664,
+    "pct": 63.68
+   },
+   {
+    "name": "WILLIAMS, Mike",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15781,
+    "pct": 36.32
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/7d94f0c5c3014955b9389f4318fb6a91.xls"
+ },
+ {
+  "district": "Bulleen",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bulleen-district-results",
+  "first_preferences": [
+   {
+    "name": "GUY, Matthew",
+    "party": "Liberal",
+    "votes": 20645,
+    "pct": 48.06
+   },
+   {
+    "name": "ROGERS, Ian",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14052,
+    "pct": 32.71
+   },
+   {
+    "name": "STAFFORD, Kellie",
+    "party": "Australian Greens",
+    "votes": 4576,
+    "pct": 10.65
+   },
+   {
+    "name": "PATRIKIOS, Voula",
+    "party": "Freedom Party of Victoria",
+    "votes": 1172,
+    "pct": 2.73
+   },
+   {
+    "name": "STOKES, Jason",
+    "party": "Family First Victoria",
+    "votes": 1014,
+    "pct": 2.36
+   },
+   {
+    "name": "JAFARI, Elnaz",
+    "party": "Animal Justice Party",
+    "votes": 867,
+    "pct": 2.02
+   },
+   {
+    "name": "SABHLOK, Sanjeev",
+    "party": "Independent",
+    "votes": 419,
+    "pct": 0.98
+   },
+   {
+    "name": "VINCENT, David",
+    "party": "Independent",
+    "votes": 214,
+    "pct": 0.5
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "GUY, Matthew",
+    "party": "Liberal",
+    "votes": 22374,
+    "pct": 52.08
+   },
+   {
+    "name": "ROGERS, Ian",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14829,
+    "pct": 34.52
+   },
+   {
+    "name": "STAFFORD, Kellie",
+    "party": "Australian Greens",
+    "votes": 5756,
+    "pct": 13.4
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "GUY, Matthew",
+    "party": "Liberal",
+    "votes": 24030,
+    "pct": 55.94
+   },
+   {
+    "name": "ROGERS, Ian",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18929,
+    "pct": 44.06
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/9d444edeabcf4bffa200aef0e7ab4004.xls"
+ },
+ {
+  "district": "Bundoora",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bundoora-district-results",
+  "first_preferences": [
+   {
+    "name": "BROOKS, Colin",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19288,
+    "pct": 47.82
+   },
+   {
+    "name": "TOMAR, Sahil",
+    "party": "Liberal",
+    "votes": 11167,
+    "pct": 27.68
+   },
+   {
+    "name": "O'BRIEN, Julie",
+    "party": "Australian Greens",
+    "votes": 5311,
+    "pct": 13.17
+   },
+   {
+    "name": "LU, Andrew",
+    "party": "Freedom Party of Victoria",
+    "votes": 1637,
+    "pct": 4.06
+   },
+   {
+    "name": "JONES, Ethan",
+    "party": "Family First Victoria",
+    "votes": 1294,
+    "pct": 3.21
+   },
+   {
+    "name": "HOLGATE, Bella",
+    "party": "Animal Justice Party",
+    "votes": 1231,
+    "pct": 3.05
+   },
+   {
+    "name": "KOELMEYER, Eric",
+    "party": "Independent",
+    "votes": 408,
+    "pct": 1.01
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "BROOKS, Colin",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20316,
+    "pct": 50.37
+   },
+   {
+    "name": "TOMAR, Sahil",
+    "party": "Liberal",
+    "votes": 13296,
+    "pct": 32.96
+   },
+   {
+    "name": "O'BRIEN, Julie",
+    "party": "Australian Greens",
+    "votes": 6724,
+    "pct": 16.67
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "BROOKS, Colin",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25288,
+    "pct": 62.69
+   },
+   {
+    "name": "TOMAR, Sahil",
+    "party": "Liberal",
+    "votes": 15048,
+    "pct": 37.31
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/3965d87308e14b748c12b57c2920e845.xls"
+ },
+ {
+  "district": "Carrum",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/carrum-district-results",
+  "first_preferences": [
+   {
+    "name": "KILKENNY, Sonya",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21586,
+    "pct": 49.85
+   },
+   {
+    "name": "BUCHANAN, Bec",
+    "party": "Liberal",
+    "votes": 13141,
+    "pct": 30.35
+   },
+   {
+    "name": "LILLICO, Jayde",
+    "party": "Australian Greens",
+    "votes": 3282,
+    "pct": 7.58
+   },
+   {
+    "name": "EREVNIDIS, Georgia",
+    "party": "Freedom Party of Victoria",
+    "votes": 1750,
+    "pct": 4.04
+   },
+   {
+    "name": "CAMERON, Jeremy",
+    "party": "Family First Victoria",
+    "votes": 1354,
+    "pct": 3.13
+   },
+   {
+    "name": "MACGREGOR OWEN, Taylor",
+    "party": "Animal Justice Party",
+    "votes": 1201,
+    "pct": 2.77
+   },
+   {
+    "name": "WILLIS, Damian",
+    "party": "Independent",
+    "votes": 986,
+    "pct": 2.28
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "KILKENNY, Sonya",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21666,
+    "pct": 50.04
+   },
+   {
+    "name": "BUCHANAN, Bec",
+    "party": "Liberal",
+    "votes": 13247,
+    "pct": 30.59
+   },
+   {
+    "name": "LILLICO, Jayde",
+    "party": "Australian Greens",
+    "votes": 3341,
+    "pct": 7.72
+   },
+   {
+    "name": "EREVNIDIS, Georgia",
+    "party": "Freedom Party of Victoria",
+    "votes": 2268,
+    "pct": 5.24
+   },
+   {
+    "name": "CAMERON, Jeremy",
+    "party": "Family First Victoria",
+    "votes": 1510,
+    "pct": 3.49
+   },
+   {
+    "name": "MACGREGOR OWEN, Taylor",
+    "party": "Animal Justice Party",
+    "votes": 1268,
+    "pct": 2.93
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "KILKENNY, Sonya",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25871,
+    "pct": 59.76
+   },
+   {
+    "name": "BUCHANAN, Bec",
+    "party": "Liberal",
+    "votes": 17423,
+    "pct": 40.24
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/d8c474e30b0e4bb5b9eaf12f6562d504.xls"
+ },
+ {
+  "district": "Caulfield",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/caulfield-district-results",
+  "first_preferences": [
+   {
+    "name": "SOUTHWICK, David",
+    "party": "Liberal",
+    "votes": 18088,
+    "pct": 44.46
+   },
+   {
+    "name": "HAREL, Lior",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 11301,
+    "pct": 27.78
+   },
+   {
+    "name": "IAMPOLSKI, Rachel",
+    "party": "Australian Greens",
+    "votes": 6447,
+    "pct": 15.85
+   },
+   {
+    "name": "KALTMANN, Nomi",
+    "party": "Independent",
+    "votes": 2643,
+    "pct": 6.5
+   },
+   {
+    "name": "MYERSON, Asher",
+    "party": "Animal Justice Party",
+    "votes": 908,
+    "pct": 2.23
+   },
+   {
+    "name": "ABELMAN, Michael",
+    "party": "Liberal Democrats",
+    "votes": 739,
+    "pct": 1.82
+   },
+   {
+    "name": "EDWELL, Lynne",
+    "party": "Family First Victoria",
+    "votes": 557,
+    "pct": 1.37
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "SOUTHWICK, David",
+    "party": "Liberal",
+    "votes": 21183,
+    "pct": 52.07
+   },
+   {
+    "name": "HAREL, Lior",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19500,
+    "pct": 47.93
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "SOUTHWICK, David",
+    "party": "Liberal",
+    "votes": 21183,
+    "pct": 52.07
+   },
+   {
+    "name": "HAREL, Lior",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19500,
+    "pct": 47.93
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/caulfield-district-results"
+ },
+ {
+  "district": "Clarinda",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/clarinda-district-results",
+  "first_preferences": [
+   {
+    "name": "TAK, Meng Heang",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18441,
+    "pct": 45.46
+   },
+   {
+    "name": "RICHARDSON, Anthony",
+    "party": "Liberal",
+    "votes": 11593,
+    "pct": 28.58
+   },
+   {
+    "name": "MOFFETT, Jessamine",
+    "party": "Australian Greens",
+    "votes": 3227,
+    "pct": 7.96
+   },
+   {
+    "name": "WHITE, Caroline",
+    "party": "Independent",
+    "votes": 3167,
+    "pct": 7.81
+   },
+   {
+    "name": "HASTINGS, Karen",
+    "party": "Family First Victoria",
+    "votes": 1215,
+    "pct": 3
+   },
+   {
+    "name": "VO, Hung",
+    "party": "Independent",
+    "votes": 1122,
+    "pct": 2.77
+   },
+   {
+    "name": "LITCHFIELD, Sue",
+    "party": "Animal Justice Party",
+    "votes": 1005,
+    "pct": 2.48
+   },
+   {
+    "name": "WOLFE, Steve",
+    "party": "Freedom Party of Victoria",
+    "votes": 794,
+    "pct": 1.96
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "TAK, Meng Heang",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21954,
+    "pct": 54.12
+   },
+   {
+    "name": "RICHARDSON, Anthony",
+    "party": "Liberal",
+    "votes": 12921,
+    "pct": 31.85
+   },
+   {
+    "name": "WHITE, Caroline",
+    "party": "Independent",
+    "votes": 5689,
+    "pct": 14.02
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "TAK, Meng Heang",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24416,
+    "pct": 60.19
+   },
+   {
+    "name": "RICHARDSON, Anthony",
+    "party": "Liberal",
+    "votes": 16148,
+    "pct": 39.81
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/730ff04d136c43b9a70018573a045ed9.xls"
+ },
+ {
+  "district": "Cranbourne",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/cranbourne-district-results",
+  "first_preferences": [
+   {
+    "name": "RICHARDS, Pauline",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18853,
+    "pct": 46.18
+   },
+   {
+    "name": "SINGH, Jagdeep",
+    "party": "Liberal",
+    "votes": 11230,
+    "pct": 27.51
+   },
+   {
+    "name": "VEMPATI, Kiran",
+    "party": "Australian Greens",
+    "votes": 2282,
+    "pct": 5.59
+   },
+   {
+    "name": "HARVEY, Bradley",
+    "party": "Family First Victoria",
+    "votes": 2249,
+    "pct": 5.51
+   },
+   {
+    "name": "NORTON, Chris",
+    "party": "Labour DLP",
+    "votes": 2044,
+    "pct": 5.01
+   },
+   {
+    "name": "HANSEN, Gerardine Frances",
+    "party": "Freedom Party of Victoria",
+    "votes": 1790,
+    "pct": 4.38
+   },
+   {
+    "name": "PHILPOTT, Peter Bernard",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 1126,
+    "pct": 2.76
+   },
+   {
+    "name": "BRENNAN, Gwynne",
+    "party": "Animal Justice Party",
+    "votes": 1006,
+    "pct": 2.46
+   },
+   {
+    "name": "RAGUPATHY, Ravi",
+    "party": "Independent",
+    "votes": 242,
+    "pct": 0.59
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "RICHARDS, Pauline",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21931,
+    "pct": 53.72
+   },
+   {
+    "name": "SINGH, Jagdeep",
+    "party": "Liberal",
+    "votes": 12973,
+    "pct": 31.78
+   },
+   {
+    "name": "HARVEY, Bradley",
+    "party": "Family First Victoria",
+    "votes": 5918,
+    "pct": 14.5
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "RICHARDS, Pauline",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24073,
+    "pct": 58.97
+   },
+   {
+    "name": "SINGH, Jagdeep",
+    "party": "Liberal",
+    "votes": 16749,
+    "pct": 41.03
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/14a6e1041f314d84b3e6b8100fe99a64.xls"
+ },
+ {
+  "district": "Croydon",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/croydon-district-results",
+  "first_preferences": [
+   {
+    "name": "HODGETT, David",
+    "party": "Liberal",
+    "votes": 19605,
+    "pct": 42.96
+   },
+   {
+    "name": "GRASSO, Sorina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15564,
+    "pct": 34.1
+   },
+   {
+    "name": "POWELL, Brendan",
+    "party": "Australian Greens",
+    "votes": 4940,
+    "pct": 10.82
+   },
+   {
+    "name": "NEBAUER, Dan",
+    "party": "Family First Victoria",
+    "votes": 2051,
+    "pct": 4.49
+   },
+   {
+    "name": "de WIT, Sophia",
+    "party": "Labour DLP",
+    "votes": 1978,
+    "pct": 4.33
+   },
+   {
+    "name": "McDONALD-ECKERSALL, Harley",
+    "party": "Animal Justice Party",
+    "votes": 1501,
+    "pct": 3.29
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HODGETT, David",
+    "party": "Liberal",
+    "votes": 23446,
+    "pct": 51.37
+   },
+   {
+    "name": "GRASSO, Sorina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22193,
+    "pct": 48.63
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HODGETT, David",
+    "party": "Liberal",
+    "votes": 23446,
+    "pct": 51.37
+   },
+   {
+    "name": "GRASSO, Sorina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22193,
+    "pct": 48.63
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/croydon-district-results"
+ },
+ {
+  "district": "Dandenong",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/dandenong-district-results",
+  "first_preferences": [
+   {
+    "name": "WILLIAMS, Gabrielle",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21677,
+    "pct": 54.87
+   },
+   {
+    "name": "BROADLEY, Karen",
+    "party": "Liberal",
+    "votes": 8475,
+    "pct": 21.45
+   },
+   {
+    "name": "KIRWAN, Matthew",
+    "party": "Australian Greens",
+    "votes": 3215,
+    "pct": 8.14
+   },
+   {
+    "name": "HARMSE, Audrey",
+    "party": "Family First Victoria",
+    "votes": 2719,
+    "pct": 6.88
+   },
+   {
+    "name": "LEVCHENKO, Anthony",
+    "party": "Freedom Party of Victoria",
+    "votes": 1478,
+    "pct": 3.74
+   },
+   {
+    "name": "KLOP, Andrew",
+    "party": "Animal Justice Party",
+    "votes": 982,
+    "pct": 2.49
+   },
+   {
+    "name": "TURNER, Tham",
+    "party": "Liberal Democrats",
+    "votes": 961,
+    "pct": 2.43
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WILLIAMS, Gabrielle",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27390,
+    "pct": 69.11
+   },
+   {
+    "name": "BROADLEY, Karen",
+    "party": "Liberal",
+    "votes": 12245,
+    "pct": 30.89
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WILLIAMS, Gabrielle",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26970,
+    "pct": 68.27
+   },
+   {
+    "name": "BROADLEY, Karen",
+    "party": "Liberal",
+    "votes": 12535,
+    "pct": 31.73
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/87b653a8e41b49de8a240c074ba2435a.xls"
+ },
+ {
+  "district": "Eildon",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eildon-district-results",
+  "first_preferences": [
+   {
+    "name": "McLEISH, Cindy",
+    "party": "Liberal",
+    "votes": 20119,
+    "pct": 47.45
+   },
+   {
+    "name": "JUDD, Jane",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12284,
+    "pct": 28.97
+   },
+   {
+    "name": "MIKELSONS, Wil",
+    "party": "Australian Greens",
+    "votes": 4753,
+    "pct": 11.21
+   },
+   {
+    "name": "LACEY, Tim",
+    "party": "Family First Victoria",
+    "votes": 1437,
+    "pct": 3.39
+   },
+   {
+    "name": "RUSIC, Joshua",
+    "party": "Freedom Party of Victoria",
+    "votes": 1426,
+    "pct": 3.36
+   },
+   {
+    "name": "BOND, Chloe",
+    "party": "Animal Justice Party",
+    "votes": 1340,
+    "pct": 3.16
+   },
+   {
+    "name": "CORDNER HUNT, Kammy",
+    "party": "Independent",
+    "votes": 581,
+    "pct": 1.37
+   },
+   {
+    "name": "THORNTON, Robert",
+    "party": "Independent",
+    "votes": 459,
+    "pct": 1.08
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "McLEISH, Cindy",
+    "party": "Liberal",
+    "votes": 22615,
+    "pct": 53.34
+   },
+   {
+    "name": "JUDD, Jane",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13192,
+    "pct": 31.11
+   },
+   {
+    "name": "MIKELSONS, Wil",
+    "party": "Australian Greens",
+    "votes": 6592,
+    "pct": 15.55
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "McLEISH, Cindy",
+    "party": "Liberal",
+    "votes": 24162,
+    "pct": 56.99
+   },
+   {
+    "name": "JUDD, Jane",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18237,
+    "pct": 43.01
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/c6c45fb4d2bf4f5bafb0f2b0367e0c5e.xls"
+ },
+ {
+  "district": "Eltham",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eltham-district-results",
+  "first_preferences": [
+   {
+    "name": "WARD, Vicki",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19509,
+    "pct": 44.5
+   },
+   {
+    "name": "McCLINTOCK, Jason",
+    "party": "Liberal",
+    "votes": 15615,
+    "pct": 35.61
+   },
+   {
+    "name": "GRIMES, Alex",
+    "party": "Australian Greens",
+    "votes": 5897,
+    "pct": 13.45
+   },
+   {
+    "name": "STUBLEY, Hugh",
+    "party": "Family First Victoria",
+    "votes": 1118,
+    "pct": 2.55
+   },
+   {
+    "name": "MARSHALL, Catriona",
+    "party": "Animal Justice Party",
+    "votes": 995,
+    "pct": 2.27
+   },
+   {
+    "name": "KARIMI, Leila",
+    "party": "Labour DLP",
+    "votes": 710,
+    "pct": 1.62
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WARD, Vicki",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25870,
+    "pct": 59
+   },
+   {
+    "name": "McCLINTOCK, Jason",
+    "party": "Liberal",
+    "votes": 17974,
+    "pct": 41
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WARD, Vicki",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25870,
+    "pct": 59
+   },
+   {
+    "name": "McCLINTOCK, Jason",
+    "party": "Liberal",
+    "votes": 17974,
+    "pct": 41
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eltham-district-results"
+ },
+ {
+  "district": "Essendon",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/essendon-district-results",
+  "first_preferences": [
+   {
+    "name": "PEARSON, Danny",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17196,
+    "pct": 41.07
+   },
+   {
+    "name": "BARONESSA, Angelo",
+    "party": "Liberal",
+    "votes": 12331,
+    "pct": 29.45
+   },
+   {
+    "name": "PRENTIS, Jared",
+    "party": "Australian Greens",
+    "votes": 6344,
+    "pct": 15.15
+   },
+   {
+    "name": "DADICH, Daniel Nair",
+    "party": "Victorian Socialists",
+    "votes": 1951,
+    "pct": 4.66
+   },
+   {
+    "name": "WILLIAMS, Gayle",
+    "party": "Animal Justice Party",
+    "votes": 1173,
+    "pct": 2.8
+   },
+   {
+    "name": "HOPE, Nicholas",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 1018,
+    "pct": 2.43
+   },
+   {
+    "name": "WRIGHT, David",
+    "party": "Freedom Party of Victoria",
+    "votes": 1006,
+    "pct": 2.4
+   },
+   {
+    "name": "MUIR, Margaret",
+    "party": "Family First Victoria",
+    "votes": 848,
+    "pct": 2.03
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "PEARSON, Danny",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26146,
+    "pct": 62.45
+   },
+   {
+    "name": "BARONESSA, Angelo",
+    "party": "Liberal",
+    "votes": 15721,
+    "pct": 37.55
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "PEARSON, Danny",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26146,
+    "pct": 62.45
+   },
+   {
+    "name": "BARONESSA, Angelo",
+    "party": "Liberal",
+    "votes": 15721,
+    "pct": 37.55
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/essendon-district-results"
+ },
+ {
+  "district": "Eureka",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eureka-district-results",
+  "first_preferences": [
+   {
+    "name": "SETTLE, Michaela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18531,
+    "pct": 40.96
+   },
+   {
+    "name": "TATCHELL, Paul",
+    "party": "Liberal",
+    "votes": 14320,
+    "pct": 31.65
+   },
+   {
+    "name": "McCOLL, Sam",
+    "party": "Australian Greens",
+    "votes": 4887,
+    "pct": 10.8
+   },
+   {
+    "name": "RICKARD, Tabitha",
+    "party": "Labour DLP",
+    "votes": 1821,
+    "pct": 4.02
+   },
+   {
+    "name": "MORRISON, Wendy",
+    "party": "Animal Justice Party",
+    "votes": 1519,
+    "pct": 3.36
+   },
+   {
+    "name": "GARCIA, Adrian",
+    "party": "Family First Victoria",
+    "votes": 1233,
+    "pct": 2.73
+   },
+   {
+    "name": "REID, Nicola",
+    "party": "Independent",
+    "votes": 1083,
+    "pct": 2.39
+   },
+   {
+    "name": "GIAMPAOLO, Anthony Joseph",
+    "party": "Freedom Party of Victoria",
+    "votes": 967,
+    "pct": 2.14
+   },
+   {
+    "name": "RAY, Michael",
+    "party": "Independent",
+    "votes": 666,
+    "pct": 1.47
+   },
+   {
+    "name": "BANWELL, Mark William",
+    "party": "Independent",
+    "votes": 220,
+    "pct": 0.49
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "SETTLE, Michaela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25869,
+    "pct": 57.17
+   },
+   {
+    "name": "TATCHELL, Paul",
+    "party": "Liberal",
+    "votes": 19378,
+    "pct": 42.83
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "SETTLE, Michaela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25869,
+    "pct": 57.17
+   },
+   {
+    "name": "TATCHELL, Paul",
+    "party": "Liberal",
+    "votes": 19378,
+    "pct": 42.83
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eureka-district-results"
+ },
+ {
+  "district": "Euroa",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/euroa-district-results",
+  "first_preferences": [
+   {
+    "name": "CLEELAND, Annabelle",
+    "party": "The Nationals",
+    "votes": 13496,
+    "pct": 31.95
+   },
+   {
+    "name": "TOUGH, Angela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12840,
+    "pct": 30.4
+   },
+   {
+    "name": "HEARN, Brad",
+    "party": "Liberal",
+    "votes": 9227,
+    "pct": 21.84
+   },
+   {
+    "name": "BENNETT, James",
+    "party": "Australian Greens",
+    "votes": 2245,
+    "pct": 5.31
+   },
+   {
+    "name": "ROWBOTHAM, Raymond Mark",
+    "party": "Freedom Party of Victoria",
+    "votes": 1770,
+    "pct": 4.19
+   },
+   {
+    "name": "BACHELOR, Paul",
+    "party": "Family First Victoria",
+    "votes": 1494,
+    "pct": 3.54
+   },
+   {
+    "name": "HADDOCK, Elaine",
+    "party": "Animal Justice Party",
+    "votes": 1170,
+    "pct": 2.77
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CLEELAND, Annabelle",
+    "party": "The Nationals",
+    "votes": 25316,
+    "pct": 59.93
+   },
+   {
+    "name": "TOUGH, Angela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16926,
+    "pct": 40.07
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CLEELAND, Annabelle",
+    "party": "The Nationals",
+    "votes": 25316,
+    "pct": 59.93
+   },
+   {
+    "name": "TOUGH, Angela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16926,
+    "pct": 40.07
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/euroa-district-results"
+ },
+ {
+  "district": "Evelyn",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/evelyn-district-results",
+  "first_preferences": [
+   {
+    "name": "VALLENCE, Bridget",
+    "party": "Liberal",
+    "votes": 20385,
+    "pct": 46.68
+   },
+   {
+    "name": "DENT, Lorna",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14277,
+    "pct": 32.7
+   },
+   {
+    "name": "HENLEY, Andrew",
+    "party": "Australian Greens",
+    "votes": 4052,
+    "pct": 9.28
+   },
+   {
+    "name": "DOBSON, Jeanette",
+    "party": "Family First Victoria",
+    "votes": 2318,
+    "pct": 5.31
+   },
+   {
+    "name": "HEALD, Jan",
+    "party": "Animal Justice Party",
+    "votes": 1819,
+    "pct": 4.17
+   },
+   {
+    "name": "DE FRANCESCO, Nat",
+    "party": "Independent",
+    "votes": 448,
+    "pct": 1.03
+   },
+   {
+    "name": "DE FRANCESCO, Rosalie",
+    "party": "Independent",
+    "votes": 366,
+    "pct": 0.84
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "VALLENCE, Bridget",
+    "party": "Liberal",
+    "votes": 22686,
+    "pct": 51.95
+   },
+   {
+    "name": "DENT, Lorna",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15370,
+    "pct": 35.2
+   },
+   {
+    "name": "HENLEY, Andrew",
+    "party": "Australian Greens",
+    "votes": 5609,
+    "pct": 12.85
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "VALLENCE, Bridget",
+    "party": "Liberal",
+    "votes": 24190,
+    "pct": 55.4
+   },
+   {
+    "name": "DENT, Lorna",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19474,
+    "pct": 44.6
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/1a8e1bb45c514a74818a9969907b943e.xls"
+ },
+ {
+  "district": "Footscray",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/footscray-district-results",
+  "first_preferences": [
+   {
+    "name": "HALL, Katie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17387,
+    "pct": 43.1
+   },
+   {
+    "name": "PEREYRA, Elena",
+    "party": "Australian Greens",
+    "votes": 9045,
+    "pct": 22.42
+   },
+   {
+    "name": "JOESIKA, Emete",
+    "party": "Liberal",
+    "votes": 7214,
+    "pct": 17.88
+   },
+   {
+    "name": "JORQUERA, Jorge",
+    "party": "Victorian Socialists",
+    "votes": 3769,
+    "pct": 9.34
+   },
+   {
+    "name": "WILLIAMS, Alan",
+    "party": "Labour DLP",
+    "votes": 1098,
+    "pct": 2.72
+   },
+   {
+    "name": "MANSOURI JAJAEE, Shohre",
+    "party": "Animal Justice Party",
+    "votes": 989,
+    "pct": 2.45
+   },
+   {
+    "name": "MUIR, Russell",
+    "party": "Family First Victoria",
+    "votes": 838,
+    "pct": 2.08
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HALL, Katie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21880,
+    "pct": 54.24
+   },
+   {
+    "name": "PEREYRA, Elena",
+    "party": "Australian Greens",
+    "votes": 18460,
+    "pct": 45.76
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HALL, Katie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21880,
+    "pct": 54.24
+   },
+   {
+    "name": "PEREYRA, Elena",
+    "party": "Australian Greens",
+    "votes": 18460,
+    "pct": 45.76
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/footscray-district-results"
+ },
+ {
+  "district": "Frankston",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/frankston-district-results",
+  "first_preferences": [
+   {
+    "name": "EDBROOKE, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16595,
+    "pct": 41.55
+   },
+   {
+    "name": "O'REILLY, Michael",
+    "party": "Liberal",
+    "votes": 11762,
+    "pct": 29.45
+   },
+   {
+    "name": "GREEN, Emily",
+    "party": "Australian Greens",
+    "votes": 5060,
+    "pct": 12.67
+   },
+   {
+    "name": "SURIC, Dragan",
+    "party": "Freedom Party of Victoria",
+    "votes": 1443,
+    "pct": 3.61
+   },
+   {
+    "name": "ABRAHAM, Chrysten",
+    "party": "Liberal Democrats",
+    "votes": 1420,
+    "pct": 3.56
+   },
+   {
+    "name": "JOHNSTON, Elizabeth",
+    "party": "Animal Justice Party",
+    "votes": 1365,
+    "pct": 3.42
+   },
+   {
+    "name": "BROWN, Richard",
+    "party": "Family First Victoria",
+    "votes": 1083,
+    "pct": 2.71
+   },
+   {
+    "name": "BERGWERF, Darren Paul",
+    "party": "Independent",
+    "votes": 844,
+    "pct": 2.11
+   },
+   {
+    "name": "KELSALL, Henry",
+    "party": "Independent",
+    "votes": 369,
+    "pct": 0.92
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "EDBROOKE, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23429,
+    "pct": 58.66
+   },
+   {
+    "name": "O'REILLY, Michael",
+    "party": "Liberal",
+    "votes": 16512,
+    "pct": 41.34
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "EDBROOKE, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23429,
+    "pct": 58.66
+   },
+   {
+    "name": "O'REILLY, Michael",
+    "party": "Liberal",
+    "votes": 16512,
+    "pct": 41.34
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/frankston-district-results"
+ },
+ {
+  "district": "Geelong",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/geelong-district-results",
+  "first_preferences": [
+   {
+    "name": "COUZENS, Christine",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20754,
+    "pct": 46.37
+   },
+   {
+    "name": "BENNETT-HULLIN, James",
+    "party": "Liberal",
+    "votes": 12194,
+    "pct": 27.24
+   },
+   {
+    "name": "SMITH, Aleisha",
+    "party": "Australian Greens",
+    "votes": 6849,
+    "pct": 15.3
+   },
+   {
+    "name": "PARKER-HILL, Madeleine",
+    "party": "Family First Victoria",
+    "votes": 2051,
+    "pct": 4.58
+   },
+   {
+    "name": "MOTTA, Bob",
+    "party": "Animal Justice Party",
+    "votes": 1465,
+    "pct": 3.27
+   },
+   {
+    "name": "CARR, Angela",
+    "party": "Independent",
+    "votes": 994,
+    "pct": 2.22
+   },
+   {
+    "name": "JUHASZ, Stephen",
+    "party": "Independent",
+    "votes": 455,
+    "pct": 1.02
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "COUZENS, Christine",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 28965,
+    "pct": 64.71
+   },
+   {
+    "name": "BENNETT-HULLIN, James",
+    "party": "Liberal",
+    "votes": 15797,
+    "pct": 35.29
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "COUZENS, Christine",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 28965,
+    "pct": 64.71
+   },
+   {
+    "name": "BENNETT-HULLIN, James",
+    "party": "Liberal",
+    "votes": 15797,
+    "pct": 35.29
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/geelong-district-results"
+ },
+ {
+  "district": "Gippsland East",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/gippsland-east-district-results",
+  "first_preferences": [
+   {
+    "name": "BULL, Tim",
+    "party": "The Nationals",
+    "votes": 26737,
+    "pct": 63.34
+   },
+   {
+    "name": "RICHARDSON, Stephen",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 7191,
+    "pct": 17.04
+   },
+   {
+    "name": "LING, Nissa",
+    "party": "Australian Greens",
+    "votes": 2691,
+    "pct": 6.37
+   },
+   {
+    "name": "MUIR, Ricky",
+    "party": "Shooters, Fishers & Farmers Vic",
+    "votes": 2460,
+    "pct": 5.83
+   },
+   {
+    "name": "BARNES, Ed",
+    "party": "Freedom Party of Victoria",
+    "votes": 1340,
+    "pct": 3.17
+   },
+   {
+    "name": "FECHNER, Carl John",
+    "party": "Family First Victoria",
+    "votes": 1068,
+    "pct": 2.53
+   },
+   {
+    "name": "COURT, Sally",
+    "party": "Animal Justice Party",
+    "votes": 725,
+    "pct": 1.72
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "BULL, Tim",
+    "party": "The Nationals",
+    "votes": 31259,
+    "pct": 73.92
+   },
+   {
+    "name": "RICHARDSON, Stephen",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 11027,
+    "pct": 26.08
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "BULL, Tim",
+    "party": "The Nationals",
+    "votes": 31475,
+    "pct": 74.57
+   },
+   {
+    "name": "RICHARDSON, Stephen",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10734,
+    "pct": 25.43
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/c1c368de5a0a4641a99cbcf1c60c25b5.xls"
+ },
+ {
+  "district": "Gippsland South",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/gippsland-south-district-results",
+  "first_preferences": [
+   {
+    "name": "O'BRIEN, Danny",
+    "party": "The Nationals",
+    "votes": 22566,
+    "pct": 53.27
+   },
+   {
+    "name": "RYAN, Denise",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 9920,
+    "pct": 23.42
+   },
+   {
+    "name": "TIZIANI-SIMPSON, Jay",
+    "party": "Australian Greens",
+    "votes": 3538,
+    "pct": 8.35
+   },
+   {
+    "name": "ESLER, Clay",
+    "party": "Independent",
+    "votes": 2414,
+    "pct": 5.7
+   },
+   {
+    "name": "NEWNHAM, Angela",
+    "party": "Freedom Party of Victoria",
+    "votes": 1357,
+    "pct": 3.2
+   },
+   {
+    "name": "JEGES, Helen",
+    "party": "Animal Justice Party",
+    "votes": 1350,
+    "pct": 3.19
+   },
+   {
+    "name": "FURLONG, Paul",
+    "party": "Family First Victoria",
+    "votes": 1218,
+    "pct": 2.88
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "O'BRIEN, Danny",
+    "party": "The Nationals",
+    "votes": 27645,
+    "pct": 65.25
+   },
+   {
+    "name": "RYAN, Denise",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14723,
+    "pct": 34.75
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "O'BRIEN, Danny",
+    "party": "The Nationals",
+    "votes": 27763,
+    "pct": 65.55
+   },
+   {
+    "name": "RYAN, Denise",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14588,
+    "pct": 34.45
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/0f199a4edd9a4b239eaf352923bed829.xls"
+ },
+ {
+  "district": "Glen Waverley",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/glen-waverley-district-results",
+  "first_preferences": [
+   {
+    "name": "MULLAHY, John",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18153,
+    "pct": 40.64
+   },
+   {
+    "name": "ANGUS, Neil",
+    "party": "Liberal",
+    "votes": 17941,
+    "pct": 40.17
+   },
+   {
+    "name": "PARTRIDGE, Steph",
+    "party": "Australian Greens",
+    "votes": 4279,
+    "pct": 9.58
+   },
+   {
+    "name": "MARSH, Scott",
+    "party": "Labour DLP",
+    "votes": 1856,
+    "pct": 4.16
+   },
+   {
+    "name": "HUISMAN, Kristeen",
+    "party": "Family First Victoria",
+    "votes": 972,
+    "pct": 2.18
+   },
+   {
+    "name": "HANCE, Maddy",
+    "party": "Animal Justice Party",
+    "votes": 802,
+    "pct": 1.8
+   },
+   {
+    "name": "HARRIS, Joyce Maree",
+    "party": "Freedom Party of Victoria",
+    "votes": 664,
+    "pct": 1.49
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "MULLAHY, John",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23809,
+    "pct": 53.3
+   },
+   {
+    "name": "ANGUS, Neil",
+    "party": "Liberal",
+    "votes": 20858,
+    "pct": 46.7
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "MULLAHY, John",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23809,
+    "pct": 53.3
+   },
+   {
+    "name": "ANGUS, Neil",
+    "party": "Liberal",
+    "votes": 20858,
+    "pct": 46.7
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/glen-waverley-district-results"
+ },
+ {
+  "district": "Greenvale",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/greenvale-district-results",
+  "first_preferences": [
+   {
+    "name": "WALTERS, Iwan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15628,
+    "pct": 41.47
+   },
+   {
+    "name": "GHANI, Usman",
+    "party": "Liberal",
+    "votes": 9568,
+    "pct": 25.39
+   },
+   {
+    "name": "BENGTSSON, Maria",
+    "party": "Family First Victoria",
+    "votes": 2778,
+    "pct": 7.37
+   },
+   {
+    "name": "YOLBULAN, Mutullah Can",
+    "party": "Victorian Socialists",
+    "votes": 2582,
+    "pct": 6.85
+   },
+   {
+    "name": "ERCIYAS, Fatma",
+    "party": "Independent",
+    "votes": 2416,
+    "pct": 6.41
+   },
+   {
+    "name": "SANTA-ISABEL, Cristina",
+    "party": "Australian Greens",
+    "votes": 2194,
+    "pct": 5.82
+   },
+   {
+    "name": "FURINA, Rosanna",
+    "party": "Animal Justice Party",
+    "votes": 1295,
+    "pct": 3.44
+   },
+   {
+    "name": "STYLES, Lauren",
+    "party": "Freedom Party of Victoria",
+    "votes": 1225,
+    "pct": 3.25
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WALTERS, Iwan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19309,
+    "pct": 51.24
+   },
+   {
+    "name": "GHANI, Usman",
+    "party": "Liberal",
+    "votes": 12709,
+    "pct": 33.72
+   },
+   {
+    "name": "BENGTSSON, Maria",
+    "party": "Family First Victoria",
+    "votes": 5668,
+    "pct": 15.04
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WALTERS, Iwan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21506,
+    "pct": 57.07
+   },
+   {
+    "name": "GHANI, Usman",
+    "party": "Liberal",
+    "votes": 16180,
+    "pct": 42.93
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/ff5c2b0a12704757a21159a97ff185ea.xls"
+ },
+ {
+  "district": "Hastings",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/hastings-district-results",
+  "first_preferences": [
+   {
+    "name": "HUTTON, Briony",
+    "party": "Liberal",
+    "votes": 16415,
+    "pct": 39.81
+   },
+   {
+    "name": "MERCURIO, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15361,
+    "pct": 37.26
+   },
+   {
+    "name": "SAUNDERS, Paul",
+    "party": "Australian Greens",
+    "votes": 4118,
+    "pct": 9.99
+   },
+   {
+    "name": "JACK, Tyson",
+    "party": "Animal Justice Party",
+    "votes": 1736,
+    "pct": 4.21
+   },
+   {
+    "name": "BENSON, Janet Felicity",
+    "party": "Freedom Party of Victoria",
+    "votes": 1235,
+    "pct": 3
+   },
+   {
+    "name": "SABO, Tom",
+    "party": "Family First Victoria",
+    "votes": 1001,
+    "pct": 2.43
+   },
+   {
+    "name": "de WIT, Camille",
+    "party": "Labour DLP",
+    "votes": 833,
+    "pct": 2.02
+   },
+   {
+    "name": "WHITEHILL, Robert",
+    "party": "Independent",
+    "votes": 533,
+    "pct": 1.29
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "MERCURIO, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21174,
+    "pct": 51.35
+   },
+   {
+    "name": "HUTTON, Briony",
+    "party": "Liberal",
+    "votes": 20058,
+    "pct": 48.65
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "MERCURIO, Paul",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21174,
+    "pct": 51.35
+   },
+   {
+    "name": "HUTTON, Briony",
+    "party": "Liberal",
+    "votes": 20058,
+    "pct": 48.65
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/hastings-district-results"
+ },
+ {
+  "district": "Hawthorn",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/hawthorn-district-results",
+  "first_preferences": [
+   {
+    "name": "PESUTTO, John",
+    "party": "Liberal",
+    "votes": 18728,
+    "pct": 42.27
+   },
+   {
+    "name": "KENNEDY, John",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 9799,
+    "pct": 22.11
+   },
+   {
+    "name": "LOWE, Melissa",
+    "party": "Independent",
+    "votes": 8851,
+    "pct": 19.98
+   },
+   {
+    "name": "SAVAGE, Nick",
+    "party": "Australian Greens",
+    "votes": 4927,
+    "pct": 11.12
+   },
+   {
+    "name": "FUHRER, Faith",
+    "party": "Animal Justice Party",
+    "votes": 660,
+    "pct": 1.49
+   },
+   {
+    "name": "PEPPARD, Richard",
+    "party": "Liberal Democrats",
+    "votes": 583,
+    "pct": 1.32
+   },
+   {
+    "name": "TRIANTAFILLIS, Ken",
+    "party": "Family First Victoria",
+    "votes": 408,
+    "pct": 0.92
+   },
+   {
+    "name": "BELL, Stratton",
+    "party": "Labour DLP",
+    "votes": 354,
+    "pct": 0.8
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "PESUTTO, John",
+    "party": "Liberal",
+    "votes": 22927,
+    "pct": 51.74
+   },
+   {
+    "name": "KENNEDY, John",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21383,
+    "pct": 48.26
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "PESUTTO, John",
+    "party": "Liberal",
+    "votes": 22927,
+    "pct": 51.74
+   },
+   {
+    "name": "KENNEDY, John",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21383,
+    "pct": 48.26
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/hawthorn-district-results"
+ },
+ {
+  "district": "Ivanhoe",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ivanhoe-district-results",
+  "first_preferences": [
+   {
+    "name": "CARBINES, Anthony",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17333,
+    "pct": 42.69
+   },
+   {
+    "name": "KHOURY, Bernadette",
+    "party": "Liberal",
+    "votes": 12566,
+    "pct": 30.95
+   },
+   {
+    "name": "BIEBER, Emily",
+    "party": "Australian Greens",
+    "votes": 7808,
+    "pct": 19.23
+   },
+   {
+    "name": "HAYWARD, Sarah",
+    "party": "Family First Victoria",
+    "votes": 1216,
+    "pct": 3
+   },
+   {
+    "name": "RISTEVSKI, Sonja",
+    "party": "Animal Justice Party",
+    "votes": 937,
+    "pct": 2.31
+   },
+   {
+    "name": "LANGDON, Craig",
+    "party": "Independent",
+    "votes": 739,
+    "pct": 1.82
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CARBINES, Anthony",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25476,
+    "pct": 62.75
+   },
+   {
+    "name": "KHOURY, Bernadette",
+    "party": "Liberal",
+    "votes": 15123,
+    "pct": 37.25
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CARBINES, Anthony",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25476,
+    "pct": 62.75
+   },
+   {
+    "name": "KHOURY, Bernadette",
+    "party": "Liberal",
+    "votes": 15123,
+    "pct": 37.25
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ivanhoe-district-results"
+ },
+ {
+  "district": "Kalkallo",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kalkallo-district-results",
+  "first_preferences": [
+   {
+    "name": "SPENCE, Ros",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21531,
+    "pct": 53.85
+   },
+   {
+    "name": "SINGH, Bikram",
+    "party": "Liberal",
+    "votes": 9154,
+    "pct": 22.9
+   },
+   {
+    "name": "SAYER, Das",
+    "party": "Family First Victoria",
+    "votes": 2457,
+    "pct": 6.15
+   },
+   {
+    "name": "UL MURTAZA, Muhammad Nisar",
+    "party": "Australian Greens",
+    "votes": 2116,
+    "pct": 5.29
+   },
+   {
+    "name": "MONSALVE TOBON, Sergio",
+    "party": "Victorian Socialists",
+    "votes": 1938,
+    "pct": 4.85
+   },
+   {
+    "name": "LOWE, Frances",
+    "party": "Animal Justice Party",
+    "votes": 1466,
+    "pct": 3.67
+   },
+   {
+    "name": "PAREL, Jimmy George",
+    "party": "Independent",
+    "votes": 610,
+    "pct": 1.53
+   },
+   {
+    "name": "SANDHU, Smiley",
+    "party": "New Democrats",
+    "votes": 409,
+    "pct": 1.02
+   },
+   {
+    "name": "FRENCH, Callum John",
+    "party": "Independent",
+    "votes": 299,
+    "pct": 0.75
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "SPENCE, Ros",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26664,
+    "pct": 66.43
+   },
+   {
+    "name": "SINGH, Bikram",
+    "party": "Liberal",
+    "votes": 13474,
+    "pct": 33.57
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "SPENCE, Ros",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26561,
+    "pct": 66.45
+   },
+   {
+    "name": "SINGH, Bikram",
+    "party": "Liberal",
+    "votes": 13409,
+    "pct": 33.55
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/a83958054eec4d46b6fefb73968f8956.xlsx"
+ },
+ {
+  "district": "Kew",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kew-district-results",
+  "first_preferences": [
+   {
+    "name": "WILSON, Jess",
+    "party": "Liberal",
+    "votes": 19321,
+    "pct": 44.32
+   },
+   {
+    "name": "SKELTON, Lucy",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 9896,
+    "pct": 22.7
+   },
+   {
+    "name": "TORNEY, Sophie",
+    "party": "Independent",
+    "votes": 9200,
+    "pct": 21.1
+   },
+   {
+    "name": "CARTER, Jackie",
+    "party": "Australian Greens",
+    "votes": 3612,
+    "pct": 8.29
+   },
+   {
+    "name": "SEELEY, Ann",
+    "party": "Family First Victoria",
+    "votes": 751,
+    "pct": 1.72
+   },
+   {
+    "name": "SCHOFIELD, Ruby",
+    "party": "Animal Justice Party",
+    "votes": 507,
+    "pct": 1.16
+   },
+   {
+    "name": "DAVIS, Finlay",
+    "party": "Independent",
+    "votes": 158,
+    "pct": 0.36
+   },
+   {
+    "name": "SULLIVAN, Kym",
+    "party": "Independent",
+    "votes": 147,
+    "pct": 0.34
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WILSON, Jess",
+    "party": "Liberal",
+    "votes": 23529,
+    "pct": 53.98
+   },
+   {
+    "name": "SKELTON, Lucy",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20063,
+    "pct": 46.02
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WILSON, Jess",
+    "party": "Liberal",
+    "votes": 23529,
+    "pct": 53.98
+   },
+   {
+    "name": "SKELTON, Lucy",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20063,
+    "pct": 46.02
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kew-district-results"
+ },
+ {
+  "district": "Kororoit",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kororoit-district-results",
+  "first_preferences": [
+   {
+    "name": "GRIGOROVITCH, Luba",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17468,
+    "pct": 43.27
+   },
+   {
+    "name": "FLETCHER, John",
+    "party": "Liberal",
+    "votes": 9801,
+    "pct": 24.28
+   },
+   {
+    "name": "GIBSON, Belle",
+    "party": "Victorian Socialists",
+    "votes": 2768,
+    "pct": 6.86
+   },
+   {
+    "name": "CHESTER, Ben",
+    "party": "Australian Greens",
+    "votes": 2650,
+    "pct": 6.56
+   },
+   {
+    "name": "BROWN, Zuzanna",
+    "party": "Labour DLP",
+    "votes": 2517,
+    "pct": 6.23
+   },
+   {
+    "name": "MILUTINOVIC, Melanie",
+    "party": "Family First Victoria",
+    "votes": 2326,
+    "pct": 5.76
+   },
+   {
+    "name": "DIVITA, Katherine",
+    "party": "Animal Justice Party",
+    "votes": 1242,
+    "pct": 3.08
+   },
+   {
+    "name": "BAUCH, Joh",
+    "party": "Independent",
+    "votes": 978,
+    "pct": 2.42
+   },
+   {
+    "name": "CHANDOK, Jaz",
+    "party": "New Democrats",
+    "votes": 623,
+    "pct": 1.54
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "GRIGOROVITCH, Luba",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21452,
+    "pct": 53.13
+   },
+   {
+    "name": "FLETCHER, John",
+    "party": "Liberal",
+    "votes": 12533,
+    "pct": 31.04
+   },
+   {
+    "name": "GIBSON, Belle",
+    "party": "Victorian Socialists",
+    "votes": 6388,
+    "pct": 15.82
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "GRIGOROVITCH, Luba",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26047,
+    "pct": 64.52
+   },
+   {
+    "name": "FLETCHER, John",
+    "party": "Liberal",
+    "votes": 14326,
+    "pct": 35.48
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/4da6592917714e53a497c1e36f8e20ad.xls"
+ },
+ {
+  "district": "Lara",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lara-district-results",
+  "first_preferences": [
+   {
+    "name": "GEORGE, Ella",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19635,
+    "pct": 49.68
+   },
+   {
+    "name": "KREIN, Ralph",
+    "party": "Liberal",
+    "votes": 8460,
+    "pct": 21.41
+   },
+   {
+    "name": "GARDNER, Courtney",
+    "party": "Australian Greens",
+    "votes": 4473,
+    "pct": 11.32
+   },
+   {
+    "name": "RANKINE, Steve",
+    "party": "Family First Victoria",
+    "votes": 1775,
+    "pct": 4.49
+   },
+   {
+    "name": "PAYNE, Max",
+    "party": "Liberal Democrats",
+    "votes": 1688,
+    "pct": 4.27
+   },
+   {
+    "name": "KELLY, Peter",
+    "party": "Animal Justice Party",
+    "votes": 1502,
+    "pct": 3.8
+   },
+   {
+    "name": "HATHWAY, Sarah",
+    "party": "Independent",
+    "votes": 1050,
+    "pct": 2.66
+   },
+   {
+    "name": "TAYLOR, Ash",
+    "party": "Angry Victorians Party",
+    "votes": 938,
+    "pct": 2.37
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "GEORGE, Ella",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19882,
+    "pct": 50.31
+   },
+   {
+    "name": "KREIN, Ralph",
+    "party": "Liberal",
+    "votes": 8641,
+    "pct": 21.86
+   },
+   {
+    "name": "GARDNER, Courtney",
+    "party": "Australian Greens",
+    "votes": 5031,
+    "pct": 12.73
+   },
+   {
+    "name": "RANKINE, Steve",
+    "party": "Family First Victoria",
+    "votes": 2193,
+    "pct": 5.55
+   },
+   {
+    "name": "PAYNE, Max",
+    "party": "Liberal Democrats",
+    "votes": 1907,
+    "pct": 4.83
+   },
+   {
+    "name": "KELLY, Peter",
+    "party": "Animal Justice Party",
+    "votes": 1867,
+    "pct": 4.72
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "GEORGE, Ella",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26027,
+    "pct": 65.87
+   },
+   {
+    "name": "KREIN, Ralph",
+    "party": "Liberal",
+    "votes": 13485,
+    "pct": 34.13
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/32561671283f4a9dab40874c6771b65f.xls"
+ },
+ {
+  "district": "Laverton",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/laverton-district-results",
+  "first_preferences": [
+   {
+    "name": "CONNOLLY, Sarah",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17026,
+    "pct": 45.85
+   },
+   {
+    "name": "REDDY, Raja",
+    "party": "Liberal",
+    "votes": 8233,
+    "pct": 22.17
+   },
+   {
+    "name": "DURZADA, Braishna",
+    "party": "Australian Greens",
+    "votes": 3496,
+    "pct": 9.41
+   },
+   {
+    "name": "ROBERTSON, Catherine",
+    "party": "Victorian Socialists",
+    "votes": 2206,
+    "pct": 5.94
+   },
+   {
+    "name": "WIRTH, Michael",
+    "party": "Labour DLP",
+    "votes": 2051,
+    "pct": 5.52
+   },
+   {
+    "name": "FRY, David",
+    "party": "Family First Victoria",
+    "votes": 1353,
+    "pct": 3.64
+   },
+   {
+    "name": "SONI, Gurneet",
+    "party": "New Democrats",
+    "votes": 1082,
+    "pct": 2.91
+   },
+   {
+    "name": "BAGHERI, Pouya",
+    "party": "Animal Justice Party",
+    "votes": 694,
+    "pct": 1.87
+   },
+   {
+    "name": "RAYMOND, Trent",
+    "party": "Freedom Party of Victoria",
+    "votes": 641,
+    "pct": 1.73
+   },
+   {
+    "name": "PAREDES, Rufo",
+    "party": "Independent",
+    "votes": 355,
+    "pct": 0.96
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CONNOLLY, Sarah",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19364,
+    "pct": 52.14
+   },
+   {
+    "name": "REDDY, Raja",
+    "party": "Liberal",
+    "votes": 10321,
+    "pct": 27.79
+   },
+   {
+    "name": "DURZADA, Braishna",
+    "party": "Australian Greens",
+    "votes": 7452,
+    "pct": 20.07
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CONNOLLY, Sarah",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25393,
+    "pct": 68.39
+   },
+   {
+    "name": "REDDY, Raja",
+    "party": "Liberal",
+    "votes": 11739,
+    "pct": 31.61
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/9f5e80c7fe044330bcd067cda929377c.xls"
+ },
+ {
+  "district": "Lowan",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lowan-district-results",
+  "first_preferences": [
+   {
+    "name": "KEALY, Emma",
+    "party": "The Nationals",
+    "votes": 25482,
+    "pct": 58.85
+   },
+   {
+    "name": "MONAGHAN, Mick",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 8554,
+    "pct": 19.76
+   },
+   {
+    "name": "LANE, Richard",
+    "party": "Australian Greens",
+    "votes": 2575,
+    "pct": 5.95
+   },
+   {
+    "name": "MEAD, Amanda",
+    "party": "Independent",
+    "votes": 2384,
+    "pct": 5.51
+   },
+   {
+    "name": "ETHERTON, Richard",
+    "party": "Angry Victorians Party",
+    "votes": 1710,
+    "pct": 3.95
+   },
+   {
+    "name": "COLEMAN, Robert",
+    "party": "Family First Victoria",
+    "votes": 1573,
+    "pct": 3.63
+   },
+   {
+    "name": "RAMSAY, Tamasin",
+    "party": "Animal Justice Party",
+    "votes": 1019,
+    "pct": 2.35
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "KEALY, Emma",
+    "party": "The Nationals",
+    "votes": 30991,
+    "pct": 71.61
+   },
+   {
+    "name": "MONAGHAN, Mick",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12288,
+    "pct": 28.39
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "KEALY, Emma",
+    "party": "The Nationals",
+    "votes": 30941,
+    "pct": 71.56
+   },
+   {
+    "name": "MONAGHAN, Mick",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12299,
+    "pct": 28.44
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/3e3fb49d470d4f44ab3746a1b3b05905.xlsx"
+ },
+ {
+  "district": "Macedon",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/macedon-district-results",
+  "first_preferences": [
+   {
+    "name": "THOMAS, Mary-Anne",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17234,
+    "pct": 41.44
+   },
+   {
+    "name": "BONANNO, Dominic",
+    "party": "Liberal",
+    "votes": 12463,
+    "pct": 29.97
+   },
+   {
+    "name": "McRAE McLEOD, Marley",
+    "party": "Australian Greens",
+    "votes": 5214,
+    "pct": 12.54
+   },
+   {
+    "name": "BARTON, Huntly",
+    "party": "Independent",
+    "votes": 2250,
+    "pct": 5.41
+   },
+   {
+    "name": "EVEZARD, Amanda",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 1511,
+    "pct": 3.63
+   },
+   {
+    "name": "BERGMANN, Iris",
+    "party": "Animal Justice Party",
+    "votes": 1356,
+    "pct": 3.26
+   },
+   {
+    "name": "McCORMACK, Chris",
+    "party": "Family First Victoria",
+    "votes": 791,
+    "pct": 1.9
+   },
+   {
+    "name": "SEDGMAN, Kerryn P.",
+    "party": "Freedom Party of Victoria",
+    "votes": 770,
+    "pct": 1.85
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "THOMAS, Mary-Anne",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24762,
+    "pct": 59.54
+   },
+   {
+    "name": "BONANNO, Dominic",
+    "party": "Liberal",
+    "votes": 16827,
+    "pct": 40.46
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "THOMAS, Mary-Anne",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24762,
+    "pct": 59.54
+   },
+   {
+    "name": "BONANNO, Dominic",
+    "party": "Liberal",
+    "votes": 16827,
+    "pct": 40.46
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/macedon-district-results"
+ },
+ {
+  "district": "Malvern",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/malvern-district-results",
+  "first_preferences": [
+   {
+    "name": "O'BRIEN, Michael",
+    "party": "Liberal",
+    "votes": 21438,
+    "pct": 52.54
+   },
+   {
+    "name": "NATALE, Darren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10686,
+    "pct": 26.19
+   },
+   {
+    "name": "FULLER, Mitchell",
+    "party": "Australian Greens",
+    "votes": 6390,
+    "pct": 15.66
+   },
+   {
+    "name": "NATOLI, Amelia",
+    "party": "Animal Justice Party",
+    "votes": 1005,
+    "pct": 2.46
+   },
+   {
+    "name": "STEFANOPOULOS, Steve",
+    "party": "Independent",
+    "votes": 643,
+    "pct": 1.58
+   },
+   {
+    "name": "SCHMIDT, Judy",
+    "party": "Family First Victoria",
+    "votes": 639,
+    "pct": 1.57
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "O'BRIEN, Michael",
+    "party": "Liberal",
+    "votes": 23750,
+    "pct": 58.28
+   },
+   {
+    "name": "NATALE, Darren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17000,
+    "pct": 41.72
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "O'BRIEN, Michael",
+    "party": "Liberal",
+    "votes": 23685,
+    "pct": 58.06
+   },
+   {
+    "name": "NATALE, Darren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17106,
+    "pct": 41.94
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/93d40c6f92fd47909bf64e95522f8c57.xlsx"
+ },
+ {
+  "district": "Melbourne",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melbourne-district-results",
+  "first_preferences": [
+   {
+    "name": "SANDELL, Ellen",
+    "party": "Australian Greens",
+    "votes": 15855,
+    "pct": 37.29
+   },
+   {
+    "name": "THISTLETON, Rebecca",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13033,
+    "pct": 30.65
+   },
+   {
+    "name": "PALACKALODY, George",
+    "party": "Liberal",
+    "votes": 7522,
+    "pct": 17.69
+   },
+   {
+    "name": "BOLGER, Colleen",
+    "party": "Victorian Socialists",
+    "votes": 2323,
+    "pct": 5.46
+   },
+   {
+    "name": "FOXWORTHY, Nicola",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 1601,
+    "pct": 3.77
+   },
+   {
+    "name": "BANGAAR, Rabin",
+    "party": "Animal Justice Party",
+    "votes": 701,
+    "pct": 1.65
+   },
+   {
+    "name": "JANSON, Michael",
+    "party": "Family First Victoria",
+    "votes": 535,
+    "pct": 1.26
+   },
+   {
+    "name": "SMITH, Steven J.",
+    "party": "Freedom Party of Victoria",
+    "votes": 521,
+    "pct": 1.23
+   },
+   {
+    "name": "AL-SAIMARY, Laylah",
+    "party": "Independent",
+    "votes": 428,
+    "pct": 1.01
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "SANDELL, Ellen",
+    "party": "Australian Greens",
+    "votes": 25593,
+    "pct": 60.19
+   },
+   {
+    "name": "THISTLETON, Rebecca",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16926,
+    "pct": 39.81
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "SANDELL, Ellen",
+    "party": "Australian Greens",
+    "votes": 25593,
+    "pct": 60.19
+   },
+   {
+    "name": "THISTLETON, Rebecca",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16926,
+    "pct": 39.81
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melbourne-district-results"
+ },
+ {
+  "district": "Melton",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melton-district-results",
+  "first_preferences": [
+   {
+    "name": "McGHIE, Steve",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14193,
+    "pct": 37.73
+   },
+   {
+    "name": "WATT, Graham",
+    "party": "Liberal",
+    "votes": 9155,
+    "pct": 24.34
+   },
+   {
+    "name": "BIRCHALL, Ian",
+    "party": "Independent",
+    "votes": 3403,
+    "pct": 9.05
+   },
+   {
+    "name": "BINGHAM, Jarrod James",
+    "party": "Independent",
+    "votes": 2186,
+    "pct": 5.81
+   },
+   {
+    "name": "MORRIS, Praise",
+    "party": "Australian Greens",
+    "votes": 1711,
+    "pct": 4.55
+   },
+   {
+    "name": "BLACKBORROW, Paul",
+    "party": "Shooters, Fishers & Farmers Vic",
+    "votes": 1682,
+    "pct": 4.47
+   },
+   {
+    "name": "ALP, Ashley",
+    "party": "Labour DLP",
+    "votes": 1629,
+    "pct": 4.33
+   },
+   {
+    "name": "BRUNT, Richard",
+    "party": "Family First Victoria",
+    "votes": 946,
+    "pct": 2.51
+   },
+   {
+    "name": "ADIN-JAMES, Fiona",
+    "party": "Animal Justice Party",
+    "votes": 743,
+    "pct": 1.98
+   },
+   {
+    "name": "DOBRAN, Tony",
+    "party": "Freedom Party of Victoria",
+    "votes": 717,
+    "pct": 1.91
+   },
+   {
+    "name": "DONALD, Samantha Jane",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 663,
+    "pct": 1.76
+   },
+   {
+    "name": "KAUR, Jasleen",
+    "party": "New Democrats",
+    "votes": 242,
+    "pct": 0.64
+   },
+   {
+    "name": "CIAPPARA, Lucienne",
+    "party": "Health Australia Party",
+    "votes": 219,
+    "pct": 0.58
+   },
+   {
+    "name": "PERERA, Jason Spencer",
+    "party": "Independent",
+    "votes": 130,
+    "pct": 0.35
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "McGHIE, Steve",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20538,
+    "pct": 54.59
+   },
+   {
+    "name": "WATT, Graham",
+    "party": "Liberal",
+    "votes": 17081,
+    "pct": 45.41
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "McGHIE, Steve",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20538,
+    "pct": 54.59
+   },
+   {
+    "name": "WATT, Graham",
+    "party": "Liberal",
+    "votes": 17081,
+    "pct": 45.41
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melton-district-results"
+ },
+ {
+  "district": "Mildura",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mildura-district-results",
+  "first_preferences": [
+   {
+    "name": "CUPPER, Ali",
+    "party": "Independent",
+    "votes": 12913,
+    "pct": 33.86
+   },
+   {
+    "name": "BENHAM, Jade",
+    "party": "The Nationals",
+    "votes": 9868,
+    "pct": 25.87
+   },
+   {
+    "name": "MATHESON, Paul",
+    "party": "Liberal",
+    "votes": 7291,
+    "pct": 19.12
+   },
+   {
+    "name": "ZIGOURAS, Stella",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 2483,
+    "pct": 6.51
+   },
+   {
+    "name": "MILNE, Glenn",
+    "party": "Independent",
+    "votes": 1716,
+    "pct": 4.5
+   },
+   {
+    "name": "BRYMER, Sonia",
+    "party": "Independent",
+    "votes": 1080,
+    "pct": 2.83
+   },
+   {
+    "name": "CLEMENTS, Katie",
+    "party": "Australian Greens",
+    "votes": 894,
+    "pct": 2.34
+   },
+   {
+    "name": "SHARPE, Felicity",
+    "party": "Labour DLP",
+    "votes": 586,
+    "pct": 1.54
+   },
+   {
+    "name": "STRATTON, Brad",
+    "party": "Family First Victoria",
+    "votes": 560,
+    "pct": 1.47
+   },
+   {
+    "name": "BROUGHAM, Philippe John",
+    "party": "Freedom Party of Victoria",
+    "votes": 416,
+    "pct": 1.09
+   },
+   {
+    "name": "ZAYN, Angylina",
+    "party": "Animal Justice Party",
+    "votes": 333,
+    "pct": 0.87
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "BENHAM, Jade",
+    "party": "The Nationals",
+    "votes": 19520,
+    "pct": 51.18
+   },
+   {
+    "name": "CUPPER, Ali",
+    "party": "Independent",
+    "votes": 18620,
+    "pct": 48.82
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "BENHAM, Jade",
+    "party": "The Nationals",
+    "votes": 19520,
+    "pct": 51.18
+   },
+   {
+    "name": "CUPPER, Ali",
+    "party": "Independent",
+    "votes": 18620,
+    "pct": 48.82
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mildura-district-results"
+ },
+ {
+  "district": "Mill Park",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mill-park-district-results",
+  "first_preferences": [
+   {
+    "name": "D'AMBROSIO, Lily",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18857,
+    "pct": 49.89
+   },
+   {
+    "name": "YAP, Paige",
+    "party": "Liberal",
+    "votes": 9797,
+    "pct": 25.92
+   },
+   {
+    "name": "KEARNEY, Chris",
+    "party": "Australian Greens",
+    "votes": 2761,
+    "pct": 7.3
+   },
+   {
+    "name": "FILIPPOPOULOS, Andrew",
+    "party": "Freedom Party of Victoria",
+    "votes": 2659,
+    "pct": 7.03
+   },
+   {
+    "name": "ANDERSON, Craig",
+    "party": "Family First Victoria",
+    "votes": 1891,
+    "pct": 5
+   },
+   {
+    "name": "SIMONS, Marcia",
+    "party": "Animal Justice Party",
+    "votes": 1833,
+    "pct": 4.85
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "D'AMBROSIO, Lily",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19106,
+    "pct": 50.55
+   },
+   {
+    "name": "YAP, Paige",
+    "party": "Liberal",
+    "votes": 10288,
+    "pct": 27.22
+   },
+   {
+    "name": "KEARNEY, Chris",
+    "party": "Australian Greens",
+    "votes": 3162,
+    "pct": 8.37
+   },
+   {
+    "name": "FILIPPOPOULOS, Andrew",
+    "party": "Freedom Party of Victoria",
+    "votes": 2853,
+    "pct": 7.55
+   },
+   {
+    "name": "ANDERSON, Craig",
+    "party": "Family First Victoria",
+    "votes": 2389,
+    "pct": 6.32
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "D'AMBROSIO, Lily",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23274,
+    "pct": 61.58
+   },
+   {
+    "name": "YAP, Paige",
+    "party": "Liberal",
+    "votes": 14519,
+    "pct": 38.42
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/fe184ae745df43bf91877d4075748b0c.xls"
+ },
+ {
+  "district": "Monbulk",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/monbulk-district-results",
+  "first_preferences": [
+   {
+    "name": "DE MARTINO, Daniela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15071,
+    "pct": 36.06
+   },
+   {
+    "name": "WARD, Gareth",
+    "party": "Liberal",
+    "votes": 12327,
+    "pct": 29.49
+   },
+   {
+    "name": "ORMSBY, Michael",
+    "party": "Australian Greens",
+    "votes": 6255,
+    "pct": 14.97
+   },
+   {
+    "name": "SKELTON, Johanna",
+    "party": "Independent",
+    "votes": 2229,
+    "pct": 5.33
+   },
+   {
+    "name": "COLE, Craig",
+    "party": "Independent",
+    "votes": 2069,
+    "pct": 4.95
+   },
+   {
+    "name": "FOLLONI, Leah",
+    "party": "Animal Justice Party",
+    "votes": 1739,
+    "pct": 4.16
+   },
+   {
+    "name": "HIGGINS, David",
+    "party": "Family First Victoria",
+    "votes": 1197,
+    "pct": 2.86
+   },
+   {
+    "name": "BARNES, Veronica",
+    "party": "Freedom Party of Victoria",
+    "votes": 910,
+    "pct": 2.18
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "DE MARTINO, Daniela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24056,
+    "pct": 57.55
+   },
+   {
+    "name": "WARD, Gareth",
+    "party": "Liberal",
+    "votes": 17741,
+    "pct": 42.45
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "DE MARTINO, Daniela",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24056,
+    "pct": 57.55
+   },
+   {
+    "name": "WARD, Gareth",
+    "party": "Liberal",
+    "votes": 17741,
+    "pct": 42.45
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/monbulk-district-results"
+ },
+ {
+  "district": "Mordialloc",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mordialloc-district-results",
+  "first_preferences": [
+   {
+    "name": "RICHARDSON, Tim",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19398,
+    "pct": 44.03
+   },
+   {
+    "name": "PEASE, Phillip",
+    "party": "Liberal",
+    "votes": 13829,
+    "pct": 31.39
+   },
+   {
+    "name": "LESSA, Daniel",
+    "party": "Australian Greens",
+    "votes": 4526,
+    "pct": 10.27
+   },
+   {
+    "name": "O'DONNELL, Sarah",
+    "party": "Independent",
+    "votes": 3240,
+    "pct": 7.35
+   },
+   {
+    "name": "VO, Chi",
+    "party": "Animal Justice Party",
+    "votes": 1070,
+    "pct": 2.43
+   },
+   {
+    "name": "ALBRECHT, Deborah",
+    "party": "Freedom Party of Victoria",
+    "votes": 955,
+    "pct": 2.17
+   },
+   {
+    "name": "LUM, Patrick",
+    "party": "Family First Victoria",
+    "votes": 887,
+    "pct": 2.01
+   },
+   {
+    "name": "REID, Phil",
+    "party": "Independent",
+    "votes": 154,
+    "pct": 0.35
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "RICHARDSON, Tim",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25640,
+    "pct": 58.19
+   },
+   {
+    "name": "PEASE, Phillip",
+    "party": "Liberal",
+    "votes": 18419,
+    "pct": 41.81
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "RICHARDSON, Tim",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25640,
+    "pct": 58.19
+   },
+   {
+    "name": "PEASE, Phillip",
+    "party": "Liberal",
+    "votes": 18419,
+    "pct": 41.81
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mordialloc-district-results"
+ },
+ {
+  "district": "Mornington",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mornington-district-results",
+  "first_preferences": [
+   {
+    "name": "CREWTHER, Chris",
+    "party": "Liberal",
+    "votes": 17910,
+    "pct": 42.58
+   },
+   {
+    "name": "LARDNER, Kate",
+    "party": "Independent",
+    "votes": 9432,
+    "pct": 22.42
+   },
+   {
+    "name": "FOWLER, Georgia",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 9246,
+    "pct": 21.98
+   },
+   {
+    "name": "SINCLAIR, Harry",
+    "party": "Australian Greens",
+    "votes": 2677,
+    "pct": 6.36
+   },
+   {
+    "name": "PETTITT, Paul",
+    "party": "Freedom Party of Victoria",
+    "votes": 1041,
+    "pct": 2.47
+   },
+   {
+    "name": "SCHWEEN, Leonie",
+    "party": "Animal Justice Party",
+    "votes": 740,
+    "pct": 1.76
+   },
+   {
+    "name": "AGIRTAN, Jane",
+    "party": "Independent",
+    "votes": 641,
+    "pct": 1.52
+   },
+   {
+    "name": "HAYWARD, Ross",
+    "party": "Family First Victoria",
+    "votes": 375,
+    "pct": 0.89
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CREWTHER, Chris",
+    "party": "Liberal",
+    "votes": 21326,
+    "pct": 50.7
+   },
+   {
+    "name": "LARDNER, Kate",
+    "party": "Independent",
+    "votes": 20736,
+    "pct": 49.3
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CREWTHER, Chris",
+    "party": "Liberal",
+    "votes": 21326,
+    "pct": 50.7
+   },
+   {
+    "name": "LARDNER, Kate",
+    "party": "Independent",
+    "votes": 20736,
+    "pct": 49.3
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mornington-district-results"
+ },
+ {
+  "district": "Morwell",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/morwell-district-results",
+  "first_preferences": [
+   {
+    "name": "MAXFIELD, Kate",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13601,
+    "pct": 31.44
+   },
+   {
+    "name": "CAMERON, Martin",
+    "party": "The Nationals",
+    "votes": 9902,
+    "pct": 22.89
+   },
+   {
+    "name": "HARRIMAN, Dale",
+    "party": "Liberal",
+    "votes": 6710,
+    "pct": 15.51
+   },
+   {
+    "name": "HICKEN, Allan",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 2648,
+    "pct": 6.12
+   },
+   {
+    "name": "GIBSON, Sharon",
+    "party": "Independent",
+    "votes": 2515,
+    "pct": 5.81
+   },
+   {
+    "name": "SNELLING, David",
+    "party": "Shooters, Fishers & Farmers Vic",
+    "votes": 2044,
+    "pct": 4.72
+   },
+   {
+    "name": "HINE, Rochelle",
+    "party": "Australian Greens",
+    "votes": 1830,
+    "pct": 4.23
+   },
+   {
+    "name": "LUND, Tracie",
+    "party": "Independent",
+    "votes": 1206,
+    "pct": 2.79
+   },
+   {
+    "name": "MAIDANA, Alex",
+    "party": "Freedom Party of Victoria",
+    "votes": 900,
+    "pct": 2.08
+   },
+   {
+    "name": "CLARKE, Brendan",
+    "party": "Family First Victoria",
+    "votes": 749,
+    "pct": 1.73
+   },
+   {
+    "name": "McAULIFFE, Jessica",
+    "party": "Animal Justice Party",
+    "votes": 687,
+    "pct": 1.59
+   },
+   {
+    "name": "PROCTOR, Lisa",
+    "party": "Independent",
+    "votes": 469,
+    "pct": 1.08
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CAMERON, Martin",
+    "party": "The Nationals",
+    "votes": 23541,
+    "pct": 54.42
+   },
+   {
+    "name": "MAXFIELD, Kate",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19720,
+    "pct": 45.58
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CAMERON, Martin",
+    "party": "The Nationals",
+    "votes": 23541,
+    "pct": 54.42
+   },
+   {
+    "name": "MAXFIELD, Kate",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19720,
+    "pct": 45.58
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/morwell-district-results"
+ },
+ {
+  "district": "Mulgrave",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mulgrave-district-results",
+  "first_preferences": [
+   {
+    "name": "ANDREWS, Daniel",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19365,
+    "pct": 51
+   },
+   {
+    "name": "COOK, Ian",
+    "party": "Independent",
+    "votes": 6838,
+    "pct": 18.01
+   },
+   {
+    "name": "PIASTRINO, Michael",
+    "party": "Liberal",
+    "votes": 6528,
+    "pct": 17.19
+   },
+   {
+    "name": "LIM, Robert",
+    "party": "Australian Greens",
+    "votes": 1930,
+    "pct": 5.08
+   },
+   {
+    "name": "McLINDON, Aidan",
+    "party": "Freedom Party of Victoria",
+    "votes": 824,
+    "pct": 2.17
+   },
+   {
+    "name": "FOREMAN, Jane",
+    "party": "Family First Victoria",
+    "votes": 749,
+    "pct": 1.97
+   },
+   {
+    "name": "MOULD, David",
+    "party": "Animal Justice Party",
+    "votes": 419,
+    "pct": 1.1
+   },
+   {
+    "name": "WOOD, Maree",
+    "party": "Labour DLP",
+    "votes": 327,
+    "pct": 0.86
+   },
+   {
+    "name": "THEODOSSOPOULOU, Fotini",
+    "party": "Independent",
+    "votes": 305,
+    "pct": 0.8
+   },
+   {
+    "name": "KING, Andrew",
+    "party": "Independent",
+    "votes": 173,
+    "pct": 0.46
+   },
+   {
+    "name": "TOSCANO, Joseph",
+    "party": "Independent",
+    "votes": 155,
+    "pct": 0.41
+   },
+   {
+    "name": "MOODY, Anne",
+    "party": "Independent",
+    "votes": 146,
+    "pct": 0.38
+   },
+   {
+    "name": "LEE, Howard",
+    "party": "Independent",
+    "votes": 120,
+    "pct": 0.32
+   },
+   {
+    "name": "ISMA, Ezra J. D.",
+    "party": "Independent",
+    "votes": 92,
+    "pct": 0.24
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "ANDREWS, Daniel",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22976,
+    "pct": 60.2
+   },
+   {
+    "name": "PIASTRINO, Michael",
+    "party": "Liberal",
+    "votes": 15191,
+    "pct": 39.8
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "ANDREWS, Daniel",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23070,
+    "pct": 60.83
+   },
+   {
+    "name": "COOK, Ian",
+    "party": "Independent",
+    "votes": 14854,
+    "pct": 39.17
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/fcea8f45905249cf854638b859f6c87b.xlsx"
+ },
+ {
+  "district": "Murray Plains",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/murray-plains-district-results",
+  "first_preferences": [
+   {
+    "name": "WALSH, Peter",
+    "party": "The Nationals",
+    "votes": 24831,
+    "pct": 61.78
+   },
+   {
+    "name": "HURRELL, Damien",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 7543,
+    "pct": 18.77
+   },
+   {
+    "name": "MacPHERSON, Cameron",
+    "party": "Family First Victoria",
+    "votes": 2575,
+    "pct": 6.41
+   },
+   {
+    "name": "BISH, Katia",
+    "party": "Freedom Party of Victoria",
+    "votes": 1752,
+    "pct": 4.36
+   },
+   {
+    "name": "BROWNSTEIN, John",
+    "party": "Australian Greens",
+    "votes": 1560,
+    "pct": 3.88
+   },
+   {
+    "name": "OTTO, Andrea",
+    "party": "Independent",
+    "votes": 1022,
+    "pct": 2.54
+   },
+   {
+    "name": "LEUNG, Glenys",
+    "party": "Animal Justice Party",
+    "votes": 908,
+    "pct": 2.26
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WALSH, Peter",
+    "party": "The Nationals",
+    "votes": 29354,
+    "pct": 72.89
+   },
+   {
+    "name": "HURRELL, Damien",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10919,
+    "pct": 27.11
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WALSH, Peter",
+    "party": "The Nationals",
+    "votes": 29483,
+    "pct": 73.38
+   },
+   {
+    "name": "HURRELL, Damien",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10698,
+    "pct": 26.62
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/9274a4547fa1442d8f96df18dec8abf1.xlsx"
+ },
+ {
+  "district": "Narre Warren North",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/narre-warren-north-district-results",
+  "first_preferences": [
+   {
+    "name": "WILSON, Belinda",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19350,
+    "pct": 46.77
+   },
+   {
+    "name": "DRAGAN, Timothy",
+    "party": "Liberal",
+    "votes": 11291,
+    "pct": 27.29
+   },
+   {
+    "name": "McLEAN, Laura",
+    "party": "Australian Greens",
+    "votes": 2809,
+    "pct": 6.79
+   },
+   {
+    "name": "ELKINS, Christine",
+    "party": "Family First Victoria",
+    "votes": 1530,
+    "pct": 3.7
+   },
+   {
+    "name": "MATULEC, Stephen",
+    "party": "Liberal Democrats",
+    "votes": 1325,
+    "pct": 3.2
+   },
+   {
+    "name": "PARKER, Craig",
+    "party": "Freedom Party of Victoria",
+    "votes": 1218,
+    "pct": 2.94
+   },
+   {
+    "name": "ZMEGAC, Andrew",
+    "party": "Labour DLP",
+    "votes": 1191,
+    "pct": 2.88
+   },
+   {
+    "name": "GARDNER, Sheree",
+    "party": "Animal Justice Party",
+    "votes": 978,
+    "pct": 2.36
+   },
+   {
+    "name": "CAPON, Stephen",
+    "party": "Independent",
+    "votes": 906,
+    "pct": 2.19
+   },
+   {
+    "name": "RUYTER, Monique",
+    "party": "Shooters, Fishers & Farmers Vic",
+    "votes": 772,
+    "pct": 1.87
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WILSON, Belinda",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22764,
+    "pct": 55.03
+   },
+   {
+    "name": "DRAGAN, Timothy",
+    "party": "Liberal",
+    "votes": 13537,
+    "pct": 32.72
+   },
+   {
+    "name": "ELKINS, Christine",
+    "party": "Family First Victoria",
+    "votes": 5069,
+    "pct": 12.25
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WILSON, Belinda",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24302,
+    "pct": 58.74
+   },
+   {
+    "name": "DRAGAN, Timothy",
+    "party": "Liberal",
+    "votes": 17068,
+    "pct": 41.26
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/14ba82fae29b4ffabd86a48b1c6e4566.xls"
+ },
+ {
+  "district": "Narre Warren South",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/narre-warren-south-district-results",
+  "first_preferences": [
+   {
+    "name": "MAAS, Gary",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20562,
+    "pct": 47.98
+   },
+   {
+    "name": "SAMUEL, Annette",
+    "party": "Liberal",
+    "votes": 12280,
+    "pct": 28.65
+   },
+   {
+    "name": "MOORE, Susanna",
+    "party": "Australian Greens",
+    "votes": 2836,
+    "pct": 6.62
+   },
+   {
+    "name": "HARVEY, Jacqueline",
+    "party": "Family First Victoria",
+    "votes": 2495,
+    "pct": 5.82
+   },
+   {
+    "name": "HANSEN, Geoff",
+    "party": "Freedom Party of Victoria",
+    "votes": 2136,
+    "pct": 4.98
+   },
+   {
+    "name": "SKROBO, Christine",
+    "party": "Liberal Democrats",
+    "votes": 1212,
+    "pct": 2.83
+   },
+   {
+    "name": "GALLAGHER, Michael",
+    "party": "Animal Justice Party",
+    "votes": 1048,
+    "pct": 2.45
+   },
+   {
+    "name": "BAKER-PEARCE, Tylere",
+    "party": "Independent",
+    "votes": 290,
+    "pct": 0.68
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "MAAS, Gary",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23247,
+    "pct": 54.24
+   },
+   {
+    "name": "SAMUEL, Annette",
+    "party": "Liberal",
+    "votes": 13815,
+    "pct": 32.23
+   },
+   {
+    "name": "HARVEY, Jacqueline",
+    "party": "Family First Victoria",
+    "votes": 5797,
+    "pct": 13.53
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "MAAS, Gary",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24994,
+    "pct": 58.32
+   },
+   {
+    "name": "SAMUEL, Annette",
+    "party": "Liberal",
+    "votes": 17865,
+    "pct": 41.68
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/f363c872fe184836985d3dd0dad1e4ee.xls"
+ },
+ {
+  "district": "Nepean",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/nepean-district-results",
+  "first_preferences": [
+   {
+    "name": "GROTH, Sam",
+    "party": "Liberal",
+    "votes": 19614,
+    "pct": 48.11
+   },
+   {
+    "name": "BRAYNE, Chris",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13308,
+    "pct": 32.64
+   },
+   {
+    "name": "GLEIXNER, Esther",
+    "party": "Australian Greens",
+    "votes": 3576,
+    "pct": 8.77
+   },
+   {
+    "name": "LEINE, Hank",
+    "party": "Freedom Party of Victoria",
+    "votes": 980,
+    "pct": 2.4
+   },
+   {
+    "name": "ENGELANDER, Pamela",
+    "party": "Animal Justice Party",
+    "votes": 720,
+    "pct": 1.77
+   },
+   {
+    "name": "DIJKMAN, Janny",
+    "party": "Family First Victoria",
+    "votes": 638,
+    "pct": 1.57
+   },
+   {
+    "name": "MILLER, Jay",
+    "party": "Companions and Pets Party",
+    "votes": 526,
+    "pct": 1.29
+   },
+   {
+    "name": "WOOLCOCK, Elizabeth",
+    "party": "Independent",
+    "votes": 495,
+    "pct": 1.21
+   },
+   {
+    "name": "AINSLIE, Charelle",
+    "party": "Independent",
+    "votes": 449,
+    "pct": 1.1
+   },
+   {
+    "name": "SKRUZNY, Cynthia",
+    "party": "Labour DLP",
+    "votes": 369,
+    "pct": 0.91
+   },
+   {
+    "name": "ANGER, Steve",
+    "party": "Independent",
+    "votes": 91,
+    "pct": 0.22
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "GROTH, Sam",
+    "party": "Liberal",
+    "votes": 20603,
+    "pct": 50.54
+   },
+   {
+    "name": "BRAYNE, Chris",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13919,
+    "pct": 34.14
+   },
+   {
+    "name": "GLEIXNER, Esther",
+    "party": "Australian Greens",
+    "votes": 4436,
+    "pct": 10.88
+   },
+   {
+    "name": "LEINE, Hank",
+    "party": "Freedom Party of Victoria",
+    "votes": 1808,
+    "pct": 4.44
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "GROTH, Sam",
+    "party": "Liberal",
+    "votes": 22986,
+    "pct": 56.39
+   },
+   {
+    "name": "BRAYNE, Chris",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17780,
+    "pct": 43.61
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/aea57393d1c946bcbf41ac4afb0028f6.xls"
+ },
+ {
+  "district": "Niddrie",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/niddrie-district-results",
+  "first_preferences": [
+   {
+    "name": "CARROLL, Ben",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18567,
+    "pct": 43.95
+   },
+   {
+    "name": "YOUHANA, Alan",
+    "party": "Liberal",
+    "votes": 14344,
+    "pct": 33.96
+   },
+   {
+    "name": "McGINNESS, Declan",
+    "party": "Australian Greens",
+    "votes": 3117,
+    "pct": 7.38
+   },
+   {
+    "name": "MAUGERI, Frank",
+    "party": "Freedom Party of Victoria",
+    "votes": 1899,
+    "pct": 4.5
+   },
+   {
+    "name": "KRUSE, Holly",
+    "party": "Labour DLP",
+    "votes": 1172,
+    "pct": 2.77
+   },
+   {
+    "name": "GARCIA, Joanne",
+    "party": "Family First Victoria",
+    "votes": 1096,
+    "pct": 2.59
+   },
+   {
+    "name": "REICH, Brad",
+    "party": "Victorian Socialists",
+    "votes": 966,
+    "pct": 2.29
+   },
+   {
+    "name": "MEILAK, Shannon",
+    "party": "Animal Justice Party",
+    "votes": 812,
+    "pct": 1.92
+   },
+   {
+    "name": "GRAMMENOS, Georgia",
+    "party": "New Democrats",
+    "votes": 269,
+    "pct": 0.64
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CARROLL, Ben",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23949,
+    "pct": 56.69
+   },
+   {
+    "name": "YOUHANA, Alan",
+    "party": "Liberal",
+    "votes": 18293,
+    "pct": 43.31
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CARROLL, Ben",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23949,
+    "pct": 56.69
+   },
+   {
+    "name": "YOUHANA, Alan",
+    "party": "Liberal",
+    "votes": 18293,
+    "pct": 43.31
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/niddrie-district-results"
+ },
+ {
+  "district": "Northcote",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/northcote-district-results",
+  "first_preferences": [
+   {
+    "name": "THEOPHANOUS, Kat",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17303,
+    "pct": 40.58
+   },
+   {
+    "name": "GOME, Campbell",
+    "party": "Australian Greens",
+    "votes": 12797,
+    "pct": 30.01
+   },
+   {
+    "name": "TODHUNTER, Stewart",
+    "party": "Liberal",
+    "votes": 5205,
+    "pct": 12.21
+   },
+   {
+    "name": "LARKIN, Kath",
+    "party": "Victorian Socialists",
+    "votes": 2776,
+    "pct": 6.51
+   },
+   {
+    "name": "CLARKE, April",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 1539,
+    "pct": 3.61
+   },
+   {
+    "name": "OSECKAS, Tim",
+    "party": "Animal Justice Party",
+    "votes": 757,
+    "pct": 1.78
+   },
+   {
+    "name": "NTOUNI, Anastacia",
+    "party": "Freedom Party of Victoria",
+    "votes": 729,
+    "pct": 1.71
+   },
+   {
+    "name": "CAVE, Anthony",
+    "party": "Liberal Democrats",
+    "votes": 530,
+    "pct": 1.24
+   },
+   {
+    "name": "WHITEHEAD, Adrian",
+    "party": "Independent",
+    "votes": 518,
+    "pct": 1.21
+   },
+   {
+    "name": "ASHTON, Kathrine",
+    "party": "Family First Victoria",
+    "votes": 408,
+    "pct": 0.96
+   },
+   {
+    "name": "VERMA, Ashish",
+    "party": "Independent",
+    "votes": 80,
+    "pct": 0.19
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "THEOPHANOUS, Kat",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21413,
+    "pct": 50.22
+   },
+   {
+    "name": "GOME, Campbell",
+    "party": "Australian Greens",
+    "votes": 21229,
+    "pct": 49.78
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "THEOPHANOUS, Kat",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21413,
+    "pct": 50.22
+   },
+   {
+    "name": "GOME, Campbell",
+    "party": "Australian Greens",
+    "votes": 21229,
+    "pct": 49.78
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/northcote-district-results"
+ },
+ {
+  "district": "Oakleigh",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/oakleigh-district-results",
+  "first_preferences": [
+   {
+    "name": "DIMOPOULOS, Steve",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19778,
+    "pct": 45.04
+   },
+   {
+    "name": "GRIVOKOSTOPOULOS, Jim",
+    "party": "Liberal",
+    "votes": 12848,
+    "pct": 29.26
+   },
+   {
+    "name": "HSIEH, Hsiang-Han",
+    "party": "Australian Greens",
+    "votes": 7278,
+    "pct": 16.57
+   },
+   {
+    "name": "MURPHY, Dominique",
+    "party": "Independent",
+    "votes": 1084,
+    "pct": 2.47
+   },
+   {
+    "name": "FABB, Loraine",
+    "party": "Animal Justice Party",
+    "votes": 1014,
+    "pct": 2.31
+   },
+   {
+    "name": "SOK, Edward",
+    "party": "Family First Victoria",
+    "votes": 904,
+    "pct": 2.06
+   },
+   {
+    "name": "JACOBS, Anthony Charles",
+    "party": "Freedom Party of Victoria",
+    "votes": 770,
+    "pct": 1.75
+   },
+   {
+    "name": "KIOUPELIS, Parashos",
+    "party": "Independent",
+    "votes": 234,
+    "pct": 0.53
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "DIMOPOULOS, Steve",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27876,
+    "pct": 63.48
+   },
+   {
+    "name": "GRIVOKOSTOPOULOS, Jim",
+    "party": "Liberal",
+    "votes": 16034,
+    "pct": 36.52
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "DIMOPOULOS, Steve",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27876,
+    "pct": 63.48
+   },
+   {
+    "name": "GRIVOKOSTOPOULOS, Jim",
+    "party": "Liberal",
+    "votes": 16034,
+    "pct": 36.52
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/oakleigh-district-results"
+ },
+ {
+  "district": "Ovens Valley",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ovens-valley-district-results",
+  "first_preferences": [
+   {
+    "name": "McCURDY, Tim",
+    "party": "The Nationals",
+    "votes": 21057,
+    "pct": 52.13
+   },
+   {
+    "name": "LESCHEN, Zuvele",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 8369,
+    "pct": 20.72
+   },
+   {
+    "name": "KROMAR, Zoe",
+    "party": "Australian Greens",
+    "votes": 3625,
+    "pct": 8.97
+   },
+   {
+    "name": "FIDGE, Julian",
+    "party": "Liberal Democrats",
+    "votes": 2995,
+    "pct": 7.42
+   },
+   {
+    "name": "BUGGE, Mark",
+    "party": "Freedom Party of Victoria",
+    "votes": 1932,
+    "pct": 4.78
+   },
+   {
+    "name": "WISE, Anna",
+    "party": "Family First Victoria",
+    "votes": 1403,
+    "pct": 3.47
+   },
+   {
+    "name": "SLATER, Aisha",
+    "party": "Animal Justice Party",
+    "votes": 1009,
+    "pct": 2.5
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "McCURDY, Tim",
+    "party": "The Nationals",
+    "votes": 27495,
+    "pct": 67.97
+   },
+   {
+    "name": "LESCHEN, Zuvele",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12959,
+    "pct": 32.03
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "McCURDY, Tim",
+    "party": "The Nationals",
+    "votes": 27395,
+    "pct": 67.84
+   },
+   {
+    "name": "LESCHEN, Zuvele",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 12987,
+    "pct": 32.16
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/0e3cce07564d4b8ebed7b762ebe790b1.xlsx"
+ },
+ {
+  "district": "Pakenham",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pakenham-district-results",
+  "first_preferences": [
+   {
+    "name": "VULIN, Emma",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13151,
+    "pct": 33.84
+   },
+   {
+    "name": "FARRELLY, David",
+    "party": "Liberal",
+    "votes": 12605,
+    "pct": 32.43
+   },
+   {
+    "name": "OWEN, Brett",
+    "party": "Independent",
+    "votes": 3157,
+    "pct": 8.12
+   },
+   {
+    "name": "MAIBAUM, Michelle",
+    "party": "Australian Greens",
+    "votes": 2571,
+    "pct": 6.61
+   },
+   {
+    "name": "SMITH, Elissa",
+    "party": "Legalise Cannabis Victoria",
+    "votes": 2010,
+    "pct": 5.17
+   },
+   {
+    "name": "SILADJI, Angela",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 1321,
+    "pct": 3.4
+   },
+   {
+    "name": "GORE, Christopher",
+    "party": "Family First Victoria",
+    "votes": 1218,
+    "pct": 3.13
+   },
+   {
+    "name": "PLEDGER-FIRTH, Hannah",
+    "party": "Animal Justice Party",
+    "votes": 978,
+    "pct": 2.52
+   },
+   {
+    "name": "CLARKE, Sammi",
+    "party": "Freedom Party of Victoria",
+    "votes": 956,
+    "pct": 2.46
+   },
+   {
+    "name": "SARKESHIK, Sarasadat",
+    "party": "Labour DLP",
+    "votes": 666,
+    "pct": 1.71
+   },
+   {
+    "name": "SAGOO, Rajvir Singh",
+    "party": "Independent",
+    "votes": 234,
+    "pct": 0.6
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "VULIN, Emma",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19587,
+    "pct": 50.39
+   },
+   {
+    "name": "FARRELLY, David",
+    "party": "Liberal",
+    "votes": 19280,
+    "pct": 49.61
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "VULIN, Emma",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19587,
+    "pct": 50.39
+   },
+   {
+    "name": "FARRELLY, David",
+    "party": "Liberal",
+    "votes": 19280,
+    "pct": 49.61
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pakenham-district-results"
+ },
+ {
+  "district": "Pascoe Vale",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pascoe-vale-district-results",
+  "first_preferences": [
+   {
+    "name": "CIANFLONE, Anthony",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15611,
+    "pct": 38.76
+   },
+   {
+    "name": "PANOPOULOS, Angelica",
+    "party": "Australian Greens",
+    "votes": 9034,
+    "pct": 22.43
+   },
+   {
+    "name": "WRIGHT, Tom",
+    "party": "Liberal",
+    "votes": 8461,
+    "pct": 21.01
+   },
+   {
+    "name": "HAH, Madaleine",
+    "party": "Victorian Socialists",
+    "votes": 2228,
+    "pct": 5.53
+   },
+   {
+    "name": "BOLTON, Sue",
+    "party": "Independent",
+    "votes": 1689,
+    "pct": 4.19
+   },
+   {
+    "name": "GLOVER, Margee",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 1281,
+    "pct": 3.18
+   },
+   {
+    "name": "CIMBARO, Richard",
+    "party": "Family First Victoria",
+    "votes": 1080,
+    "pct": 2.68
+   },
+   {
+    "name": "ADAMS, Elizabeth",
+    "party": "Animal Justice Party",
+    "votes": 889,
+    "pct": 2.21
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CIANFLONE, Anthony",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20950,
+    "pct": 52.02
+   },
+   {
+    "name": "PANOPOULOS, Angelica",
+    "party": "Australian Greens",
+    "votes": 19323,
+    "pct": 47.98
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CIANFLONE, Anthony",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20950,
+    "pct": 52.02
+   },
+   {
+    "name": "PANOPOULOS, Angelica",
+    "party": "Australian Greens",
+    "votes": 19323,
+    "pct": 47.98
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pascoe-vale-district-results"
+ },
+ {
+  "district": "Point Cook",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/point-cook-district-results",
+  "first_preferences": [
+   {
+    "name": "HILAKARI, Mathew",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15657,
+    "pct": 40.04
+   },
+   {
+    "name": "NEWHOUSE, Angela",
+    "party": "Liberal",
+    "votes": 9651,
+    "pct": 24.68
+   },
+   {
+    "name": "GARRA, Joe",
+    "party": "Independent",
+    "votes": 2712,
+    "pct": 6.94
+   },
+   {
+    "name": "KHAN, Shamsher",
+    "party": "Australian Greens",
+    "votes": 2657,
+    "pct": 6.8
+   },
+   {
+    "name": "CRONKWRIGHT, Carolyn",
+    "party": "Family First Victoria",
+    "votes": 1496,
+    "pct": 3.83
+   },
+   {
+    "name": "McAULAY, Alex",
+    "party": "Victorian Socialists",
+    "votes": 1399,
+    "pct": 3.58
+   },
+   {
+    "name": "HAMMAN, Daniel",
+    "party": "Labour DLP",
+    "votes": 1369,
+    "pct": 3.5
+   },
+   {
+    "name": "ZHAO, Larry",
+    "party": "Independent",
+    "votes": 814,
+    "pct": 2.08
+   },
+   {
+    "name": "BEECH, Terri",
+    "party": "Animal Justice Party",
+    "votes": 804,
+    "pct": 2.06
+   },
+   {
+    "name": "ABDULOVSKI, Adrian",
+    "party": "Freedom Party of Victoria",
+    "votes": 571,
+    "pct": 1.46
+   },
+   {
+    "name": "GRIMLEY, Scott",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 514,
+    "pct": 1.31
+   },
+   {
+    "name": "SAWANT, Shwetali",
+    "party": "Independent",
+    "votes": 469,
+    "pct": 1.2
+   },
+   {
+    "name": "LAW, Emma",
+    "party": "Health Australia Party",
+    "votes": 383,
+    "pct": 0.98
+   },
+   {
+    "name": "CHAUDHARY, Rakhi P.",
+    "party": "New Democrats",
+    "votes": 358,
+    "pct": 0.92
+   },
+   {
+    "name": "GATTI, Lisa Jane",
+    "party": "Transport Matters",
+    "votes": 245,
+    "pct": 0.63
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HILAKARI, Mathew",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22810,
+    "pct": 58.34
+   },
+   {
+    "name": "NEWHOUSE, Angela",
+    "party": "Liberal",
+    "votes": 16289,
+    "pct": 41.66
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HILAKARI, Mathew",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22810,
+    "pct": 58.34
+   },
+   {
+    "name": "NEWHOUSE, Angela",
+    "party": "Liberal",
+    "votes": 16289,
+    "pct": 41.66
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/point-cook-district-results"
+ },
+ {
+  "district": "Polwarth",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/polwarth-district-results",
+  "first_preferences": [
+   {
+    "name": "RIORDAN, Richard",
+    "party": "Liberal",
+    "votes": 19540,
+    "pct": 42.48
+   },
+   {
+    "name": "HUSSEIN, Hutch",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13484,
+    "pct": 29.31
+   },
+   {
+    "name": "McALLISTER, Hilary",
+    "party": "Australian Greens",
+    "votes": 7661,
+    "pct": 16.65
+   },
+   {
+    "name": "BORSOS, Denes C.",
+    "party": "Independent",
+    "votes": 2017,
+    "pct": 4.38
+   },
+   {
+    "name": "HUNTER, Hollie",
+    "party": "Family First Victoria",
+    "votes": 1166,
+    "pct": 2.53
+   },
+   {
+    "name": "ATCHISON, Elisha",
+    "party": "Animal Justice Party",
+    "votes": 1101,
+    "pct": 2.39
+   },
+   {
+    "name": "REMENYI, Joseph Vincent",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 1033,
+    "pct": 2.25
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "RIORDAN, Richard",
+    "party": "Liberal",
+    "votes": 23823,
+    "pct": 51.79
+   },
+   {
+    "name": "HUSSEIN, Hutch",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22179,
+    "pct": 48.21
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "RIORDAN, Richard",
+    "party": "Liberal",
+    "votes": 23823,
+    "pct": 51.79
+   },
+   {
+    "name": "HUSSEIN, Hutch",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22179,
+    "pct": 48.21
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/polwarth-district-results"
+ },
+ {
+  "district": "Prahran",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/prahran-district-results",
+  "first_preferences": [
+   {
+    "name": "HIBBINS, Sam",
+    "party": "Australian Greens",
+    "votes": 14286,
+    "pct": 36.4
+   },
+   {
+    "name": "LUCAS, Matthew",
+    "party": "Liberal",
+    "votes": 12198,
+    "pct": 31.08
+   },
+   {
+    "name": "CHAU, Wesa",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10421,
+    "pct": 26.56
+   },
+   {
+    "name": "LE HURAY, Alice",
+    "party": "Animal Justice Party",
+    "votes": 1263,
+    "pct": 3.22
+   },
+   {
+    "name": "EMILSEN, Ronald",
+    "party": "Family First Victoria",
+    "votes": 626,
+    "pct": 1.6
+   },
+   {
+    "name": "MENADUE, Alan",
+    "party": "Independent",
+    "votes": 449,
+    "pct": 1.14
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HIBBINS, Sam",
+    "party": "Australian Greens",
+    "votes": 24334,
+    "pct": 62.01
+   },
+   {
+    "name": "LUCAS, Matthew",
+    "party": "Liberal",
+    "votes": 14909,
+    "pct": 37.99
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HIBBINS, Sam",
+    "party": "Australian Greens",
+    "votes": 24334,
+    "pct": 62.01
+   },
+   {
+    "name": "LUCAS, Matthew",
+    "party": "Liberal",
+    "votes": 14909,
+    "pct": 37.99
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/prahran-district-results"
+ },
+ {
+  "district": "Preston",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/preston-district-results",
+  "first_preferences": [
+   {
+    "name": "LAMBERT, Nathan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14999,
+    "pct": 37.63
+   },
+   {
+    "name": "PALIOURAS, Amanda",
+    "party": "Liberal",
+    "votes": 6883,
+    "pct": 17.27
+   },
+   {
+    "name": "PATERSON, Patchouli",
+    "party": "Australian Greens",
+    "votes": 6027,
+    "pct": 15.12
+   },
+   {
+    "name": "GRECO, Gaetano",
+    "party": "Independent",
+    "votes": 5473,
+    "pct": 13.73
+   },
+   {
+    "name": "PRICE, Steph",
+    "party": "Victorian Socialists",
+    "votes": 2458,
+    "pct": 6.17
+   },
+   {
+    "name": "MATIAS, Angelique",
+    "party": "Freedom Party of Victoria",
+    "votes": 1150,
+    "pct": 2.89
+   },
+   {
+    "name": "LAHIFF-JENKINS, Carmen",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 890,
+    "pct": 2.23
+   },
+   {
+    "name": "SOLIMAN, Raouf",
+    "party": "Family First Victoria",
+    "votes": 885,
+    "pct": 2.22
+   },
+   {
+    "name": "UNICOMB, Rachel",
+    "party": "Animal Justice Party",
+    "votes": 822,
+    "pct": 2.06
+   },
+   {
+    "name": "SANAGHAN, Brian",
+    "party": "Independent",
+    "votes": 270,
+    "pct": 0.68
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "LAMBERT, Nathan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20761,
+    "pct": 52.09
+   },
+   {
+    "name": "PATERSON, Patchouli",
+    "party": "Australian Greens",
+    "votes": 19096,
+    "pct": 47.91
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "LAMBERT, Nathan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20761,
+    "pct": 52.09
+   },
+   {
+    "name": "PATERSON, Patchouli",
+    "party": "Australian Greens",
+    "votes": 19096,
+    "pct": 47.91
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/preston-district-results"
+ },
+ {
+  "district": "Richmond",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/richmond-district-results",
+  "first_preferences": [
+   {
+    "name": "DE VIETRI, Gabrielle",
+    "party": "Australian Greens",
+    "votes": 13771,
+    "pct": 34.66
+   },
+   {
+    "name": "O'DWYER, Lauren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 13037,
+    "pct": 32.81
+   },
+   {
+    "name": "MOON, Lucas",
+    "party": "Liberal",
+    "votes": 7456,
+    "pct": 18.77
+   },
+   {
+    "name": "COWEN, Jeremy",
+    "party": "Fiona Patten's Reason Party",
+    "votes": 1830,
+    "pct": 4.61
+   },
+   {
+    "name": "WARD, Roz",
+    "party": "Victorian Socialists",
+    "votes": 1828,
+    "pct": 4.6
+   },
+   {
+    "name": "VIGGERS, Lis",
+    "party": "Animal Justice Party",
+    "votes": 934,
+    "pct": 2.35
+   },
+   {
+    "name": "FREIVERTS, Markus",
+    "party": "Family First Victoria",
+    "votes": 458,
+    "pct": 1.15
+   },
+   {
+    "name": "HO, Meca",
+    "party": "Independent",
+    "votes": 417,
+    "pct": 1.05
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "DE VIETRI, Gabrielle",
+    "party": "Australian Greens",
+    "votes": 22772,
+    "pct": 57.32
+   },
+   {
+    "name": "O'DWYER, Lauren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16959,
+    "pct": 42.68
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "DE VIETRI, Gabrielle",
+    "party": "Australian Greens",
+    "votes": 22772,
+    "pct": 57.32
+   },
+   {
+    "name": "O'DWYER, Lauren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16959,
+    "pct": 42.68
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/richmond-district-results"
+ },
+ {
+  "district": "Ringwood",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ringwood-district-results",
+  "first_preferences": [
+   {
+    "name": "FOWLES, Will",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17851,
+    "pct": 39.02
+   },
+   {
+    "name": "WATSON, Cynthia",
+    "party": "Liberal",
+    "votes": 15467,
+    "pct": 33.81
+   },
+   {
+    "name": "STEEN, Reuben",
+    "party": "Australian Greens",
+    "votes": 7105,
+    "pct": 15.53
+   },
+   {
+    "name": "RYAN, Gary",
+    "party": "Labour DLP",
+    "votes": 1684,
+    "pct": 3.68
+   },
+   {
+    "name": "GRIFFITH-JONES, Richard",
+    "party": "Family First Victoria",
+    "votes": 1396,
+    "pct": 3.05
+   },
+   {
+    "name": "ROWE, Nick",
+    "party": "Animal Justice Party",
+    "votes": 1212,
+    "pct": 2.65
+   },
+   {
+    "name": "SIEMER, Robyn M.",
+    "party": "Freedom Party of Victoria",
+    "votes": 1038,
+    "pct": 2.27
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "FOWLES, Will",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26322,
+    "pct": 57.53
+   },
+   {
+    "name": "WATSON, Cynthia",
+    "party": "Liberal",
+    "votes": 19431,
+    "pct": 42.47
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "FOWLES, Will",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26322,
+    "pct": 57.53
+   },
+   {
+    "name": "WATSON, Cynthia",
+    "party": "Liberal",
+    "votes": 19431,
+    "pct": 42.47
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ringwood-district-results"
+ },
+ {
+  "district": "Ripon",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ripon-district-results",
+  "first_preferences": [
+   {
+    "name": "HAYLETT, Martha",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16321,
+    "pct": 38.55
+   },
+   {
+    "name": "STALEY, Louise",
+    "party": "Liberal",
+    "votes": 15305,
+    "pct": 36.15
+   },
+   {
+    "name": "SMITH, Luke",
+    "party": "Shooters, Fishers & Farmers Vic",
+    "votes": 3606,
+    "pct": 8.52
+   },
+   {
+    "name": "JAMES, Earl",
+    "party": "Australian Greens",
+    "votes": 2524,
+    "pct": 5.96
+   },
+   {
+    "name": "GEORGE, Craig",
+    "party": "Family First Victoria",
+    "votes": 1316,
+    "pct": 3.11
+   },
+   {
+    "name": "SITTERS, Holly",
+    "party": "Animal Justice Party",
+    "votes": 1145,
+    "pct": 2.7
+   },
+   {
+    "name": "WILSON, Wren Louise",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 940,
+    "pct": 2.22
+   },
+   {
+    "name": "RIGG, Wayne",
+    "party": "Independent",
+    "votes": 872,
+    "pct": 2.06
+   },
+   {
+    "name": "QUINCE, Bernard",
+    "party": "Independent",
+    "votes": 312,
+    "pct": 0.74
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HAYLETT, Martha",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22438,
+    "pct": 52.99
+   },
+   {
+    "name": "STALEY, Louise",
+    "party": "Liberal",
+    "votes": 19903,
+    "pct": 47.01
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HAYLETT, Martha",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22438,
+    "pct": 52.99
+   },
+   {
+    "name": "STALEY, Louise",
+    "party": "Liberal",
+    "votes": 19903,
+    "pct": 47.01
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ripon-district-results"
+ },
+ {
+  "district": "Rowville",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/rowville-district-results",
+  "first_preferences": [
+   {
+    "name": "WELLS, Kim",
+    "party": "Liberal",
+    "votes": 17600,
+    "pct": 40.58
+   },
+   {
+    "name": "VERMA, Mannie Kaur",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14283,
+    "pct": 32.93
+   },
+   {
+    "name": "SEYMOUR, Nicole",
+    "party": "Independent",
+    "votes": 5231,
+    "pct": 12.06
+   },
+   {
+    "name": "DI CAMILLO, Angelica",
+    "party": "Australian Greens",
+    "votes": 3055,
+    "pct": 7.04
+   },
+   {
+    "name": "BURGESS, Stephen",
+    "party": "Family First Victoria",
+    "votes": 1433,
+    "pct": 3.3
+   },
+   {
+    "name": "SMULDERS, Peterine Elizabeth",
+    "party": "Freedom Party of Victoria",
+    "votes": 908,
+    "pct": 2.09
+   },
+   {
+    "name": "GLENANE, Diane",
+    "party": "Animal Justice Party",
+    "votes": 859,
+    "pct": 1.98
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WELLS, Kim",
+    "party": "Liberal",
+    "votes": 23274,
+    "pct": 53.67
+   },
+   {
+    "name": "VERMA, Mannie Kaur",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20095,
+    "pct": 46.33
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WELLS, Kim",
+    "party": "Liberal",
+    "votes": 23274,
+    "pct": 53.67
+   },
+   {
+    "name": "VERMA, Mannie Kaur",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20095,
+    "pct": 46.33
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/rowville-district-results"
+ },
+ {
+  "district": "Sandringham",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sandringham-district-results",
+  "first_preferences": [
+   {
+    "name": "ROWSWELL, Brad",
+    "party": "Liberal",
+    "votes": 18783,
+    "pct": 46.36
+   },
+   {
+    "name": "PRESCOTT, Bettina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 10426,
+    "pct": 25.74
+   },
+   {
+    "name": "REGAN, Alysia",
+    "party": "Australian Greens",
+    "votes": 5949,
+    "pct": 14.68
+   },
+   {
+    "name": "MARTIN, Clarke",
+    "party": "Independent",
+    "votes": 2800,
+    "pct": 6.91
+   },
+   {
+    "name": "EPPINGSTALL, Barbara",
+    "party": "Animal Justice Party",
+    "votes": 976,
+    "pct": 2.41
+   },
+   {
+    "name": "ZMEGAC, Karla",
+    "party": "Labour DLP",
+    "votes": 749,
+    "pct": 1.85
+   },
+   {
+    "name": "CHALMERS, Jill",
+    "party": "Family First Victoria",
+    "votes": 714,
+    "pct": 1.76
+   },
+   {
+    "name": "CAMPBELL, Rodney",
+    "party": "Independent",
+    "votes": 115,
+    "pct": 0.28
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "ROWSWELL, Brad",
+    "party": "Liberal",
+    "votes": 20737,
+    "pct": 51.19
+   },
+   {
+    "name": "PRESCOTT, Bettina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 11825,
+    "pct": 29.19
+   },
+   {
+    "name": "REGAN, Alysia",
+    "party": "Australian Greens",
+    "votes": 7950,
+    "pct": 19.62
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "ROWSWELL, Brad",
+    "party": "Liberal",
+    "votes": 22294,
+    "pct": 55.03
+   },
+   {
+    "name": "PRESCOTT, Bettina",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18216,
+    "pct": 44.97
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/5a18a16aa62449ffa43a9d9c5d952500.xls"
+ },
+ {
+  "district": "Shepparton",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/shepparton-district-results",
+  "first_preferences": [
+   {
+    "name": "O'KEEFFE, Kim",
+    "party": "The Nationals",
+    "votes": 13242,
+    "pct": 32.06
+   },
+   {
+    "name": "SHEED, Suzanna",
+    "party": "Independent",
+    "votes": 12146,
+    "pct": 29.41
+   },
+   {
+    "name": "HAMMER, Cheryl",
+    "party": "Liberal",
+    "votes": 8491,
+    "pct": 20.56
+   },
+   {
+    "name": "COWAN, Liam",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 3285,
+    "pct": 7.95
+   },
+   {
+    "name": "CHRISTOE, Ian",
+    "party": "Australian Greens",
+    "votes": 1056,
+    "pct": 2.56
+   },
+   {
+    "name": "McGRATH, Sueie",
+    "party": "Labour DLP",
+    "votes": 882,
+    "pct": 2.14
+   },
+   {
+    "name": "WHITE, Alison",
+    "party": "Family First Victoria",
+    "votes": 877,
+    "pct": 2.12
+   },
+   {
+    "name": "TEASDALE, Diane M.",
+    "party": "Freedom Party of Victoria",
+    "votes": 807,
+    "pct": 1.95
+   },
+   {
+    "name": "TAYLOR, Katherine",
+    "party": "Animal Justice Party",
+    "votes": 515,
+    "pct": 1.25
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "O'KEEFFE, Kim",
+    "party": "The Nationals",
+    "votes": 23455,
+    "pct": 56.79
+   },
+   {
+    "name": "SHEED, Suzanna",
+    "party": "Independent",
+    "votes": 17846,
+    "pct": 43.21
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "O'KEEFFE, Kim",
+    "party": "The Nationals",
+    "votes": 23455,
+    "pct": 56.79
+   },
+   {
+    "name": "SHEED, Suzanna",
+    "party": "Independent",
+    "votes": 17846,
+    "pct": 43.21
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/shepparton-district-results"
+ },
+ {
+  "district": "South Barwon",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-barwon-district-results",
+  "first_preferences": [
+   {
+    "name": "CHEESEMAN, Darren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19969,
+    "pct": 44.19
+   },
+   {
+    "name": "KATOS, Andrew",
+    "party": "Liberal",
+    "votes": 14516,
+    "pct": 32.13
+   },
+   {
+    "name": "DAWSON-SCOTT, Genevieve Frances",
+    "party": "Australian Greens",
+    "votes": 5719,
+    "pct": 12.66
+   },
+   {
+    "name": "BARRON, Alan",
+    "party": "Family First Victoria",
+    "votes": 1338,
+    "pct": 2.96
+   },
+   {
+    "name": "BATES, Leone",
+    "party": "Labour DLP",
+    "votes": 1099,
+    "pct": 2.43
+   },
+   {
+    "name": "ADAMS, Naomi",
+    "party": "Animal Justice Party",
+    "votes": 1076,
+    "pct": 2.38
+   },
+   {
+    "name": "DEAN, Jeynelle Marie",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 891,
+    "pct": 1.97
+   },
+   {
+    "name": "TOMLINSON, Simone",
+    "party": "Freedom Party of Victoria",
+    "votes": 576,
+    "pct": 1.27
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "CHEESEMAN, Darren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27020,
+    "pct": 59.8
+   },
+   {
+    "name": "KATOS, Andrew",
+    "party": "Liberal",
+    "votes": 18164,
+    "pct": 40.2
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "CHEESEMAN, Darren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 27020,
+    "pct": 59.8
+   },
+   {
+    "name": "KATOS, Andrew",
+    "party": "Liberal",
+    "votes": 18164,
+    "pct": 40.2
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-barwon-district-results"
+ },
+ {
+  "district": "South-West Coast",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-west-coast-district-results",
+  "first_preferences": [
+   {
+    "name": "BRITNELL, Roma",
+    "party": "Liberal",
+    "votes": 19517,
+    "pct": 42.9
+   },
+   {
+    "name": "GASTON, Kylie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 9640,
+    "pct": 21.19
+   },
+   {
+    "name": "ALTMANN, Carol",
+    "party": "Independent",
+    "votes": 6564,
+    "pct": 14.43
+   },
+   {
+    "name": "PURCELL, James",
+    "party": "Independent",
+    "votes": 2737,
+    "pct": 6.02
+   },
+   {
+    "name": "CAMPBELL, Thomas",
+    "party": "Australian Greens",
+    "votes": 2457,
+    "pct": 5.4
+   },
+   {
+    "name": "DOUKAS, Jim",
+    "party": "Independent",
+    "votes": 1865,
+    "pct": 4.1
+   },
+   {
+    "name": "BRUNT, Chris",
+    "party": "Family First Victoria",
+    "votes": 924,
+    "pct": 2.03
+   },
+   {
+    "name": "ANDERSON, Jacinta",
+    "party": "Animal Justice Party",
+    "votes": 688,
+    "pct": 1.51
+   },
+   {
+    "name": "McCLUSKEY, Michael",
+    "party": "Independent",
+    "votes": 616,
+    "pct": 1.35
+   },
+   {
+    "name": "GRIMLEY, James Brash",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 488,
+    "pct": 1.07
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "BRITNELL, Roma",
+    "party": "Liberal",
+    "votes": 26410,
+    "pct": 58.05
+   },
+   {
+    "name": "GASTON, Kylie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19086,
+    "pct": 41.95
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "BRITNELL, Roma",
+    "party": "Liberal",
+    "votes": 26410,
+    "pct": 58.05
+   },
+   {
+    "name": "GASTON, Kylie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19086,
+    "pct": 41.95
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-west-coast-district-results"
+ },
+ {
+  "district": "St Albans",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/st-albans-district-results",
+  "first_preferences": [
+   {
+    "name": "SULEYMAN, Natalie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15094,
+    "pct": 42.26
+   },
+   {
+    "name": "KERR, Maria",
+    "party": "Liberal",
+    "votes": 9066,
+    "pct": 25.38
+   },
+   {
+    "name": "HOBART, Mark",
+    "party": "Labour DLP",
+    "votes": 2735,
+    "pct": 7.66
+   },
+   {
+    "name": "BENTLEY, Joel",
+    "party": "Australian Greens",
+    "votes": 2416,
+    "pct": 6.76
+   },
+   {
+    "name": "RUDD, Van Thanh",
+    "party": "Victorian Socialists",
+    "votes": 2367,
+    "pct": 6.63
+   },
+   {
+    "name": "TACHOS, Virginia",
+    "party": "Independent",
+    "votes": 1152,
+    "pct": 3.23
+   },
+   {
+    "name": "WALTON, Russell",
+    "party": "Family First Victoria",
+    "votes": 1038,
+    "pct": 2.91
+   },
+   {
+    "name": "CULLEN, Kim J.",
+    "party": "Freedom Party of Victoria",
+    "votes": 874,
+    "pct": 2.45
+   },
+   {
+    "name": "CARACASSIS, Jason",
+    "party": "Animal Justice Party",
+    "votes": 782,
+    "pct": 2.19
+   },
+   {
+    "name": "MANNAN, Zaffer",
+    "party": "New Democrats",
+    "votes": 192,
+    "pct": 0.54
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "SULEYMAN, Natalie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21274,
+    "pct": 59.56
+   },
+   {
+    "name": "KERR, Maria",
+    "party": "Liberal",
+    "votes": 14442,
+    "pct": 40.44
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "SULEYMAN, Natalie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21274,
+    "pct": 59.56
+   },
+   {
+    "name": "KERR, Maria",
+    "party": "Liberal",
+    "votes": 14442,
+    "pct": 40.44
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/st-albans-district-results"
+ },
+ {
+  "district": "Sunbury",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sunbury-district-results",
+  "first_preferences": [
+   {
+    "name": "BULL, Josh",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16253,
+    "pct": 43.1
+   },
+   {
+    "name": "COTTOM, Simmone",
+    "party": "Liberal",
+    "votes": 11895,
+    "pct": 31.55
+   },
+   {
+    "name": "BURKE, Richard",
+    "party": "Australian Greens",
+    "votes": 2459,
+    "pct": 6.52
+   },
+   {
+    "name": "MOHR, Rohanna",
+    "party": "Animal Justice Party",
+    "votes": 1537,
+    "pct": 4.08
+   },
+   {
+    "name": "PACE, Charles",
+    "party": "Family First Victoria",
+    "votes": 1445,
+    "pct": 3.83
+   },
+   {
+    "name": "PINCINI, Laurence",
+    "party": "Independent",
+    "votes": 1432,
+    "pct": 3.8
+   },
+   {
+    "name": "BAYLISS, Peter",
+    "party": "Labour DLP",
+    "votes": 1317,
+    "pct": 3.49
+   },
+   {
+    "name": "GALLAGHER, James",
+    "party": "Victorian Socialists",
+    "votes": 1164,
+    "pct": 3.09
+   },
+   {
+    "name": "PATEL, Rushi Vijaykumar",
+    "party": "New Democrats",
+    "votes": 204,
+    "pct": 0.54
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "BULL, Josh",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21271,
+    "pct": 56.41
+   },
+   {
+    "name": "COTTOM, Simmone",
+    "party": "Liberal",
+    "votes": 16435,
+    "pct": 43.59
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "BULL, Josh",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21271,
+    "pct": 56.41
+   },
+   {
+    "name": "COTTOM, Simmone",
+    "party": "Liberal",
+    "votes": 16435,
+    "pct": 43.59
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sunbury-district-results"
+ },
+ {
+  "district": "Sydenham",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sydenham-district-results",
+  "first_preferences": [
+   {
+    "name": "HUTCHINS, Natalie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18978,
+    "pct": 43.46
+   },
+   {
+    "name": "CULLIA, Joseph",
+    "party": "Liberal",
+    "votes": 12661,
+    "pct": 29
+   },
+   {
+    "name": "TAWADROS, Marvet",
+    "party": "Family First Victoria",
+    "votes": 2818,
+    "pct": 6.45
+   },
+   {
+    "name": "RALPH, Maggie",
+    "party": "Australian Greens",
+    "votes": 2547,
+    "pct": 5.83
+   },
+   {
+    "name": "CHLIHI, Hajar",
+    "party": "Victorian Socialists",
+    "votes": 1977,
+    "pct": 4.53
+   },
+   {
+    "name": "RADOVANI, Jakueline",
+    "party": "Labour DLP",
+    "votes": 1917,
+    "pct": 4.39
+   },
+   {
+    "name": "RAMOS, Alejandro",
+    "party": "Freedom Party of Victoria",
+    "votes": 1672,
+    "pct": 3.83
+   },
+   {
+    "name": "LEUNG, Karina",
+    "party": "Animal Justice Party",
+    "votes": 1095,
+    "pct": 2.51
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HUTCHINS, Natalie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 22648,
+    "pct": 51.87
+   },
+   {
+    "name": "CULLIA, Joseph",
+    "party": "Liberal",
+    "votes": 14584,
+    "pct": 33.4
+   },
+   {
+    "name": "TAWADROS, Marvet",
+    "party": "Family First Victoria",
+    "votes": 6433,
+    "pct": 14.73
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HUTCHINS, Natalie",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 25657,
+    "pct": 58.76
+   },
+   {
+    "name": "CULLIA, Joseph",
+    "party": "Liberal",
+    "votes": 18005,
+    "pct": 41.24
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/64a66f133a8e497499ed1cc887929768.xls"
+ },
+ {
+  "district": "Tarneit",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/tarneit-district-results",
+  "first_preferences": [
+   {
+    "name": "WIGHT, Dylan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 18173,
+    "pct": 46.62
+   },
+   {
+    "name": "SINGH, Preet",
+    "party": "Liberal",
+    "votes": 10438,
+    "pct": 26.78
+   },
+   {
+    "name": "MILLER, Clare",
+    "party": "Australian Greens",
+    "votes": 2883,
+    "pct": 7.4
+   },
+   {
+    "name": "URIBE, Claudio",
+    "party": "Victorian Socialists",
+    "votes": 2072,
+    "pct": 5.32
+   },
+   {
+    "name": "JEFFREY, Thomas",
+    "party": "Family First Victoria",
+    "votes": 1977,
+    "pct": 5.07
+   },
+   {
+    "name": "PATEL, Jaydeep",
+    "party": "New Democrats",
+    "votes": 1176,
+    "pct": 3.02
+   },
+   {
+    "name": "MAQSOOD, Erum",
+    "party": "Freedom Party of Victoria",
+    "votes": 882,
+    "pct": 2.26
+   },
+   {
+    "name": "RAHN, Maurita",
+    "party": "Animal Justice Party",
+    "votes": 843,
+    "pct": 2.16
+   },
+   {
+    "name": "MOINUDDIN, Aijaz",
+    "party": "Independent",
+    "votes": 534,
+    "pct": 1.37
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WIGHT, Dylan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19649,
+    "pct": 50.41
+   },
+   {
+    "name": "SINGH, Preet",
+    "party": "Liberal",
+    "votes": 11774,
+    "pct": 30.21
+   },
+   {
+    "name": "MILLER, Clare",
+    "party": "Australian Greens",
+    "votes": 4329,
+    "pct": 11.11
+   },
+   {
+    "name": "JEFFREY, Thomas",
+    "party": "Family First Victoria",
+    "votes": 3226,
+    "pct": 8.28
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WIGHT, Dylan",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24276,
+    "pct": 62.28
+   },
+   {
+    "name": "SINGH, Preet",
+    "party": "Liberal",
+    "votes": 14701,
+    "pct": 37.72
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/25c2034bb5834d37a2aab4dee324804b.xls"
+ },
+ {
+  "district": "Thomastown",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/thomastown-district-results",
+  "first_preferences": [
+   {
+    "name": "HALFPENNY, Bronwyn",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19396,
+    "pct": 51.76
+   },
+   {
+    "name": "SINGH, Gurdawar",
+    "party": "Liberal",
+    "votes": 9003,
+    "pct": 24.02
+   },
+   {
+    "name": "CVETKOVA, Kelly",
+    "party": "Victorian Socialists",
+    "votes": 2873,
+    "pct": 7.67
+   },
+   {
+    "name": "McNAMARA, Colleen",
+    "party": "Family First Victoria",
+    "votes": 2571,
+    "pct": 6.86
+   },
+   {
+    "name": "SINAPI, Matt",
+    "party": "Australian Greens",
+    "votes": 2557,
+    "pct": 6.82
+   },
+   {
+    "name": "LEVENS, Evie",
+    "party": "Animal Justice Party",
+    "votes": 1076,
+    "pct": 2.87
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HALFPENNY, Bronwyn",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24658,
+    "pct": 66
+   },
+   {
+    "name": "SINGH, Gurdawar",
+    "party": "Liberal",
+    "votes": 12705,
+    "pct": 34
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HALFPENNY, Bronwyn",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24628,
+    "pct": 65.8
+   },
+   {
+    "name": "SINGH, Gurdawar",
+    "party": "Liberal",
+    "votes": 12801,
+    "pct": 34.2
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/de4053b950884e3fadbfb2c268de0424.xlsx"
+ },
+ {
+  "district": "Warrandyte",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/warrandyte-district-results",
+  "first_preferences": [
+   {
+    "name": "SMITH, Ryan",
+    "party": "Liberal",
+    "votes": 21344,
+    "pct": 47.35
+   },
+   {
+    "name": "OAKLEY, Naomi",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 14946,
+    "pct": 33.16
+   },
+   {
+    "name": "JOSHI, Deepak",
+    "party": "Australian Greens",
+    "votes": 5283,
+    "pct": 11.72
+   },
+   {
+    "name": "VERNAY, Richard",
+    "party": "Family First Victoria",
+    "votes": 1823,
+    "pct": 4.04
+   },
+   {
+    "name": "RAE, Nicola",
+    "party": "Animal Justice Party",
+    "votes": 1020,
+    "pct": 2.26
+   },
+   {
+    "name": "PILLI, Cynthia",
+    "party": "Independent",
+    "votes": 659,
+    "pct": 1.46
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "SMITH, Ryan",
+    "party": "Liberal",
+    "votes": 23112,
+    "pct": 51.27
+   },
+   {
+    "name": "OAKLEY, Naomi",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 15495,
+    "pct": 34.38
+   },
+   {
+    "name": "JOSHI, Deepak",
+    "party": "Australian Greens",
+    "votes": 6468,
+    "pct": 14.35
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "SMITH, Ryan",
+    "party": "Liberal",
+    "votes": 24482,
+    "pct": 54.31
+   },
+   {
+    "name": "OAKLEY, Naomi",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20593,
+    "pct": 45.69
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/5125cbcccd544f37b629e446d1e97d23.xls"
+ },
+ {
+  "district": "Wendouree",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/wendouree-district-results",
+  "first_preferences": [
+   {
+    "name": "ADDISON, Juliana",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 20059,
+    "pct": 47.56
+   },
+   {
+    "name": "McINTOSH, Samantha",
+    "party": "Liberal",
+    "votes": 12548,
+    "pct": 29.75
+   },
+   {
+    "name": "BURNS, Ellen",
+    "party": "Australian Greens",
+    "votes": 4386,
+    "pct": 10.4
+   },
+   {
+    "name": "HARKNESS, Ian",
+    "party": "Family First Victoria",
+    "votes": 1616,
+    "pct": 3.83
+   },
+   {
+    "name": "HILLS, Bryn",
+    "party": "Animal Justice Party",
+    "votes": 1602,
+    "pct": 3.8
+   },
+   {
+    "name": "COLBERT, Dianne",
+    "party": "Labour DLP",
+    "votes": 1509,
+    "pct": 3.58
+   },
+   {
+    "name": "ECKEL, Bren",
+    "party": "Independent",
+    "votes": 455,
+    "pct": 1.08
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "ADDISON, Juliana",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21423,
+    "pct": 50.8
+   },
+   {
+    "name": "McINTOSH, Samantha",
+    "party": "Liberal",
+    "votes": 14783,
+    "pct": 35.05
+   },
+   {
+    "name": "BURNS, Ellen",
+    "party": "Australian Greens",
+    "votes": 5969,
+    "pct": 14.15
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "ADDISON, Juliana",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 26109,
+    "pct": 61.91
+   },
+   {
+    "name": "McINTOSH, Samantha",
+    "party": "Liberal",
+    "votes": 16063,
+    "pct": 38.09
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/c165fb04fb4a4d6bb00a29fb52953f9b.xls"
+ },
+ {
+  "district": "Werribee",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/werribee-district-results",
+  "first_preferences": [
+   {
+    "name": "PALLAS, Tim",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 17512,
+    "pct": 45.36
+   },
+   {
+    "name": "SHAW, Mia",
+    "party": "Liberal",
+    "votes": 9779,
+    "pct": 25.33
+   },
+   {
+    "name": "BODDEKE, Jack",
+    "party": "Australian Greens",
+    "votes": 2613,
+    "pct": 6.77
+   },
+   {
+    "name": "HOPPER, Paul",
+    "party": "Independent",
+    "votes": 2278,
+    "pct": 5.9
+   },
+   {
+    "name": "MUNRO, Sue",
+    "party": "Victorian Socialists",
+    "votes": 1391,
+    "pct": 3.6
+   },
+   {
+    "name": "EMERSON, Matthew",
+    "party": "Family First Victoria",
+    "votes": 964,
+    "pct": 2.5
+   },
+   {
+    "name": "BREAKWELL, Kathryn",
+    "party": "Labour DLP",
+    "votes": 767,
+    "pct": 1.99
+   },
+   {
+    "name": "SEGRAVE, Josh",
+    "party": "Animal Justice Party",
+    "votes": 730,
+    "pct": 1.89
+   },
+   {
+    "name": "WICKS, Patricia Anne",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 709,
+    "pct": 1.84
+   },
+   {
+    "name": "STROTHER, Mark",
+    "party": "Freedom Party of Victoria",
+    "votes": 663,
+    "pct": 1.72
+   },
+   {
+    "name": "COLLINS, Trevor Russell",
+    "party": "Transport Matters",
+    "votes": 360,
+    "pct": 0.93
+   },
+   {
+    "name": "TANDON, Prashant",
+    "party": "New Democrats",
+    "votes": 319,
+    "pct": 0.83
+   },
+   {
+    "name": "HOGAN, Karen",
+    "party": "Health Australia Party",
+    "votes": 260,
+    "pct": 0.67
+   },
+   {
+    "name": "BARCATTA, Patrizia",
+    "party": "Independent",
+    "votes": 213,
+    "pct": 0.55
+   },
+   {
+    "name": "KWAN, Heni Cazlynn",
+    "party": "Independent",
+    "votes": 45,
+    "pct": 0.12
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "PALLAS, Tim",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19912,
+    "pct": 51.58
+   },
+   {
+    "name": "SHAW, Mia",
+    "party": "Liberal",
+    "votes": 13483,
+    "pct": 34.93
+   },
+   {
+    "name": "BODDEKE, Jack",
+    "party": "Australian Greens",
+    "votes": 5208,
+    "pct": 13.49
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "PALLAS, Tim",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 23517,
+    "pct": 60.92
+   },
+   {
+    "name": "SHAW, Mia",
+    "party": "Liberal",
+    "votes": 15086,
+    "pct": 39.08
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/453ebe7d3741451bbf28cfd73c4704c7.xlsx"
+ },
+ {
+  "district": "Williamstown",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/williamstown-district-results",
+  "first_preferences": [
+   {
+    "name": "HORNE, Melissa",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16173,
+    "pct": 41.5
+   },
+   {
+    "name": "KELLANDER, Daria",
+    "party": "Liberal",
+    "votes": 10928,
+    "pct": 28.04
+   },
+   {
+    "name": "RODOREDA, Suzette",
+    "party": "Australian Greens",
+    "votes": 6013,
+    "pct": 15.43
+   },
+   {
+    "name": "FISHER, Rochelle",
+    "party": "Labour DLP",
+    "votes": 1632,
+    "pct": 4.19
+   },
+   {
+    "name": "MACANDILI, Julien Q.",
+    "party": "Victorian Socialists",
+    "votes": 1528,
+    "pct": 3.92
+   },
+   {
+    "name": "MACKEVICIUS, Patricia",
+    "party": "Animal Justice Party",
+    "votes": 1049,
+    "pct": 2.69
+   },
+   {
+    "name": "ANSALONE, Alexander",
+    "party": "Freedom Party of Victoria",
+    "votes": 976,
+    "pct": 2.5
+   },
+   {
+    "name": "MOSELY, Joshua",
+    "party": "Family First Victoria",
+    "votes": 675,
+    "pct": 1.73
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "HORNE, Melissa",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24726,
+    "pct": 63.44
+   },
+   {
+    "name": "KELLANDER, Daria",
+    "party": "Liberal",
+    "votes": 14248,
+    "pct": 36.56
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "HORNE, Melissa",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 24726,
+    "pct": 63.44
+   },
+   {
+    "name": "KELLANDER, Daria",
+    "party": "Liberal",
+    "votes": 14248,
+    "pct": 36.56
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/williamstown-district-results"
+ },
+ {
+  "district": "Yan Yean",
+  "contest": "2022 state election",
+  "date": "2022-11-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/yan-yean-district-results",
+  "first_preferences": [
+   {
+    "name": "KATHAGE, Lauren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 16328,
+    "pct": 41.42
+   },
+   {
+    "name": "WELCH, Richard",
+    "party": "Liberal",
+    "votes": 13361,
+    "pct": 33.89
+   },
+   {
+    "name": "MASON, Samantha",
+    "party": "Australian Greens",
+    "votes": 2537,
+    "pct": 6.44
+   },
+   {
+    "name": "WOOLDRIDGE, Jack",
+    "party": "Labour DLP",
+    "votes": 2028,
+    "pct": 5.14
+   },
+   {
+    "name": "HALL, James",
+    "party": "Family First Victoria",
+    "votes": 1284,
+    "pct": 3.26
+   },
+   {
+    "name": "PARRAMORE, Ruth",
+    "party": "Animal Justice Party",
+    "votes": 1043,
+    "pct": 2.65
+   },
+   {
+    "name": "KRSTIC, Alexandar",
+    "party": "Shooters, Fishers & Farmers Vic",
+    "votes": 1024,
+    "pct": 2.6
+   },
+   {
+    "name": "BOUROUTZIS, Con",
+    "party": "Freedom Party of Victoria",
+    "votes": 1021,
+    "pct": 2.59
+   },
+   {
+    "name": "GRIMLEY, Mandy Anne",
+    "party": "Derryn Hinch's Justice Party",
+    "votes": 793,
+    "pct": 2.01
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "KATHAGE, Lauren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 19771,
+    "pct": 50.16
+   },
+   {
+    "name": "WELCH, Richard",
+    "party": "Liberal",
+    "votes": 15059,
+    "pct": 38.2
+   },
+   {
+    "name": "HALL, James",
+    "party": "Family First Victoria",
+    "votes": 4589,
+    "pct": 11.64
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "KATHAGE, Lauren",
+    "party": "Australian Labor Party - Victorian Branch",
+    "votes": 21390,
+    "pct": 54.27
+   },
+   {
+    "name": "WELCH, Richard",
+    "party": "Liberal",
+    "votes": 18025,
+    "pct": 45.73
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/9ee454aad6b847ea9cb1f9e7046c9b49.xls"
+ },
+ {
+  "district": "Narracan",
+  "contest": "2023 Narracan supplementary election",
+  "date": "2023-01-28",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/narracan-district-supplementary-election-results",
+  "first_preferences": [
+   {
+    "name": "FARNHAM, Wayne",
+    "party": "Liberal",
+    "votes": 16741,
+    "pct": 45
+   },
+   {
+    "name": "WEAVER, Alyssa",
+    "party": "Australian Greens",
+    "votes": 4132,
+    "pct": 11.11
+   },
+   {
+    "name": "WOLFE, Tony",
+    "party": "Independent",
+    "votes": 4110,
+    "pct": 11.05
+   },
+   {
+    "name": "DE WIT, Sophia Camille",
+    "party": "Labour DLP",
+    "votes": 2641,
+    "pct": 7.1
+   },
+   {
+    "name": "BLACKWELL, Leonie",
+    "party": "Freedom Party of Victoria",
+    "votes": 2254,
+    "pct": 6.06
+   },
+   {
+    "name": "MURPHY, Casey",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 2246,
+    "pct": 6.04
+   },
+   {
+    "name": "McCABE, Annemarie",
+    "party": "Independent",
+    "votes": 1437,
+    "pct": 3.86
+   },
+   {
+    "name": "ABELMAN, Michael",
+    "party": "Liberal Democrats",
+    "votes": 1325,
+    "pct": 3.56
+   },
+   {
+    "name": "CLARKE, Brendan",
+    "party": "Family First Victoria",
+    "votes": 1089,
+    "pct": 2.93
+   },
+   {
+    "name": "CRAM, Austin",
+    "party": "Animal Justice Party",
+    "votes": 849,
+    "pct": 2.28
+   },
+   {
+    "name": "HONEY, Ian",
+    "party": "Independent",
+    "votes": 381,
+    "pct": 1.02
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "FARNHAM, Wayne",
+    "party": "Liberal",
+    "votes": 19230,
+    "pct": 51.69
+   },
+   {
+    "name": "WOLFE, Tony",
+    "party": "Independent",
+    "votes": 6891,
+    "pct": 18.52
+   },
+   {
+    "name": "WEAVER, Alyssa",
+    "party": "Australian Greens",
+    "votes": 6073,
+    "pct": 16.32
+   },
+   {
+    "name": "BLACKWELL, Leonie",
+    "party": "Freedom Party of Victoria",
+    "votes": 5011,
+    "pct": 13.47
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "FARNHAM, Wayne",
+    "party": "Liberal",
+    "votes": 23448,
+    "pct": 63.02
+   },
+   {
+    "name": "WOLFE, Tony",
+    "party": "Independent",
+    "votes": 13757,
+    "pct": 36.98
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/bed1689aa25e4b6ea7633284d0769063.xls"
+ },
+ {
+  "district": "Warrandyte",
+  "contest": "2023 Warrandyte by-election",
+  "date": "2023-08-26",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/warrandyte-district-by-election-results/results-by-district/warrandyte-district-results",
+  "first_preferences": [
+   {
+    "name": "WERNER, Nicole",
+    "party": "Liberal",
+    "votes": 21921,
+    "pct": 57.27
+   },
+   {
+    "name": "LIGHTBODY, Tomas",
+    "party": "Australian Greens",
+    "votes": 7130,
+    "pct": 18.63
+   },
+   {
+    "name": "DE WIT, Cary",
+    "party": "Labour DLP",
+    "votes": 2204,
+    "pct": 5.76
+   },
+   {
+    "name": "TESA, Maya",
+    "party": "Independent",
+    "votes": 1556,
+    "pct": 4.06
+   },
+   {
+    "name": "BOLGER, Colleen",
+    "party": "Victorian Socialists",
+    "votes": 1459,
+    "pct": 3.81
+   },
+   {
+    "name": "GRIFFITH-JONES, Richard",
+    "party": "Family First Victoria",
+    "votes": 1073,
+    "pct": 2.8
+   },
+   {
+    "name": "CORCORAN, Jack",
+    "party": "Sustainable Australia Party - Stop Overdevelopment / Corruption",
+    "votes": 1030,
+    "pct": 2.69
+   },
+   {
+    "name": "CHEESMAN, Greg",
+    "party": "Freedom Party of Victoria",
+    "votes": 846,
+    "pct": 2.21
+   },
+   {
+    "name": "CHOW, Wai Man Raymond",
+    "party": "Independent",
+    "votes": 694,
+    "pct": 1.81
+   },
+   {
+    "name": "RANIERI, Morgan",
+    "party": "Independent",
+    "votes": 168,
+    "pct": 0.44
+   },
+   {
+    "name": "MENADUE, Alan Max",
+    "party": "Independent",
+    "votes": 121,
+    "pct": 0.32
+   },
+   {
+    "name": "JENKINS, Philip",
+    "party": "Independent",
+    "votes": 77,
+    "pct": 0.2
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "Liberal",
+    "party": "WERNER, Nicole",
+    "votes": 27334,
+    "pct": 70.99
+   },
+   {
+    "name": "Australian Greens",
+    "party": "LIGHTBODY, Tomas",
+    "votes": 11172,
+    "pct": 29.01
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WERNER, Nicole",
+    "party": "Liberal",
+    "votes": 27102,
+    "pct": 70.8
+   },
+   {
+    "name": "LIGHTBODY, Tomas",
+    "party": "Australian Greens",
+    "votes": 11177,
+    "pct": 29.2
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/-/media/6743052515314f01bb31a64d7f976eef.xls"
+ },
+ {
+  "district": "Mulgrave",
+  "contest": "2023 Mulgrave by-election",
+  "date": "2023-11-18",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/mulgrave-district-by-election-results/results-by-district/mulgrave-district-by-election-results",
+  "first_preferences": [
+   {
+    "name": "FOSTER, Eden",
+    "party": "Australian Labor Party",
+    "votes": 14481,
+    "pct": 40.18
+   },
+   {
+    "name": "MANN, Courtney",
+    "party": "Liberal",
+    "votes": 7817,
+    "pct": 21.69
+   },
+   {
+    "name": "COOK, Ian",
+    "party": "Independent",
+    "votes": 6780,
+    "pct": 18.81
+   },
+   {
+    "name": "GARAD, Rhonda",
+    "party": "Australian Greens",
+    "votes": 2153,
+    "pct": 5.97
+   },
+   {
+    "name": "CVETKOVA, Kelly",
+    "party": "Victorian Socialists",
+    "votes": 1315,
+    "pct": 3.65
+   },
+   {
+    "name": "FOREMAN, Jane",
+    "party": "Family First Victoria",
+    "votes": 1111,
+    "pct": 3.08
+   },
+   {
+    "name": "KING, Ethelyn",
+    "party": "Libertarian",
+    "votes": 1046,
+    "pct": 2.9
+   },
+   {
+    "name": "THEODOSSOPOULOU, Tina",
+    "party": "Independent",
+    "votes": 662,
+    "pct": 1.84
+   },
+   {
+    "name": "CURRIE, Bronwyn",
+    "party": "Animal Justice Party",
+    "votes": 403,
+    "pct": 1.12
+   },
+   {
+    "name": "ACKERLY, Celeste",
+    "party": "Sustainable Australia Party - Stop Overdevelopment / Corruption",
+    "votes": 276,
+    "pct": 0.77
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "FOSTER, Eden",
+    "party": "Australian Labor Party",
+    "votes": 20363,
+    "pct": 56.49
+   },
+   {
+    "name": "COOK, Ian",
+    "party": "Independent",
+    "votes": 15681,
+    "pct": 43.51
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "FOSTER, Eden",
+    "party": "Australian Labor Party",
+    "votes": 20363,
+    "pct": 56.49
+   },
+   {
+    "name": "COOK, Ian",
+    "party": "Independent",
+    "votes": 15681,
+    "pct": 43.51
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/mulgrave-district-by-election-results/results-by-district/mulgrave-district-by-election-results"
+ },
+ {
+  "district": "Prahran",
+  "contest": "2025 Prahran by-election",
+  "date": "2025-02-08",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/prahran-district-results/results-by-district/prahran-district-results",
+  "first_preferences": [
+   {
+    "name": "WESTAWAY, Rachel",
+    "party": "Liberal",
+    "votes": 11443,
+    "pct": 36.19
+   },
+   {
+    "name": "DI CAMILLO, Angelica",
+    "party": "Australian Greens",
+    "votes": 11442,
+    "pct": 36.19
+   },
+   {
+    "name": "LUPTON, Tony",
+    "party": "Independent",
+    "votes": 4021,
+    "pct": 12.72
+   },
+   {
+    "name": "CHISHOLM, Nathan",
+    "party": "Independent",
+    "votes": 1672,
+    "pct": 5.29
+   },
+   {
+    "name": "FUHRER, Faith",
+    "party": "Animal Justice Party",
+    "votes": 879,
+    "pct": 2.78
+   },
+   {
+    "name": "HENDRY, Janine",
+    "party": "Independent",
+    "votes": 505,
+    "pct": 1.6
+   },
+   {
+    "name": "BILLMAN, Buzz",
+    "party": "Independent",
+    "votes": 465,
+    "pct": 1.47
+   },
+   {
+    "name": "BILIC, Dennis",
+    "party": "Sustainable Australia Party - Stop Overdevelopment / Corruption",
+    "votes": 430,
+    "pct": 1.36
+   },
+   {
+    "name": "GILBERT, Geneviève",
+    "party": "Family First Victoria",
+    "votes": 340,
+    "pct": 1.08
+   },
+   {
+    "name": "DESSAU, Mark",
+    "party": "Libertarian Party",
+    "votes": 292,
+    "pct": 0.92
+   },
+   {
+    "name": "MENADUE, Alan",
+    "party": "Independent",
+    "votes": 126,
+    "pct": 0.4
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "WESTAWAY, Rachel",
+    "party": "Liberal",
+    "votes": 16234,
+    "pct": 51.35
+   },
+   {
+    "name": "DI CAMILLO, Angelica",
+    "party": "Australian Greens",
+    "votes": 15381,
+    "pct": 48.65
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "WESTAWAY, Rachel",
+    "party": "Liberal",
+    "votes": 16234,
+    "pct": 51.35
+   },
+   {
+    "name": "DI CAMILLO, Angelica",
+    "party": "Australian Greens",
+    "votes": 15381,
+    "pct": 48.65
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/prahran-district-results/results-by-district/prahran-district-results"
+ },
+ {
+  "district": "Werribee",
+  "contest": "2025 Werribee by-election",
+  "date": "2025-02-08",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/werribee-district-results/results-by-district/werribee-district-results",
+  "first_preferences": [
+   {
+    "name": "MURPHY, Steve",
+    "party": "Liberal",
+    "votes": 12207,
+    "pct": 28.98
+   },
+   {
+    "name": "LISTER, John",
+    "party": "Australian Labor Party",
+    "votes": 12168,
+    "pct": 28.89
+   },
+   {
+    "name": "HOPPER, Paul",
+    "party": "Independent",
+    "votes": 6134,
+    "pct": 14.56
+   },
+   {
+    "name": "RIFAI, A. Raheem",
+    "party": "Australian Greens",
+    "votes": 3190,
+    "pct": 7.57
+   },
+   {
+    "name": "MUNRO, Sue",
+    "party": "Victorian Socialists",
+    "votes": 3008,
+    "pct": 7.14
+   },
+   {
+    "name": "MENTA, Xavier",
+    "party": "Legalise Cannabis Victoria",
+    "votes": 2316,
+    "pct": 5.5
+   },
+   {
+    "name": "EMERSON, Matthew",
+    "party": "Family First Victoria",
+    "votes": 1827,
+    "pct": 4.34
+   },
+   {
+    "name": "MANSOURI JAJAEE, Shohre",
+    "party": "Animal Justice Party",
+    "votes": 401,
+    "pct": 0.95
+   },
+   {
+    "name": "JOSHI, Munish",
+    "party": "Independent",
+    "votes": 352,
+    "pct": 0.84
+   },
+   {
+    "name": "McLINDON, Aidan",
+    "party": "Independent",
+    "votes": 270,
+    "pct": 0.64
+   },
+   {
+    "name": "MOINUDDIN, Aijaz",
+    "party": "Independent",
+    "votes": 164,
+    "pct": 0.39
+   },
+   {
+    "name": "MULCAHY, Kodei",
+    "party": "Independent",
+    "votes": 80,
+    "pct": 0.19
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "LISTER, John",
+    "party": "Australian Labor Party",
+    "votes": 21405,
+    "pct": 50.82
+   },
+   {
+    "name": "MURPHY, Steve",
+    "party": "Liberal",
+    "votes": 20712,
+    "pct": 49.18
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "LISTER, John",
+    "party": "Australian Labor Party",
+    "votes": 21405,
+    "pct": 50.82
+   },
+   {
+    "name": "MURPHY, Steve",
+    "party": "Liberal",
+    "votes": 20712,
+    "pct": 49.18
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/werribee-district-results/results-by-district/werribee-district-results"
+ },
+ {
+  "district": "Nepean",
+  "contest": "2026 Nepean by-election",
+  "date": "2026-05-02",
+  "source_url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/nepean-by-election-results/results-by-district/nepean-district-results",
+  "first_preferences": [
+   {
+    "name": "MARSH, Anthony",
+    "party": "Liberal",
+    "votes": 15682,
+    "pct": 38.68
+   },
+   {
+    "name": "HERCUS, Darren",
+    "party": "Pauline Hanson's One Nation",
+    "votes": 9941,
+    "pct": 24.52
+   },
+   {
+    "name": "HUTCHISON, Tracee",
+    "party": "Independent",
+    "votes": 8533,
+    "pct": 21.05
+   },
+   {
+    "name": "HEALY, Sianan",
+    "party": "The Greens",
+    "votes": 3805,
+    "pct": 9.38
+   },
+   {
+    "name": "THOMPSON, Renee",
+    "party": "Legalise Cannabis",
+    "votes": 1192,
+    "pct": 2.94
+   },
+   {
+    "name": "SMITH, Reade",
+    "party": "Affordable Housing Now – Sustainable Australia Party",
+    "votes": 721,
+    "pct": 1.78
+   },
+   {
+    "name": "ANGELICO, Peter",
+    "party": "Libertarian",
+    "votes": 505,
+    "pct": 1.25
+   },
+   {
+    "name": "WILDE, Milton",
+    "party": "End Mass Immigration – Reform AU",
+    "votes": 166,
+    "pct": 0.41
+   }
+  ],
+  "after_preferences": [
+   {
+    "name": "MARSH, Anthony",
+    "party": "Liberal",
+    "votes": 25642,
+    "pct": 63.24
+   },
+   {
+    "name": "HUTCHISON, Tracee",
+    "party": "Independent",
+    "votes": 14903,
+    "pct": 36.76
+   }
+  ],
+  "two_candidate_preferred": [
+   {
+    "name": "MARSH, Anthony",
+    "party": "Liberal",
+    "votes": 25642,
+    "pct": 63.24
+   },
+   {
+    "name": "HUTCHISON, Tracee",
+    "party": "Independent",
+    "votes": 14903,
+    "pct": 36.76
+   }
+  ],
+  "two_candidate_source": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/nepean-by-election-results/results-by-district/nepean-district-results"
+ }
+]

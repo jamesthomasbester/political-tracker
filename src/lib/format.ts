@@ -118,3 +118,39 @@ export function money(n: number, compact = false): string {
   if (compact && Math.abs(n) >= 1_000_000) return `$${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M`;
   return n.toLocaleString("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 });
 }
+
+const ABBREVIATIONS: Record<string, string> = {
+  Labor: "ALP", Liberal: "LIB", LNP: "LNP", CLP: "CLP", Nationals: "NAT", Greens: "GRN",
+  "One Nation": "ONP", Independent: "IND",
+};
+
+/** Short party code for tables, e.g. "ALP", "GRN", "VS" (initials for smaller parties). */
+export function partyAbbr(name: string): string {
+  const short = party(name).short;
+  if (ABBREVIATIONS[short]) return ABBREVIATIONS[short];
+  const words = short.replace(/[’']s\b/g, "").split(/[\s-]+/).filter((w) => w && !/^(of|the|and|for|party)$/i.test(w));
+  return words.map((w) => w[0].toUpperCase()).join("").slice(0, 4) || short.slice(0, 3).toUpperCase();
+}
+
+/** Electoral-commission style "PEARSON, Danny" or "McLELLAND-HOWE, Vyonne" -> "Danny Pearson". */
+export function displayName(raw: string): string {
+  const [surname, given] = raw.split(",").map((s) => s.trim());
+  if (!given) return raw;
+  const title = surname
+    .toLowerCase()
+    .replace(/(^|[\s'’-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase())
+    .replace(/\bMc(\p{L})/gu, (_, ch) => "Mc" + ch.toUpperCase());
+  return `${given} ${title}`;
+}
+
+/** Loose name key for matching the same person across sources ("Danny Pearson" ~ "PEARSON, Danny"). */
+export function nameKey(name: string): string {
+  const full = name.includes(",") ? displayName(name) : name;
+  const parts = full.toLowerCase().replace(/[^a-z\s-]/g, "").split(/\s+/).filter(Boolean);
+  return `${parts[0] ?? ""} ${parts[parts.length - 1] ?? ""}`;
+}
+
+/** "South-West Coast" -> "south-west-coast" */
+export function slugify(name: string): string {
+  return name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}

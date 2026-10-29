@@ -1,0 +1,924 @@
+postcode,district,region,state,share
+3000,Melbourne,Northern Metropolitan,VIC,1.0
+3002,Melbourne,Northern Metropolitan,VIC,1.0
+3003,Melbourne,Northern Metropolitan,VIC,1.0
+3004,Prahran,Southern Metropolitan,VIC,1.0
+3006,Albert Park,Southern Metropolitan,VIC,0.825
+3006,Prahran,Southern Metropolitan,VIC,0.175
+3008,Melbourne,Northern Metropolitan,VIC,0.86
+3008,Albert Park,Southern Metropolitan,VIC,0.14
+3011,Footscray,Western Metropolitan,VIC,1.0
+3012,Footscray,Western Metropolitan,VIC,0.926
+3012,Williamstown,Western Metropolitan,VIC,0.074
+3013,Footscray,Western Metropolitan,VIC,0.814
+3013,Williamstown,Western Metropolitan,VIC,0.186
+3015,Williamstown,Western Metropolitan,VIC,1.0
+3016,Williamstown,Western Metropolitan,VIC,1.0
+3018,Williamstown,Western Metropolitan,VIC,1.0
+3019,Laverton,Western Metropolitan,VIC,1.0
+3020,Laverton,Western Metropolitan,VIC,0.728
+3020,St Albans,Western Metropolitan,VIC,0.272
+3021,St Albans,Western Metropolitan,VIC,0.748
+3021,Kororoit,Western Metropolitan,VIC,0.252
+3022,Laverton,Western Metropolitan,VIC,0.661
+3022,St Albans,Western Metropolitan,VIC,0.339
+3023,Kororoit,Western Metropolitan,VIC,0.786
+3023,St Albans,Western Metropolitan,VIC,0.152
+3023,Sydenham,Western Metropolitan,VIC,0.061
+3024,Werribee,Western Metropolitan,VIC,0.985
+3025,Williamstown,Western Metropolitan,VIC,1.0
+3026,Kororoit,Western Metropolitan,VIC,0.985
+3026,Laverton,Western Metropolitan,VIC,0.015
+3027,Laverton,Western Metropolitan,VIC,1.0
+3028,Point Cook,Western Metropolitan,VIC,0.832
+3028,Laverton,Western Metropolitan,VIC,0.168
+3029,Tarneit,Western Metropolitan,VIC,0.713
+3029,Laverton,Western Metropolitan,VIC,0.278
+3030,Point Cook,Western Metropolitan,VIC,0.58
+3030,Werribee,Western Metropolitan,VIC,0.42
+3031,Melbourne,Northern Metropolitan,VIC,0.605
+3031,Essendon,Northern Metropolitan,VIC,0.395
+3032,Essendon,Northern Metropolitan,VIC,0.579
+3032,Footscray,Western Metropolitan,VIC,0.421
+3033,Niddrie,Western Metropolitan,VIC,1.0
+3034,Niddrie,Western Metropolitan,VIC,1.0
+3036,Niddrie,Western Metropolitan,VIC,0.979
+3036,Sydenham,Western Metropolitan,VIC,0.011
+3036,Sunbury,Western Metropolitan,VIC,0.01
+3037,Sydenham,Western Metropolitan,VIC,1.0
+3038,Sydenham,Western Metropolitan,VIC,0.433
+3038,St Albans,Western Metropolitan,VIC,0.37
+3038,Niddrie,Western Metropolitan,VIC,0.197
+3039,Essendon,Northern Metropolitan,VIC,0.977
+3039,Niddrie,Western Metropolitan,VIC,0.023
+3040,Essendon,Northern Metropolitan,VIC,0.631
+3040,Niddrie,Western Metropolitan,VIC,0.369
+3041,Essendon,Northern Metropolitan,VIC,0.994
+3042,Niddrie,Western Metropolitan,VIC,1.0
+3043,Sunbury,Western Metropolitan,VIC,0.826
+3043,Niddrie,Western Metropolitan,VIC,0.174
+3044,Pascoe Vale,Northern Metropolitan,VIC,0.998
+3045,Sunbury,Western Metropolitan,VIC,1.0
+3046,Broadmeadows,Northern Metropolitan,VIC,0.992
+3047,Broadmeadows,Northern Metropolitan,VIC,1.0
+3048,Greenvale,Northern Metropolitan,VIC,0.823
+3048,Broadmeadows,Northern Metropolitan,VIC,0.177
+3049,Greenvale,Northern Metropolitan,VIC,0.74
+3049,Sunbury,Western Metropolitan,VIC,0.26
+3051,Melbourne,Northern Metropolitan,VIC,1.0
+3052,Melbourne,Northern Metropolitan,VIC,1.0
+3053,Melbourne,Northern Metropolitan,VIC,1.0
+3054,Brunswick,Northern Metropolitan,VIC,1.0
+3055,Brunswick,Northern Metropolitan,VIC,0.653
+3055,Pascoe Vale,Northern Metropolitan,VIC,0.347
+3056,Brunswick,Northern Metropolitan,VIC,1.0
+3057,Brunswick,Northern Metropolitan,VIC,1.0
+3058,Pascoe Vale,Northern Metropolitan,VIC,1.0
+3059,Greenvale,Northern Metropolitan,VIC,1.0
+3060,Broadmeadows,Northern Metropolitan,VIC,1.0
+3061,Broadmeadows,Northern Metropolitan,VIC,1.0
+3062,Greenvale,Northern Metropolitan,VIC,1.0
+3063,Sunbury,Western Metropolitan,VIC,0.509
+3063,Kalkallo,Northern Metropolitan,VIC,0.491
+3064,Kalkallo,Northern Metropolitan,VIC,0.687
+3064,Greenvale,Northern Metropolitan,VIC,0.295
+3064,Yan Yean,Northern Victoria,VIC,0.019
+3065,Richmond,Northern Metropolitan,VIC,1.0
+3066,Richmond,Northern Metropolitan,VIC,1.0
+3067,Richmond,Northern Metropolitan,VIC,1.0
+3068,Brunswick,Northern Metropolitan,VIC,0.659
+3068,Richmond,Northern Metropolitan,VIC,0.341
+3070,Northcote,Northern Metropolitan,VIC,1.0
+3071,Northcote,Northern Metropolitan,VIC,1.0
+3072,Preston,Northern Metropolitan,VIC,0.682
+3072,Northcote,Northern Metropolitan,VIC,0.318
+3073,Preston,Northern Metropolitan,VIC,1.0
+3074,Thomastown,Northern Metropolitan,VIC,1.0
+3075,Thomastown,Northern Metropolitan,VIC,1.0
+3076,Mill Park,North-Eastern Metropolitan,VIC,0.534
+3076,Thomastown,Northern Metropolitan,VIC,0.466
+3078,Northcote,Northern Metropolitan,VIC,1.0
+3079,Ivanhoe,North-Eastern Metropolitan,VIC,1.0
+3081,Ivanhoe,North-Eastern Metropolitan,VIC,1.0
+3082,Mill Park,North-Eastern Metropolitan,VIC,0.795
+3082,Bundoora,North-Eastern Metropolitan,VIC,0.205
+3083,Bundoora,North-Eastern Metropolitan,VIC,1.0
+3084,Ivanhoe,North-Eastern Metropolitan,VIC,1.0
+3085,Ivanhoe,North-Eastern Metropolitan,VIC,0.578
+3085,Bundoora,North-Eastern Metropolitan,VIC,0.422
+3087,Bundoora,North-Eastern Metropolitan,VIC,1.0
+3088,Bundoora,North-Eastern Metropolitan,VIC,0.62
+3088,Eltham,North-Eastern Metropolitan,VIC,0.38
+3089,Eltham,North-Eastern Metropolitan,VIC,1.0
+3090,Yan Yean,Northern Victoria,VIC,1.0
+3091,Yan Yean,Northern Victoria,VIC,1.0
+3093,Eltham,North-Eastern Metropolitan,VIC,1.0
+3094,Eltham,North-Eastern Metropolitan,VIC,1.0
+3095,Eltham,North-Eastern Metropolitan,VIC,1.0
+3096,Eltham,North-Eastern Metropolitan,VIC,1.0
+3097,Eildon,Northern Victoria,VIC,1.0
+3099,Eildon,Northern Victoria,VIC,1.0
+3101,Kew,Southern Metropolitan,VIC,1.0
+3102,Kew,Southern Metropolitan,VIC,1.0
+3103,Kew,Southern Metropolitan,VIC,1.0
+3104,Kew,Southern Metropolitan,VIC,0.997
+3105,Bulleen,North-Eastern Metropolitan,VIC,1.0
+3106,Bulleen,North-Eastern Metropolitan,VIC,0.991
+3107,Bulleen,North-Eastern Metropolitan,VIC,1.0
+3108,Bulleen,North-Eastern Metropolitan,VIC,0.998
+3109,Warrandyte,North-Eastern Metropolitan,VIC,0.748
+3109,Bulleen,North-Eastern Metropolitan,VIC,0.252
+3111,Warrandyte,North-Eastern Metropolitan,VIC,0.886
+3111,Ringwood,North-Eastern Metropolitan,VIC,0.114
+3113,Warrandyte,North-Eastern Metropolitan,VIC,1.0
+3114,Warrandyte,North-Eastern Metropolitan,VIC,1.0
+3115,Warrandyte,North-Eastern Metropolitan,VIC,0.92
+3115,Croydon,North-Eastern Metropolitan,VIC,0.08
+3116,Evelyn,Eastern Victoria,VIC,0.598
+3116,Warrandyte,North-Eastern Metropolitan,VIC,0.402
+3121,Richmond,Northern Metropolitan,VIC,1.0
+3122,Hawthorn,Southern Metropolitan,VIC,1.0
+3123,Hawthorn,Southern Metropolitan,VIC,1.0
+3124,Hawthorn,Southern Metropolitan,VIC,0.989
+3125,Ashwood,Southern Metropolitan,VIC,0.513
+3125,Box Hill,North-Eastern Metropolitan,VIC,0.487
+3126,Hawthorn,Southern Metropolitan,VIC,0.637
+3126,Kew,Southern Metropolitan,VIC,0.363
+3127,Box Hill,North-Eastern Metropolitan,VIC,0.547
+3127,Hawthorn,Southern Metropolitan,VIC,0.313
+3127,Kew,Southern Metropolitan,VIC,0.141
+3128,Box Hill,North-Eastern Metropolitan,VIC,1.0
+3129,Box Hill,North-Eastern Metropolitan,VIC,1.0
+3130,Box Hill,North-Eastern Metropolitan,VIC,0.73
+3130,Ringwood,North-Eastern Metropolitan,VIC,0.226
+3130,Glen Waverley,North-Eastern Metropolitan,VIC,0.043
+3131,Ringwood,North-Eastern Metropolitan,VIC,0.661
+3131,Glen Waverley,North-Eastern Metropolitan,VIC,0.339
+3132,Ringwood,North-Eastern Metropolitan,VIC,1.0
+3133,Glen Waverley,North-Eastern Metropolitan,VIC,0.885
+3133,Ringwood,North-Eastern Metropolitan,VIC,0.115
+3134,Warrandyte,North-Eastern Metropolitan,VIC,0.53
+3134,Ringwood,North-Eastern Metropolitan,VIC,0.46
+3134,Croydon,North-Eastern Metropolitan,VIC,0.011
+3135,Ringwood,North-Eastern Metropolitan,VIC,1.0
+3136,Croydon,North-Eastern Metropolitan,VIC,0.997
+3137,Croydon,North-Eastern Metropolitan,VIC,0.981
+3137,Monbulk,Eastern Victoria,VIC,0.019
+3138,Evelyn,Eastern Victoria,VIC,0.812
+3138,Croydon,North-Eastern Metropolitan,VIC,0.188
+3139,Eildon,Northern Victoria,VIC,0.508
+3139,Evelyn,Eastern Victoria,VIC,0.449
+3139,Monbulk,Eastern Victoria,VIC,0.043
+3140,Evelyn,Eastern Victoria,VIC,1.0
+3141,Prahran,Southern Metropolitan,VIC,1.0
+3142,Malvern,Southern Metropolitan,VIC,1.0
+3143,Malvern,Southern Metropolitan,VIC,0.979
+3143,Prahran,Southern Metropolitan,VIC,0.021
+3144,Malvern,Southern Metropolitan,VIC,1.0
+3145,Malvern,Southern Metropolitan,VIC,0.945
+3145,Caulfield,Southern Metropolitan,VIC,0.055
+3146,Ashwood,Southern Metropolitan,VIC,0.6
+3146,Malvern,Southern Metropolitan,VIC,0.36
+3146,Hawthorn,Southern Metropolitan,VIC,0.041
+3147,Ashwood,Southern Metropolitan,VIC,1.0
+3148,Ashwood,Southern Metropolitan,VIC,0.724
+3148,Oakleigh,Southern Metropolitan,VIC,0.276
+3149,Ashwood,Southern Metropolitan,VIC,0.885
+3149,Oakleigh,Southern Metropolitan,VIC,0.115
+3150,Glen Waverley,North-Eastern Metropolitan,VIC,0.761
+3150,Mulgrave,South-Eastern Metropolitan,VIC,0.225
+3150,Oakleigh,Southern Metropolitan,VIC,0.014
+3151,Glen Waverley,North-Eastern Metropolitan,VIC,0.429
+3151,Ashwood,Southern Metropolitan,VIC,0.348
+3151,Box Hill,North-Eastern Metropolitan,VIC,0.223
+3152,Bayswater,North-Eastern Metropolitan,VIC,0.516
+3152,Rowville,South-Eastern Metropolitan,VIC,0.484
+3153,Bayswater,North-Eastern Metropolitan,VIC,0.576
+3153,Croydon,North-Eastern Metropolitan,VIC,0.424
+3154,Bayswater,North-Eastern Metropolitan,VIC,0.514
+3154,Monbulk,Eastern Victoria,VIC,0.486
+3155,Bayswater,North-Eastern Metropolitan,VIC,0.981
+3155,Monbulk,Eastern Victoria,VIC,0.019
+3156,Bayswater,North-Eastern Metropolitan,VIC,0.445
+3156,Monbulk,Eastern Victoria,VIC,0.348
+3156,Rowville,South-Eastern Metropolitan,VIC,0.181
+3156,Narre Warren North,South-Eastern Metropolitan,VIC,0.026
+3158,Monbulk,Eastern Victoria,VIC,1.0
+3159,Monbulk,Eastern Victoria,VIC,1.0
+3160,Monbulk,Eastern Victoria,VIC,1.0
+3161,Caulfield,Southern Metropolitan,VIC,1.0
+3162,Caulfield,Southern Metropolitan,VIC,1.0
+3163,Oakleigh,Southern Metropolitan,VIC,0.85
+3163,Caulfield,Southern Metropolitan,VIC,0.15
+3165,Bentleigh,Southern Metropolitan,VIC,1.0
+3166,Oakleigh,Southern Metropolitan,VIC,1.0
+3167,Oakleigh,Southern Metropolitan,VIC,0.582
+3167,Clarinda,South-Eastern Metropolitan,VIC,0.418
+3168,Oakleigh,Southern Metropolitan,VIC,1.0
+3169,Clarinda,South-Eastern Metropolitan,VIC,1.0
+3170,Mulgrave,South-Eastern Metropolitan,VIC,1.0
+3171,Mulgrave,South-Eastern Metropolitan,VIC,1.0
+3172,Clarinda,South-Eastern Metropolitan,VIC,1.0
+3173,Mordialloc,South-Eastern Metropolitan,VIC,0.497
+3173,Dandenong,South-Eastern Metropolitan,VIC,0.355
+3173,Clarinda,South-Eastern Metropolitan,VIC,0.148
+3174,Mulgrave,South-Eastern Metropolitan,VIC,0.443
+3174,Dandenong,South-Eastern Metropolitan,VIC,0.436
+3174,Clarinda,South-Eastern Metropolitan,VIC,0.121
+3175,Dandenong,South-Eastern Metropolitan,VIC,0.928
+3175,Mulgrave,South-Eastern Metropolitan,VIC,0.058
+3175,Carrum,South-Eastern Metropolitan,VIC,0.011
+3177,Dandenong,South-Eastern Metropolitan,VIC,1.0
+3178,Rowville,South-Eastern Metropolitan,VIC,1.0
+3179,Rowville,South-Eastern Metropolitan,VIC,1.0
+3180,Rowville,South-Eastern Metropolitan,VIC,1.0
+3181,Prahran,Southern Metropolitan,VIC,1.0
+3182,Albert Park,Southern Metropolitan,VIC,0.715
+3182,Prahran,Southern Metropolitan,VIC,0.273
+3182,Caulfield,Southern Metropolitan,VIC,0.012
+3183,Caulfield,Southern Metropolitan,VIC,0.784
+3183,Prahran,Southern Metropolitan,VIC,0.216
+3184,Brighton,Southern Metropolitan,VIC,0.978
+3184,Albert Park,Southern Metropolitan,VIC,0.022
+3185,Caulfield,Southern Metropolitan,VIC,1.0
+3186,Brighton,Southern Metropolitan,VIC,1.0
+3187,Brighton,Southern Metropolitan,VIC,0.972
+3187,Bentleigh,Southern Metropolitan,VIC,0.028
+3188,Brighton,Southern Metropolitan,VIC,0.63
+3188,Sandringham,Southern Metropolitan,VIC,0.37
+3189,Bentleigh,Southern Metropolitan,VIC,0.957
+3189,Sandringham,Southern Metropolitan,VIC,0.043
+3190,Sandringham,Southern Metropolitan,VIC,0.754
+3190,Bentleigh,Southern Metropolitan,VIC,0.246
+3191,Sandringham,Southern Metropolitan,VIC,1.0
+3192,Clarinda,South-Eastern Metropolitan,VIC,0.354
+3192,Bentleigh,Southern Metropolitan,VIC,0.332
+3192,Sandringham,Southern Metropolitan,VIC,0.315
+3193,Sandringham,Southern Metropolitan,VIC,1.0
+3194,Sandringham,Southern Metropolitan,VIC,0.623
+3194,Clarinda,South-Eastern Metropolitan,VIC,0.36
+3194,Mordialloc,South-Eastern Metropolitan,VIC,0.017
+3195,Mordialloc,South-Eastern Metropolitan,VIC,1.0
+3196,Mordialloc,South-Eastern Metropolitan,VIC,0.745
+3196,Carrum,South-Eastern Metropolitan,VIC,0.255
+3197,Carrum,South-Eastern Metropolitan,VIC,1.0
+3198,Carrum,South-Eastern Metropolitan,VIC,0.615
+3198,Frankston,South-Eastern Metropolitan,VIC,0.385
+3199,Frankston,South-Eastern Metropolitan,VIC,1.0
+3200,Frankston,South-Eastern Metropolitan,VIC,1.0
+3201,Carrum,South-Eastern Metropolitan,VIC,1.0
+3202,Clarinda,South-Eastern Metropolitan,VIC,1.0
+3204,Bentleigh,Southern Metropolitan,VIC,0.875
+3204,Caulfield,Southern Metropolitan,VIC,0.067
+3204,Oakleigh,Southern Metropolitan,VIC,0.059
+3205,Albert Park,Southern Metropolitan,VIC,0.785
+3205,Prahran,Southern Metropolitan,VIC,0.215
+3206,Albert Park,Southern Metropolitan,VIC,1.0
+3207,Albert Park,Southern Metropolitan,VIC,1.0
+3211,Werribee,Western Metropolitan,VIC,0.545
+3211,Lara,Western Victoria,VIC,0.455
+3212,Lara,Western Victoria,VIC,1.0
+3213,Lara,Western Victoria,VIC,0.802
+3213,Geelong,Western Victoria,VIC,0.184
+3213,Eureka,Western Victoria,VIC,0.014
+3214,Lara,Western Victoria,VIC,1.0
+3215,Lara,Western Victoria,VIC,1.0
+3216,South Barwon,Western Victoria,VIC,0.834
+3216,Geelong,Western Victoria,VIC,0.166
+3217,South Barwon,Western Victoria,VIC,0.991
+3218,Geelong,Western Victoria,VIC,0.996
+3219,Geelong,Western Victoria,VIC,1.0
+3220,Geelong,Western Victoria,VIC,1.0
+3221,South Barwon,Western Victoria,VIC,1.0
+3222,Bellarine,Western Victoria,VIC,1.0
+3223,Bellarine,Western Victoria,VIC,1.0
+3224,Bellarine,Western Victoria,VIC,0.88
+3224,Geelong,Western Victoria,VIC,0.12
+3225,Bellarine,Western Victoria,VIC,1.0
+3226,Bellarine,Western Victoria,VIC,1.0
+3227,Bellarine,Western Victoria,VIC,0.917
+3227,South Barwon,Western Victoria,VIC,0.083
+3228,Polwarth,Western Victoria,VIC,1.0
+3230,Polwarth,Western Victoria,VIC,1.0
+3231,Polwarth,Western Victoria,VIC,1.0
+3232,Polwarth,Western Victoria,VIC,1.0
+3233,Polwarth,Western Victoria,VIC,1.0
+3234,Polwarth,Western Victoria,VIC,1.0
+3235,Polwarth,Western Victoria,VIC,1.0
+3236,Polwarth,Western Victoria,VIC,1.0
+3237,Polwarth,Western Victoria,VIC,1.0
+3238,Polwarth,Western Victoria,VIC,1.0
+3239,Polwarth,Western Victoria,VIC,1.0
+3240,South Barwon,Western Victoria,VIC,0.516
+3240,Polwarth,Western Victoria,VIC,0.484
+3241,Polwarth,Western Victoria,VIC,1.0
+3242,Polwarth,Western Victoria,VIC,1.0
+3243,Polwarth,Western Victoria,VIC,1.0
+3249,Polwarth,Western Victoria,VIC,1.0
+3250,Polwarth,Western Victoria,VIC,1.0
+3251,Polwarth,Western Victoria,VIC,1.0
+3254,Polwarth,Western Victoria,VIC,1.0
+3260,Polwarth,Western Victoria,VIC,1.0
+3264,South-West Coast,Western Victoria,VIC,1.0
+3265,South-West Coast,Western Victoria,VIC,0.732
+3265,Polwarth,Western Victoria,VIC,0.182
+3265,Lowan,Western Victoria,VIC,0.085
+3266,Polwarth,Western Victoria,VIC,1.0
+3267,Polwarth,Western Victoria,VIC,1.0
+3268,Polwarth,Western Victoria,VIC,0.797
+3268,South-West Coast,Western Victoria,VIC,0.203
+3269,Polwarth,Western Victoria,VIC,1.0
+3270,South-West Coast,Western Victoria,VIC,0.779
+3270,Polwarth,Western Victoria,VIC,0.221
+3271,Lowan,Western Victoria,VIC,0.732
+3271,Polwarth,Western Victoria,VIC,0.268
+3272,Lowan,Western Victoria,VIC,1.0
+3273,Lowan,Western Victoria,VIC,1.0
+3274,Lowan,Western Victoria,VIC,1.0
+3275,South-West Coast,Western Victoria,VIC,1.0
+3276,South-West Coast,Western Victoria,VIC,1.0
+3277,South-West Coast,Western Victoria,VIC,1.0
+3278,South-West Coast,Western Victoria,VIC,1.0
+3279,South-West Coast,Western Victoria,VIC,1.0
+3280,South-West Coast,Western Victoria,VIC,1.0
+3281,South-West Coast,Western Victoria,VIC,1.0
+3282,South-West Coast,Western Victoria,VIC,1.0
+3283,South-West Coast,Western Victoria,VIC,1.0
+3284,South-West Coast,Western Victoria,VIC,1.0
+3285,South-West Coast,Western Victoria,VIC,1.0
+3286,South-West Coast,Western Victoria,VIC,1.0
+3287,South-West Coast,Western Victoria,VIC,1.0
+3289,Lowan,Western Victoria,VIC,0.918
+3289,South-West Coast,Western Victoria,VIC,0.082
+3292,South-West Coast,Western Victoria,VIC,1.0
+3293,Lowan,Western Victoria,VIC,1.0
+3294,Lowan,Western Victoria,VIC,1.0
+3300,Lowan,Western Victoria,VIC,1.0
+3301,Lowan,Western Victoria,VIC,0.904
+3301,South-West Coast,Western Victoria,VIC,0.096
+3302,Lowan,Western Victoria,VIC,0.921
+3302,South-West Coast,Western Victoria,VIC,0.079
+3303,South-West Coast,Western Victoria,VIC,0.983
+3303,Lowan,Western Victoria,VIC,0.017
+3304,South-West Coast,Western Victoria,VIC,0.857
+3304,Lowan,Western Victoria,VIC,0.143
+3305,South-West Coast,Western Victoria,VIC,1.0
+3309,Lowan,Western Victoria,VIC,1.0
+3310,Lowan,Western Victoria,VIC,1.0
+3311,Lowan,Western Victoria,VIC,1.0
+3312,Lowan,Western Victoria,VIC,1.0
+3314,Lowan,Western Victoria,VIC,1.0
+3315,Lowan,Western Victoria,VIC,1.0
+3317,Lowan,Western Victoria,VIC,1.0
+3318,Lowan,Western Victoria,VIC,1.0
+3319,Lowan,Western Victoria,VIC,1.0
+3321,Eureka,Western Victoria,VIC,0.952
+3321,Polwarth,Western Victoria,VIC,0.048
+3322,Polwarth,Western Victoria,VIC,0.902
+3322,Eureka,Western Victoria,VIC,0.098
+3323,Polwarth,Western Victoria,VIC,1.0
+3324,Polwarth,Western Victoria,VIC,1.0
+3325,Polwarth,Western Victoria,VIC,1.0
+3328,Eureka,Western Victoria,VIC,1.0
+3329,Eureka,Western Victoria,VIC,0.968
+3329,Polwarth,Western Victoria,VIC,0.032
+3330,Eureka,Western Victoria,VIC,1.0
+3331,Geelong,Western Victoria,VIC,0.945
+3331,Eureka,Western Victoria,VIC,0.055
+3332,Eureka,Western Victoria,VIC,1.0
+3333,Eureka,Western Victoria,VIC,1.0
+3334,Eureka,Western Victoria,VIC,1.0
+3335,Melton,Western Victoria,VIC,0.513
+3335,Kororoit,Western Metropolitan,VIC,0.42
+3335,Sydenham,Western Metropolitan,VIC,0.067
+3336,Sydenham,Western Metropolitan,VIC,0.547
+3336,Kororoit,Western Metropolitan,VIC,0.453
+3337,Melton,Western Victoria,VIC,1.0
+3338,Melton,Western Victoria,VIC,1.0
+3340,Eureka,Western Victoria,VIC,0.908
+3340,Melton,Western Victoria,VIC,0.066
+3340,Macedon,Northern Victoria,VIC,0.016
+3341,Eureka,Western Victoria,VIC,0.762
+3341,Macedon,Northern Victoria,VIC,0.238
+3342,Eureka,Western Victoria,VIC,1.0
+3345,Eureka,Western Victoria,VIC,1.0
+3350,Wendouree,Western Victoria,VIC,0.552
+3350,Eureka,Western Victoria,VIC,0.401
+3350,Ripon,Western Victoria,VIC,0.048
+3351,Ripon,Western Victoria,VIC,0.864
+3351,Lowan,Western Victoria,VIC,0.073
+3351,Eureka,Western Victoria,VIC,0.063
+3352,Ripon,Western Victoria,VIC,0.566
+3352,Eureka,Western Victoria,VIC,0.382
+3352,Wendouree,Western Victoria,VIC,0.051
+3355,Wendouree,Western Victoria,VIC,0.932
+3355,Ripon,Western Victoria,VIC,0.068
+3356,Wendouree,Western Victoria,VIC,1.0
+3357,Eureka,Western Victoria,VIC,1.0
+3358,Wendouree,Western Victoria,VIC,1.0
+3360,Ripon,Western Victoria,VIC,0.906
+3360,Eureka,Western Victoria,VIC,0.094
+3361,Ripon,Western Victoria,VIC,0.933
+3361,Polwarth,Western Victoria,VIC,0.067
+3363,Ripon,Western Victoria,VIC,1.0
+3364,Ripon,Western Victoria,VIC,0.938
+3364,Bendigo West,Northern Victoria,VIC,0.043
+3364,Eureka,Western Victoria,VIC,0.018
+3370,Ripon,Western Victoria,VIC,1.0
+3371,Ripon,Western Victoria,VIC,1.0
+3373,Ripon,Western Victoria,VIC,1.0
+3374,Lowan,Western Victoria,VIC,1.0
+3375,Ripon,Western Victoria,VIC,1.0
+3377,Ripon,Western Victoria,VIC,0.94
+3377,Lowan,Western Victoria,VIC,0.06
+3378,Lowan,Western Victoria,VIC,0.517
+3378,Ripon,Western Victoria,VIC,0.483
+3379,Lowan,Western Victoria,VIC,1.0
+3380,Lowan,Western Victoria,VIC,1.0
+3381,Lowan,Western Victoria,VIC,1.0
+3384,Ripon,Western Victoria,VIC,0.709
+3384,Lowan,Western Victoria,VIC,0.291
+3385,Lowan,Western Victoria,VIC,1.0
+3387,Ripon,Western Victoria,VIC,0.886
+3387,Lowan,Western Victoria,VIC,0.114
+3388,Lowan,Western Victoria,VIC,0.961
+3388,Ripon,Western Victoria,VIC,0.039
+3390,Lowan,Western Victoria,VIC,1.0
+3391,Lowan,Western Victoria,VIC,1.0
+3392,Lowan,Western Victoria,VIC,1.0
+3393,Lowan,Western Victoria,VIC,0.989
+3393,Mildura,Northern Victoria,VIC,0.011
+3395,Mildura,Northern Victoria,VIC,0.991
+3396,Mildura,Northern Victoria,VIC,1.0
+3400,Lowan,Western Victoria,VIC,1.0
+3401,Lowan,Western Victoria,VIC,1.0
+3407,Lowan,Western Victoria,VIC,1.0
+3409,Lowan,Western Victoria,VIC,1.0
+3412,Lowan,Western Victoria,VIC,1.0
+3413,Lowan,Western Victoria,VIC,1.0
+3414,Lowan,Western Victoria,VIC,1.0
+3415,Lowan,Western Victoria,VIC,1.0
+3418,Lowan,Western Victoria,VIC,1.0
+3419,Lowan,Western Victoria,VIC,1.0
+3420,Lowan,Western Victoria,VIC,1.0
+3423,Lowan,Western Victoria,VIC,1.0
+3424,Lowan,Western Victoria,VIC,0.852
+3424,Mildura,Northern Victoria,VIC,0.148
+3427,Sunbury,Western Metropolitan,VIC,1.0
+3428,Sunbury,Western Metropolitan,VIC,1.0
+3429,Sunbury,Western Metropolitan,VIC,1.0
+3430,Macedon,Northern Victoria,VIC,0.973
+3430,Sunbury,Western Metropolitan,VIC,0.027
+3431,Macedon,Northern Victoria,VIC,1.0
+3432,Macedon,Northern Victoria,VIC,1.0
+3433,Macedon,Northern Victoria,VIC,1.0
+3434,Macedon,Northern Victoria,VIC,1.0
+3435,Macedon,Northern Victoria,VIC,0.97
+3435,Euroa,Northern Victoria,VIC,0.03
+3437,Macedon,Northern Victoria,VIC,1.0
+3438,Macedon,Northern Victoria,VIC,1.0
+3440,Macedon,Northern Victoria,VIC,1.0
+3441,Macedon,Northern Victoria,VIC,1.0
+3442,Macedon,Northern Victoria,VIC,1.0
+3444,Macedon,Northern Victoria,VIC,0.953
+3444,Euroa,Northern Victoria,VIC,0.047
+3446,Macedon,Northern Victoria,VIC,1.0
+3447,Macedon,Northern Victoria,VIC,1.0
+3448,Macedon,Northern Victoria,VIC,1.0
+3450,Bendigo West,Northern Victoria,VIC,1.0
+3451,Bendigo West,Northern Victoria,VIC,0.934
+3451,Macedon,Northern Victoria,VIC,0.066
+3453,Bendigo West,Northern Victoria,VIC,0.844
+3453,Bendigo East,Northern Victoria,VIC,0.156
+3458,Macedon,Northern Victoria,VIC,1.0
+3460,Macedon,Northern Victoria,VIC,1.0
+3461,Macedon,Northern Victoria,VIC,0.965
+3461,Bendigo West,Northern Victoria,VIC,0.026
+3462,Bendigo West,Northern Victoria,VIC,1.0
+3463,Bendigo West,Northern Victoria,VIC,0.912
+3463,Ripon,Western Victoria,VIC,0.088
+3464,Ripon,Western Victoria,VIC,0.996
+3465,Ripon,Western Victoria,VIC,0.999
+3467,Ripon,Western Victoria,VIC,1.0
+3468,Ripon,Western Victoria,VIC,1.0
+3469,Ripon,Western Victoria,VIC,1.0
+3472,Ripon,Western Victoria,VIC,1.0
+3475,Ripon,Western Victoria,VIC,1.0
+3477,Ripon,Western Victoria,VIC,0.976
+3477,Mildura,Northern Victoria,VIC,0.024
+3478,Ripon,Western Victoria,VIC,0.993
+3480,Mildura,Northern Victoria,VIC,0.951
+3480,Ripon,Western Victoria,VIC,0.039
+3482,Mildura,Northern Victoria,VIC,1.0
+3483,Mildura,Northern Victoria,VIC,1.0
+3485,Mildura,Northern Victoria,VIC,1.0
+3487,Mildura,Northern Victoria,VIC,1.0
+3488,Mildura,Northern Victoria,VIC,1.0
+3489,Mildura,Northern Victoria,VIC,1.0
+3490,Mildura,Northern Victoria,VIC,1.0
+3491,Mildura,Northern Victoria,VIC,1.0
+3494,Mildura,Northern Victoria,VIC,1.0
+3496,Mildura,Northern Victoria,VIC,1.0
+3498,Mildura,Northern Victoria,VIC,1.0
+3500,Mildura,Northern Victoria,VIC,1.0
+3501,Mildura,Northern Victoria,VIC,1.0
+3505,Mildura,Northern Victoria,VIC,1.0
+3506,Mildura,Northern Victoria,VIC,1.0
+3507,Mildura,Northern Victoria,VIC,1.0
+3509,Mildura,Northern Victoria,VIC,1.0
+3512,Mildura,Northern Victoria,VIC,1.0
+3515,Bendigo West,Northern Victoria,VIC,0.99
+3516,Ripon,Western Victoria,VIC,0.814
+3516,Bendigo West,Northern Victoria,VIC,0.186
+3517,Ripon,Western Victoria,VIC,0.782
+3517,Bendigo East,Northern Victoria,VIC,0.184
+3517,Murray Plains,Northern Victoria,VIC,0.034
+3518,Ripon,Western Victoria,VIC,0.949
+3518,Murray Plains,Northern Victoria,VIC,0.044
+3520,Ripon,Western Victoria,VIC,1.0
+3521,Euroa,Northern Victoria,VIC,1.0
+3522,Euroa,Northern Victoria,VIC,1.0
+3523,Euroa,Northern Victoria,VIC,1.0
+3525,Mildura,Northern Victoria,VIC,0.912
+3525,Murray Plains,Northern Victoria,VIC,0.05
+3525,Ripon,Western Victoria,VIC,0.039
+3527,Mildura,Northern Victoria,VIC,0.972
+3527,Murray Plains,Northern Victoria,VIC,0.028
+3529,Mildura,Northern Victoria,VIC,1.0
+3530,Mildura,Northern Victoria,VIC,1.0
+3531,Mildura,Northern Victoria,VIC,1.0
+3533,Mildura,Northern Victoria,VIC,1.0
+3537,Murray Plains,Northern Victoria,VIC,1.0
+3540,Murray Plains,Northern Victoria,VIC,1.0
+3542,Murray Plains,Northern Victoria,VIC,1.0
+3544,Murray Plains,Northern Victoria,VIC,0.964
+3544,Mildura,Northern Victoria,VIC,0.036
+3546,Mildura,Northern Victoria,VIC,1.0
+3549,Mildura,Northern Victoria,VIC,1.0
+3550,Bendigo East,Northern Victoria,VIC,0.694
+3550,Bendigo West,Northern Victoria,VIC,0.306
+3551,Bendigo East,Northern Victoria,VIC,0.763
+3551,Bendigo West,Northern Victoria,VIC,0.204
+3551,Ripon,Western Victoria,VIC,0.017
+3551,Euroa,Northern Victoria,VIC,0.015
+3555,Bendigo West,Northern Victoria,VIC,0.916
+3555,Bendigo East,Northern Victoria,VIC,0.084
+3556,Bendigo East,Northern Victoria,VIC,0.757
+3556,Bendigo West,Northern Victoria,VIC,0.239
+3557,Bendigo East,Northern Victoria,VIC,0.93
+3557,Euroa,Northern Victoria,VIC,0.07
+3558,Bendigo East,Northern Victoria,VIC,0.895
+3558,Euroa,Northern Victoria,VIC,0.105
+3559,Euroa,Northern Victoria,VIC,0.925
+3559,Bendigo East,Northern Victoria,VIC,0.075
+3561,Murray Plains,Northern Victoria,VIC,1.0
+3562,Murray Plains,Northern Victoria,VIC,1.0
+3563,Murray Plains,Northern Victoria,VIC,1.0
+3564,Murray Plains,Northern Victoria,VIC,1.0
+3565,Murray Plains,Northern Victoria,VIC,1.0
+3566,Murray Plains,Northern Victoria,VIC,1.0
+3567,Murray Plains,Northern Victoria,VIC,1.0
+3568,Murray Plains,Northern Victoria,VIC,1.0
+3570,Bendigo East,Northern Victoria,VIC,1.0
+3571,Bendigo East,Northern Victoria,VIC,1.0
+3572,Murray Plains,Northern Victoria,VIC,0.724
+3572,Bendigo East,Northern Victoria,VIC,0.276
+3573,Murray Plains,Northern Victoria,VIC,1.0
+3575,Murray Plains,Northern Victoria,VIC,1.0
+3576,Murray Plains,Northern Victoria,VIC,1.0
+3579,Murray Plains,Northern Victoria,VIC,1.0
+3580,Murray Plains,Northern Victoria,VIC,1.0
+3581,Murray Plains,Northern Victoria,VIC,1.0
+3583,Murray Plains,Northern Victoria,VIC,1.0
+3584,Murray Plains,Northern Victoria,VIC,1.0
+3585,Murray Plains,Northern Victoria,VIC,1.0
+3586,Murray Plains,Northern Victoria,VIC,1.0
+3588,Murray Plains,Northern Victoria,VIC,1.0
+3589,Murray Plains,Northern Victoria,VIC,1.0
+3590,Murray Plains,Northern Victoria,VIC,1.0
+3591,Murray Plains,Northern Victoria,VIC,1.0
+3594,Murray Plains,Northern Victoria,VIC,1.0
+3595,Murray Plains,Northern Victoria,VIC,1.0
+3596,Murray Plains,Northern Victoria,VIC,0.875
+3596,Mildura,Northern Victoria,VIC,0.125
+3597,Mildura,Northern Victoria,VIC,1.0
+3599,Mildura,Northern Victoria,VIC,1.0
+3607,Euroa,Northern Victoria,VIC,1.0
+3608,Euroa,Northern Victoria,VIC,1.0
+3610,Euroa,Northern Victoria,VIC,1.0
+3612,Euroa,Northern Victoria,VIC,1.0
+3614,Shepparton,Northern Victoria,VIC,0.714
+3614,Euroa,Northern Victoria,VIC,0.286
+3616,Shepparton,Northern Victoria,VIC,0.873
+3616,Euroa,Northern Victoria,VIC,0.119
+3617,Euroa,Northern Victoria,VIC,1.0
+3618,Euroa,Northern Victoria,VIC,1.0
+3620,Murray Plains,Northern Victoria,VIC,0.978
+3620,Euroa,Northern Victoria,VIC,0.022
+3621,Murray Plains,Northern Victoria,VIC,1.0
+3622,Murray Plains,Northern Victoria,VIC,1.0
+3623,Euroa,Northern Victoria,VIC,1.0
+3624,Euroa,Northern Victoria,VIC,1.0
+3629,Shepparton,Northern Victoria,VIC,0.953
+3629,Murray Plains,Northern Victoria,VIC,0.047
+3630,Shepparton,Northern Victoria,VIC,0.997
+3631,Shepparton,Northern Victoria,VIC,0.976
+3631,Euroa,Northern Victoria,VIC,0.024
+3633,Shepparton,Northern Victoria,VIC,1.0
+3634,Shepparton,Northern Victoria,VIC,0.972
+3634,Ovens Valley,Northern Victoria,VIC,0.028
+3635,Shepparton,Northern Victoria,VIC,1.0
+3636,Shepparton,Northern Victoria,VIC,0.865
+3636,Ovens Valley,Northern Victoria,VIC,0.135
+3637,Shepparton,Northern Victoria,VIC,1.0
+3638,Shepparton,Northern Victoria,VIC,1.0
+3639,Shepparton,Northern Victoria,VIC,1.0
+3640,Shepparton,Northern Victoria,VIC,0.911
+3640,Ovens Valley,Northern Victoria,VIC,0.089
+3641,Shepparton,Northern Victoria,VIC,1.0
+3644,Ovens Valley,Northern Victoria,VIC,1.0
+3646,Shepparton,Northern Victoria,VIC,0.602
+3646,Ovens Valley,Northern Victoria,VIC,0.391
+3647,Shepparton,Northern Victoria,VIC,1.0
+3649,Ovens Valley,Northern Victoria,VIC,1.0
+3658,Euroa,Northern Victoria,VIC,0.957
+3658,Eildon,Northern Victoria,VIC,0.037
+3659,Euroa,Northern Victoria,VIC,1.0
+3660,Euroa,Northern Victoria,VIC,0.964
+3660,Eildon,Northern Victoria,VIC,0.036
+3662,Euroa,Northern Victoria,VIC,1.0
+3663,Euroa,Northern Victoria,VIC,1.0
+3664,Euroa,Northern Victoria,VIC,1.0
+3665,Euroa,Northern Victoria,VIC,1.0
+3666,Euroa,Northern Victoria,VIC,0.998
+3669,Euroa,Northern Victoria,VIC,1.0
+3670,Euroa,Northern Victoria,VIC,1.0
+3672,Euroa,Northern Victoria,VIC,1.0
+3673,Euroa,Northern Victoria,VIC,1.0
+3675,Ovens Valley,Northern Victoria,VIC,0.846
+3675,Euroa,Northern Victoria,VIC,0.154
+3677,Ovens Valley,Northern Victoria,VIC,1.0
+3678,Ovens Valley,Northern Victoria,VIC,1.0
+3682,Ovens Valley,Northern Victoria,VIC,0.668
+3682,Benambra,Northern Victoria,VIC,0.332
+3683,Benambra,Northern Victoria,VIC,1.0
+3685,Benambra,Northern Victoria,VIC,0.982
+3685,Ovens Valley,Northern Victoria,VIC,0.018
+3687,Benambra,Northern Victoria,VIC,1.0
+3688,Benambra,Northern Victoria,VIC,1.0
+3690,Benambra,Northern Victoria,VIC,1.0
+3691,Benambra,Northern Victoria,VIC,0.942
+3691,Ovens Valley,Northern Victoria,VIC,0.058
+3695,Benambra,Northern Victoria,VIC,1.0
+3697,Ovens Valley,Northern Victoria,VIC,1.0
+3698,Ovens Valley,Northern Victoria,VIC,1.0
+3699,Ovens Valley,Northern Victoria,VIC,1.0
+3700,Benambra,Northern Victoria,VIC,1.0
+3701,Benambra,Northern Victoria,VIC,1.0
+3704,Benambra,Northern Victoria,VIC,1.0
+3705,Benambra,Northern Victoria,VIC,1.0
+3707,Benambra,Northern Victoria,VIC,1.0
+3708,Benambra,Northern Victoria,VIC,1.0
+3709,Benambra,Northern Victoria,VIC,1.0
+3711,Eildon,Northern Victoria,VIC,1.0
+3712,Eildon,Northern Victoria,VIC,1.0
+3713,Eildon,Northern Victoria,VIC,1.0
+3714,Eildon,Northern Victoria,VIC,1.0
+3715,Eildon,Northern Victoria,VIC,1.0
+3717,Eildon,Northern Victoria,VIC,1.0
+3718,Eildon,Northern Victoria,VIC,1.0
+3719,Eildon,Northern Victoria,VIC,1.0
+3720,Eildon,Northern Victoria,VIC,1.0
+3722,Eildon,Northern Victoria,VIC,1.0
+3723,Eildon,Northern Victoria,VIC,0.983
+3723,Ovens Valley,Northern Victoria,VIC,0.014
+3725,Euroa,Northern Victoria,VIC,0.932
+3725,Shepparton,Northern Victoria,VIC,0.068
+3726,Euroa,Northern Victoria,VIC,1.0
+3727,Ovens Valley,Northern Victoria,VIC,1.0
+3728,Ovens Valley,Northern Victoria,VIC,1.0
+3730,Ovens Valley,Northern Victoria,VIC,1.0
+3732,Ovens Valley,Northern Victoria,VIC,1.0
+3733,Ovens Valley,Northern Victoria,VIC,1.0
+3735,Ovens Valley,Northern Victoria,VIC,1.0
+3737,Ovens Valley,Northern Victoria,VIC,1.0
+3738,Ovens Valley,Northern Victoria,VIC,1.0
+3739,Ovens Valley,Northern Victoria,VIC,1.0
+3740,Ovens Valley,Northern Victoria,VIC,1.0
+3741,Ovens Valley,Northern Victoria,VIC,1.0
+3744,Ovens Valley,Northern Victoria,VIC,1.0
+3746,Ovens Valley,Northern Victoria,VIC,1.0
+3747,Benambra,Northern Victoria,VIC,0.986
+3747,Ovens Valley,Northern Victoria,VIC,0.014
+3749,Benambra,Northern Victoria,VIC,1.0
+3750,Thomastown,Northern Metropolitan,VIC,0.763
+3750,Mill Park,North-Eastern Metropolitan,VIC,0.236
+3751,Yan Yean,Northern Victoria,VIC,1.0
+3752,Mill Park,North-Eastern Metropolitan,VIC,0.883
+3752,Yan Yean,Northern Victoria,VIC,0.117
+3753,Kalkallo,Northern Metropolitan,VIC,0.915
+3753,Yan Yean,Northern Victoria,VIC,0.085
+3754,Yan Yean,Northern Victoria,VIC,1.0
+3755,Yan Yean,Northern Victoria,VIC,1.0
+3756,Kalkallo,Northern Metropolitan,VIC,0.771
+3756,Yan Yean,Northern Victoria,VIC,0.197
+3756,Macedon,Northern Victoria,VIC,0.032
+3757,Yan Yean,Northern Victoria,VIC,0.786
+3757,Eildon,Northern Victoria,VIC,0.214
+3758,Yan Yean,Northern Victoria,VIC,0.813
+3758,Euroa,Northern Victoria,VIC,0.187
+3759,Eildon,Northern Victoria,VIC,1.0
+3760,Eildon,Northern Victoria,VIC,1.0
+3761,Eildon,Northern Victoria,VIC,1.0
+3762,Euroa,Northern Victoria,VIC,0.966
+3762,Macedon,Northern Victoria,VIC,0.034
+3763,Eildon,Northern Victoria,VIC,1.0
+3764,Euroa,Northern Victoria,VIC,1.0
+3765,Evelyn,Eastern Victoria,VIC,0.901
+3765,Monbulk,Eastern Victoria,VIC,0.099
+3766,Monbulk,Eastern Victoria,VIC,0.953
+3766,Evelyn,Eastern Victoria,VIC,0.047
+3767,Monbulk,Eastern Victoria,VIC,1.0
+3770,Evelyn,Eastern Victoria,VIC,1.0
+3775,Eildon,Northern Victoria,VIC,1.0
+3777,Eildon,Northern Victoria,VIC,1.0
+3778,Eildon,Northern Victoria,VIC,1.0
+3779,Eildon,Northern Victoria,VIC,1.0
+3781,Monbulk,Eastern Victoria,VIC,1.0
+3782,Monbulk,Eastern Victoria,VIC,1.0
+3783,Monbulk,Eastern Victoria,VIC,0.993
+3785,Monbulk,Eastern Victoria,VIC,1.0
+3786,Monbulk,Eastern Victoria,VIC,1.0
+3787,Monbulk,Eastern Victoria,VIC,1.0
+3788,Monbulk,Eastern Victoria,VIC,1.0
+3789,Monbulk,Eastern Victoria,VIC,1.0
+3791,Monbulk,Eastern Victoria,VIC,1.0
+3792,Monbulk,Eastern Victoria,VIC,1.0
+3793,Monbulk,Eastern Victoria,VIC,1.0
+3795,Monbulk,Eastern Victoria,VIC,0.801
+3795,Evelyn,Eastern Victoria,VIC,0.199
+3796,Evelyn,Eastern Victoria,VIC,1.0
+3797,Eildon,Northern Victoria,VIC,1.0
+3799,Eildon,Northern Victoria,VIC,1.0
+3802,Narre Warren North,South-Eastern Metropolitan,VIC,1.0
+3803,Narre Warren North,South-Eastern Metropolitan,VIC,1.0
+3804,Narre Warren North,South-Eastern Metropolitan,VIC,0.948
+3804,Monbulk,Eastern Victoria,VIC,0.052
+3805,Narre Warren South,South-Eastern Metropolitan,VIC,0.528
+3805,Narre Warren North,South-Eastern Metropolitan,VIC,0.472
+3806,Berwick,South-Eastern Metropolitan,VIC,0.896
+3806,Narre Warren North,South-Eastern Metropolitan,VIC,0.104
+3807,Berwick,South-Eastern Metropolitan,VIC,1.0
+3808,Berwick,South-Eastern Metropolitan,VIC,0.784
+3808,Pakenham,Eastern Victoria,VIC,0.216
+3809,Pakenham,Eastern Victoria,VIC,1.0
+3810,Pakenham,Eastern Victoria,VIC,1.0
+3812,Narracan,Eastern Victoria,VIC,0.895
+3812,Pakenham,Eastern Victoria,VIC,0.07
+3812,Monbulk,Eastern Victoria,VIC,0.035
+3813,Narracan,Eastern Victoria,VIC,1.0
+3814,Narracan,Eastern Victoria,VIC,1.0
+3815,Narracan,Eastern Victoria,VIC,1.0
+3816,Narracan,Eastern Victoria,VIC,1.0
+3818,Narracan,Eastern Victoria,VIC,1.0
+3820,Narracan,Eastern Victoria,VIC,1.0
+3821,Narracan,Eastern Victoria,VIC,1.0
+3822,Narracan,Eastern Victoria,VIC,1.0
+3823,Narracan,Eastern Victoria,VIC,1.0
+3824,Narracan,Eastern Victoria,VIC,1.0
+3825,Morwell,Eastern Victoria,VIC,0.9
+3825,Narracan,Eastern Victoria,VIC,0.1
+3831,Narracan,Eastern Victoria,VIC,1.0
+3832,Narracan,Eastern Victoria,VIC,1.0
+3833,Narracan,Eastern Victoria,VIC,1.0
+3835,Narracan,Eastern Victoria,VIC,1.0
+3840,Morwell,Eastern Victoria,VIC,0.963
+3840,Gippsland South,Eastern Victoria,VIC,0.037
+3842,Morwell,Eastern Victoria,VIC,1.0
+3844,Morwell,Eastern Victoria,VIC,0.987
+3844,Gippsland South,Eastern Victoria,VIC,0.013
+3847,Gippsland South,Eastern Victoria,VIC,1.0
+3850,Gippsland South,Eastern Victoria,VIC,1.0
+3851,Gippsland South,Eastern Victoria,VIC,0.884
+3851,Gippsland East,Eastern Victoria,VIC,0.116
+3852,Gippsland South,Eastern Victoria,VIC,1.0
+3854,Morwell,Eastern Victoria,VIC,0.837
+3854,Gippsland South,Eastern Victoria,VIC,0.163
+3856,Gippsland South,Eastern Victoria,VIC,1.0
+3857,Gippsland South,Eastern Victoria,VIC,0.98
+3857,Gippsland East,Eastern Victoria,VIC,0.02
+3858,Gippsland East,Eastern Victoria,VIC,0.8
+3858,Gippsland South,Eastern Victoria,VIC,0.2
+3859,Gippsland East,Eastern Victoria,VIC,1.0
+3860,Gippsland East,Eastern Victoria,VIC,1.0
+3862,Gippsland East,Eastern Victoria,VIC,1.0
+3864,Gippsland East,Eastern Victoria,VIC,1.0
+3865,Gippsland East,Eastern Victoria,VIC,1.0
+3869,Gippsland South,Eastern Victoria,VIC,1.0
+3870,Gippsland South,Eastern Victoria,VIC,1.0
+3871,Gippsland South,Eastern Victoria,VIC,0.976
+3871,Narracan,Eastern Victoria,VIC,0.024
+3873,Gippsland South,Eastern Victoria,VIC,1.0
+3874,Gippsland South,Eastern Victoria,VIC,1.0
+3875,Gippsland East,Eastern Victoria,VIC,1.0
+3878,Gippsland East,Eastern Victoria,VIC,1.0
+3880,Gippsland East,Eastern Victoria,VIC,1.0
+3882,Gippsland East,Eastern Victoria,VIC,1.0
+3885,Gippsland East,Eastern Victoria,VIC,1.0
+3886,Gippsland East,Eastern Victoria,VIC,1.0
+3887,Gippsland East,Eastern Victoria,VIC,1.0
+3888,Gippsland East,Eastern Victoria,VIC,1.0
+3889,Gippsland East,Eastern Victoria,VIC,1.0
+3890,Gippsland East,Eastern Victoria,VIC,1.0
+3891,Gippsland East,Eastern Victoria,VIC,1.0
+3892,Gippsland East,Eastern Victoria,VIC,1.0
+3893,Gippsland East,Eastern Victoria,VIC,1.0
+3895,Gippsland East,Eastern Victoria,VIC,1.0
+3896,Gippsland East,Eastern Victoria,VIC,1.0
+3898,Gippsland East,Eastern Victoria,VIC,0.812
+3898,Ovens Valley,Northern Victoria,VIC,0.188
+3900,Gippsland East,Eastern Victoria,VIC,1.0
+3902,Gippsland East,Eastern Victoria,VIC,1.0
+3903,Gippsland East,Eastern Victoria,VIC,1.0
+3904,Gippsland East,Eastern Victoria,VIC,1.0
+3909,Gippsland East,Eastern Victoria,VIC,1.0
+3910,Hastings,Eastern Victoria,VIC,1.0
+3911,Hastings,Eastern Victoria,VIC,0.986
+3911,Mornington,Eastern Victoria,VIC,0.014
+3912,Hastings,Eastern Victoria,VIC,0.762
+3912,Bass,Eastern Victoria,VIC,0.238
+3913,Hastings,Eastern Victoria,VIC,1.0
+3915,Hastings,Eastern Victoria,VIC,0.967
+3915,Mornington,Eastern Victoria,VIC,0.033
+3916,Nepean,Eastern Victoria,VIC,1.0
+3918,Hastings,Eastern Victoria,VIC,1.0
+3919,Hastings,Eastern Victoria,VIC,1.0
+3920,Hastings,Eastern Victoria,VIC,1.0
+3921,Hastings,Eastern Victoria,VIC,1.0
+3922,Bass,Eastern Victoria,VIC,1.0
+3923,Bass,Eastern Victoria,VIC,1.0
+3925,Bass,Eastern Victoria,VIC,1.0
+3926,Hastings,Eastern Victoria,VIC,0.877
+3926,Nepean,Eastern Victoria,VIC,0.123
+3927,Hastings,Eastern Victoria,VIC,1.0
+3928,Nepean,Eastern Victoria,VIC,1.0
+3929,Nepean,Eastern Victoria,VIC,1.0
+3930,Mornington,Eastern Victoria,VIC,1.0
+3931,Mornington,Eastern Victoria,VIC,1.0
+3933,Mornington,Eastern Victoria,VIC,0.902
+3933,Hastings,Eastern Victoria,VIC,0.098
+3934,Mornington,Eastern Victoria,VIC,0.98
+3934,Nepean,Eastern Victoria,VIC,0.02
+3936,Nepean,Eastern Victoria,VIC,1.0
+3937,Nepean,Eastern Victoria,VIC,1.0
+3938,Nepean,Eastern Victoria,VIC,1.0
+3939,Nepean,Eastern Victoria,VIC,1.0
+3940,Nepean,Eastern Victoria,VIC,1.0
+3941,Nepean,Eastern Victoria,VIC,1.0
+3942,Nepean,Eastern Victoria,VIC,1.0
+3943,Nepean,Eastern Victoria,VIC,1.0
+3944,Nepean,Eastern Victoria,VIC,1.0
+3945,Gippsland South,Eastern Victoria,VIC,0.594
+3945,Bass,Eastern Victoria,VIC,0.406
+3946,Gippsland South,Eastern Victoria,VIC,1.0
+3950,Gippsland South,Eastern Victoria,VIC,0.997
+3951,Gippsland South,Eastern Victoria,VIC,0.941
+3951,Bass,Eastern Victoria,VIC,0.059
+3953,Gippsland South,Eastern Victoria,VIC,0.999
+3954,Gippsland South,Eastern Victoria,VIC,1.0
+3956,Gippsland South,Eastern Victoria,VIC,1.0
+3957,Gippsland South,Eastern Victoria,VIC,1.0
+3958,Gippsland South,Eastern Victoria,VIC,1.0
+3959,Gippsland South,Eastern Victoria,VIC,1.0
+3960,Gippsland South,Eastern Victoria,VIC,1.0
+3962,Gippsland South,Eastern Victoria,VIC,1.0
+3964,Gippsland South,Eastern Victoria,VIC,1.0
+3965,Gippsland South,Eastern Victoria,VIC,1.0
+3966,Gippsland South,Eastern Victoria,VIC,1.0
+3967,Gippsland South,Eastern Victoria,VIC,1.0
+3971,Gippsland South,Eastern Victoria,VIC,1.0
+3975,Narre Warren South,South-Eastern Metropolitan,VIC,0.506
+3975,Carrum,South-Eastern Metropolitan,VIC,0.494
+3976,Narre Warren South,South-Eastern Metropolitan,VIC,1.0
+3977,Cranbourne,South-Eastern Metropolitan,VIC,0.65
+3977,Narre Warren South,South-Eastern Metropolitan,VIC,0.211
+3977,Carrum,South-Eastern Metropolitan,VIC,0.114
+3977,Bass,Eastern Victoria,VIC,0.026
+3978,Berwick,South-Eastern Metropolitan,VIC,0.586
+3978,Cranbourne,South-Eastern Metropolitan,VIC,0.258
+3978,Bass,Eastern Victoria,VIC,0.153
+3979,Bass,Eastern Victoria,VIC,1.0
+3980,Bass,Eastern Victoria,VIC,1.0
+3981,Bass,Eastern Victoria,VIC,0.976
+3981,Narracan,Eastern Victoria,VIC,0.024
+3984,Bass,Eastern Victoria,VIC,0.998
+3987,Gippsland South,Eastern Victoria,VIC,0.961
+3987,Bass,Eastern Victoria,VIC,0.035
+3988,Gippsland South,Eastern Victoria,VIC,0.882
+3988,Narracan,Eastern Victoria,VIC,0.118
+3990,Bass,Eastern Victoria,VIC,1.0
+3991,Bass,Eastern Victoria,VIC,1.0
+3992,Bass,Eastern Victoria,VIC,1.0
+3995,Bass,Eastern Victoria,VIC,1.0
+3996,Bass,Eastern Victoria,VIC,0.979
+3996,Gippsland South,Eastern Victoria,VIC,0.021

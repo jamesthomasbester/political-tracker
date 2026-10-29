@@ -212,6 +212,69 @@ CREATE TABLE IF NOT EXISTS party_receipts (
 CREATE INDEX IF NOT EXISTS party_receipts_party ON party_receipts(party, financial_year);
 
 -- Which party branch a member belongs to, derived from candidate returns.
+-- State elections (Victoria first), loaded from data/vic/ by scripts/ingest-vic.ts.
+CREATE TABLE IF NOT EXISTS state_elections (
+  id           TEXT PRIMARY KEY,          -- 'vic-2026'
+  jurisdiction TEXT NOT NULL,             -- 'vic'
+  name         TEXT NOT NULL,
+  house        TEXT NOT NULL,
+  date         TEXT NOT NULL,
+  info         TEXT NOT NULL              -- JSON: key dates and sources
+);
+
+CREATE TABLE IF NOT EXISTS state_districts (
+  jurisdiction TEXT NOT NULL,
+  district     TEXT NOT NULL,
+  region       TEXT,                      -- upper-house region
+  PRIMARY KEY (jurisdiction, district)
+);
+
+-- Most recent contest per district (general election, or a later by-election).
+CREATE TABLE IF NOT EXISTS state_contests (
+  jurisdiction TEXT NOT NULL,
+  district     TEXT NOT NULL,
+  contest      TEXT NOT NULL,             -- '2022 state election', '2025 Prahran by-election'
+  date         TEXT NOT NULL,
+  source_url   TEXT NOT NULL,
+  tcp_source   TEXT,
+  results      TEXT NOT NULL,             -- JSON: first_preferences, after_preferences, two_candidate_preferred
+  PRIMARY KEY (jurisdiction, district, contest)
+);
+
+CREATE TABLE IF NOT EXISTS state_members (
+  jurisdiction TEXT NOT NULL,
+  district     TEXT NOT NULL,
+  name         TEXT,                      -- null when vacant
+  party        TEXT,
+  note         TEXT,
+  source_url   TEXT NOT NULL,
+  as_of        TEXT NOT NULL,
+  PRIMARY KEY (jurisdiction, district)
+);
+
+CREATE TABLE IF NOT EXISTS state_candidates (
+  election_id  TEXT NOT NULL REFERENCES state_elections(id),
+  district     TEXT NOT NULL,
+  name         TEXT NOT NULL,
+  party        TEXT NOT NULL,
+  status       TEXT NOT NULL,             -- 'announced' | 'nominated'
+  website      TEXT,
+  bio          TEXT,
+  sources      TEXT NOT NULL,             -- JSON array of {label, url}
+  reviewed     INTEGER NOT NULL,
+  listed_by    TEXT NOT NULL,             -- JSON {label, url, accessed}
+  no_longer_listed INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (election_id, district, name)
+);
+
+CREATE TABLE IF NOT EXISTS state_postcodes (
+  jurisdiction TEXT NOT NULL,
+  postcode     TEXT NOT NULL,
+  district     TEXT NOT NULL,
+  share        REAL NOT NULL,
+  PRIMARY KEY (jurisdiction, postcode, district)
+);
+
 CREATE TABLE IF NOT EXISTS person_party_branch (
   person_id INTEGER PRIMARY KEY REFERENCES people(id),
   branch    TEXT NOT NULL

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { listSenators, lookupPostcode, type Person } from "@/lib/queries";
 import { PartyBadge, partyColor } from "./viz";
+import { listStateElections, statePostcodeDistricts } from "@/lib/state";
+import { slugify } from "@/lib/format";
 
 const AEC_FINDER = "https://electorate.aec.gov.au/";
 
@@ -63,6 +65,8 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
           ))}
         </ul>
       </section>
+
+      <StateElections postcode={postcode} />
 
       {states.map((state) => (
         <Senators key={state} state={state} />
@@ -130,5 +134,40 @@ function Senators({ state }: { state: string }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+/** Upcoming state elections covering this postcode, with its district(s). */
+function StateElections({ postcode }: { postcode: string }) {
+  const today = new Date().toISOString().slice(0, 10);
+  const items = listStateElections()
+    .filter((e) => e.date >= today)
+    .map((e) => ({ e, districts: statePostcodeDistricts(e.jurisdiction, postcode) }))
+    .filter((x) => x.districts.length > 0);
+  if (items.length === 0) return null;
+  return (
+    <>
+      {items.map(({ e, districts }) => (
+        <section key={e.id} className="card border-l-4 p-5" style={{ borderLeftColor: "var(--accent)" }}>
+          <p className="text-xs font-semibold tracking-wider text-ink-2 uppercase">
+            Upcoming · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long" })}
+          </p>
+          <h2 className="mt-1 text-xl font-semibold">{e.name}</h2>
+          <p className="mt-1 text-sm text-ink-2">
+            {districts.length === 1 ? "Your state district:" : `Postcode ${postcode} is split across ${districts.length} state districts:`}
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {districts.map((d) => (
+              <li key={d.district}>
+                <Link href={`/elections/${e.id}/${slugify(d.district)}`} className="inline-block rounded-md border border-accent bg-accent-soft px-3 py-1.5 font-medium">
+                  {d.district}
+                  {districts.length > 1 && <span className="font-normal text-ink-2"> · {Math.round(d.share * 100)}%</span>} · candidates →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
   );
 }

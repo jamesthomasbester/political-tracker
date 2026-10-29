@@ -1,0 +1,537 @@
+{
+ "as_of": "2026-10-15",
+ "source": "Parliament of Victoria, Legislative Assembly Hansard (corrected edition), members list",
+ "source_url": "https://www.parliament.vic.gov.au/4a08d5/globalassets/hansard-daily-pdfs/hansard-2145855009-36201/hansard-2145855009-36201.pdf",
+ "members": [
+  {
+   "district": "Albert Park",
+   "name": "Nina Taylor",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Ashwood",
+   "name": "Matt Fregon",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Bass",
+   "name": "Jordan Crugnale",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Bayswater",
+   "name": "Jackson Taylor",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Bellarine",
+   "name": "Alison Marchant",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Benambra",
+   "name": "Bill Tilley",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Bendigo East",
+   "name": "Jacinta Allan",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Bendigo West",
+   "name": "Maree Edwards",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Bentleigh",
+   "name": "Nick Staikos",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Berwick",
+   "name": "Brad Battin",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Box Hill",
+   "name": "Paul Hamer",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Brighton",
+   "name": "James Newbury",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Broadmeadows",
+   "name": "Kathleen Matthews-Ward",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Bulleen",
+   "name": "Matthew Guy",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Bundoora",
+   "name": "Colin Brooks",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Carrum",
+   "name": "Sonya Kilkenny",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Caulfield",
+   "name": "David Southwick",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Clarinda",
+   "name": "Meng Heang Tak",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Cranbourne",
+   "name": "Pauline Richards",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Croydon",
+   "name": "David Hodgett",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Dandenong",
+   "name": "Gabrielle Williams",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Eildon",
+   "name": "Cindy McLeish",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Eltham",
+   "name": "Vicki Ward",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Essendon",
+   "name": "Danny Pearson",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Eureka",
+   "name": "Michaela Settle",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Euroa",
+   "name": "Annabelle Cleeland",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Evelyn",
+   "name": "Bridget Vallence",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Footscray",
+   "name": "Katie Hall",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Frankston",
+   "name": "Paul Edbrooke",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Geelong",
+   "name": "Christine Couzens",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Gippsland East",
+   "name": "Tim Bull",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Gippsland South",
+   "name": "Danny O’Brien",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Glen Waverley",
+   "name": "John Mullahy",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Greenvale",
+   "name": "Iwan Walters",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Hastings",
+   "name": "Paul Mercurio",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Hawthorn",
+   "name": "John Pesutto",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Ivanhoe",
+   "name": "Anthony Carbines",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Kalkallo",
+   "name": "Ros Spence",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Kew",
+   "name": "Jess Wilson",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Kororoit",
+   "name": "Luba Grigorovitch",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Lara",
+   "name": "Ella George",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Laverton",
+   "name": "Sarah Connolly",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Lowan",
+   "name": "Emma Kealy",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Macedon",
+   "name": "Mary-Anne Thomas",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Malvern",
+   "name": "Michael O’Brien",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Melbourne",
+   "name": "Ellen Sandell",
+   "party": "Australian Greens",
+   "note": null
+  },
+  {
+   "district": "Melton",
+   "name": "Steve McGhie",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Mildura",
+   "name": "Jade Benham",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Mill Park",
+   "name": "Liliana D’Ambrosio",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Monbulk",
+   "name": "Daniela De Martino",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Mordialloc",
+   "name": "Tim Richardson",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Mornington",
+   "name": "Chris Crewther",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Morwell",
+   "name": "Martin Cameron",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Mulgrave",
+   "name": "Eden Foster",
+   "party": "Australian Labor Party",
+   "note": "Elected at the 2023 Mulgrave by-election"
+  },
+  {
+   "district": "Murray Plains",
+   "name": "Peter Walsh",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Narracan",
+   "name": "Wayne Farnham",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Narre Warren North",
+   "name": "Belinda Wilson",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Narre Warren South",
+   "name": "Gary Maas",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Nepean",
+   "name": "Anthony Marsh",
+   "party": "Liberal",
+   "note": "Elected at the 2026 Nepean by-election"
+  },
+  {
+   "district": "Niddrie",
+   "name": "Ben Carroll",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Northcote",
+   "name": "Kat Theophanous",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Oakleigh",
+   "name": "Steve Dimopoulos",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Ovens Valley",
+   "name": "Tim McCurdy",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "Pakenham",
+   "name": "Emma Vulin",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Pascoe Vale",
+   "name": "Anthony Cianflone",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Point Cook",
+   "name": "Mathew Hilakari",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Polwarth",
+   "name": "Richard Riordan",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Prahran",
+   "name": "Rachel Westaway",
+   "party": "Liberal",
+   "note": "Elected at the 2025 Prahran by-election"
+  },
+  {
+   "district": "Preston",
+   "name": "Nathan Lambert",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Richmond",
+   "name": "Gabrielle de Vietri",
+   "party": "Australian Greens",
+   "note": null
+  },
+  {
+   "district": "Ringwood",
+   "name": "Will Fowles",
+   "party": "Independent",
+   "note": "Labor until 5 August 2023"
+  },
+  {
+   "district": "Ripon",
+   "name": "Martha Haylett",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Rowville",
+   "name": "Kim Wells",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Sandringham",
+   "name": "Brad Rowswell",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "Shepparton",
+   "name": "Kim O’Keeffe",
+   "party": "The Nationals",
+   "note": null
+  },
+  {
+   "district": "South Barwon",
+   "name": "Darren Cheeseman",
+   "party": "Independent",
+   "note": "Labor until 29 April 2024"
+  },
+  {
+   "district": "South-West Coast",
+   "name": "Roma Britnell",
+   "party": "Liberal",
+   "note": null
+  },
+  {
+   "district": "St Albans",
+   "name": "Natalie Suleyman",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Sunbury",
+   "name": "Josh Bull",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Sydenham",
+   "name": "Natalie Hutchins",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Tarneit",
+   "name": "Dylan Wight",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Thomastown",
+   "name": "Bronwyn Halfpenny",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Warrandyte",
+   "name": "Nicole Werner",
+   "party": "Liberal",
+   "note": "Elected at the 2023 Warrandyte by-election"
+  },
+  {
+   "district": "Wendouree",
+   "name": "Juliana Addison",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Werribee",
+   "name": "John Lister",
+   "party": "Australian Labor Party",
+   "note": "Elected at the 2025 Werribee by-election"
+  },
+  {
+   "district": "Williamstown",
+   "name": "Melissa Horne",
+   "party": "Australian Labor Party",
+   "note": null
+  },
+  {
+   "district": "Yan Yean",
+   "name": "Lauren Kathage",
+   "party": "Australian Labor Party",
+   "note": null
+  }
+ ],
+ "vacancies": [
+  {
+   "district": "Brunswick",
+   "since": "2026-09-19",
+   "note": "Tim Read (Australian Greens) died in office on 19 September 2026. The seat stays vacant until the election.",
+   "source_url": "https://www.parliament.vic.gov.au/members/tim-read/"
+  }
+ ]
+}

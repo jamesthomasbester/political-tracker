@@ -1,0 +1,16 @@
+{
+  "id": "vic-2026",
+  "jurisdiction": "vic",
+  "name": "2026 Victorian state election",
+  "house": "Legislative Assembly",
+  "date": "2026-11-28",
+  "official_candidates_source": "https://www.vec.vic.gov.au/voting/2026-state-election",
+  "key_dates": [
+    { "date": "2026-11-03", "label": "Electoral roll closes", "detail": "8 pm. Check or update your enrolment before then." },
+    { "date": "2026-11-04", "label": "Nominations open", "detail": "9 am" },
+    { "date": "2026-11-09", "label": "Nominations close", "detail": "12 noon. The VEC's official candidate list follows." },
+    { "date": "2026-11-18", "end": "2026-11-27", "label": "Early voting", "detail": "Wednesday 18 to Friday 27 November" },
+    { "date": "2026-11-28", "label": "Election day", "detail": "Saturday 28 November" }
+  ],
+  "key_dates_source": "https://www.vec.vic.gov.au/voting/2026-state-election"
+}

@@ -84,6 +84,26 @@ export default function AboutPage() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-ink">State elections</h2>
+        <p>
+          Victorian results come from the{" "}
+          <a className="link" href="https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results">
+            Victorian Electoral Commission
+          </a>
+          , including by-elections since 2022. Where a winner passed 50% before every preference was counted, final-two
+          figures come from the VEC&apos;s indicative full distributions. Sitting members come from the Parliament of
+          Victoria&apos;s Hansard. Announced candidates are tracked by the{" "}
+          <a className="link" href="https://www.tallyroom.com.au/vic2026">Tally Room</a> until the VEC&apos;s official
+          list is published.
+        </p>
+        <p>
+          Candidate profiles are written by this site from the sources listed under each one, mostly candidates&apos;
+          own pages and official council and parliamentary records. Profiles marked &ldquo;draft&rdquo; haven&apos;t been
+          checked by a person yet. Please tell us about any errors.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="text-xl font-semibold text-ink">What a policy agreement score means</h2>
         <p>
           A policy is a set of divisions (recorded votes) on one issue, each marked with the vote a supporter of the

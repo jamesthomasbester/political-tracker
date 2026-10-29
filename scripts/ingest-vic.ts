@@ -1,0 +1,100 @@
+/**
+ * Loads the Victorian state election data committed under data/vic/ into SQLite.
+ * No network access: refresh the files with the scripts in scripts/vic/.
+ *
+ *   npm run ingest:vic
+ */
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+import type Database from "better-sqlite3";
+import { openWritableDb, setMeta } from "../src/lib/db";
+import { csvRecords } from "../src/lib/csv";
+
+const DIR = "data/vic";
+const J = "vic";
+const read = (f: string) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8"));
+
+export function ingestVic(db: Database.Database) {
+  const election = read("election.json");
+  const results = read("results.json") as {
+    district: string;
+    contest: string;
+    date: string;
+    source_url: string;
+    two_candidate_source?: string;
+    first_preferences: unknown[];
+    after_preferences: unknown[];
+    two_candidate_preferred: unknown[];
+  }[];
+  const members = read("members.json");
+  const candidates = read("candidates.json") as {
+    district: string;
+    name: string;
+    party: string;
+    status: string;
+    website: string | null;
+    bio: string | null;
+    sources: unknown[];
+    reviewed: boolean;
+    listed_by: unknown;
+    no_longer_listed?: boolean;
+  }[];
+  const postcodes = csvRecords(fs.readFileSync("data/postcodes-vic.csv", "utf8"));
+
+  db.transaction(() => {
+    for (const t of ["state_candidates", "state_members", "state_contests", "state_districts", "state_postcodes"]) {
+      db.prepare(`DELETE FROM ${t} WHERE ${t === "state_candidates" ? "election_id = ?" : "jurisdiction = ?"}`).run(
+        t === "state_candidates" ? election.id : J,
+      );
+    }
+    db.prepare("INSERT OR REPLACE INTO state_elections (id, jurisdiction, name, house, date, info) VALUES (?, ?, ?, ?, ?, ?)").run(
+      election.id,
+      election.jurisdiction,
+      election.name,
+      election.house,
+      election.date,
+      JSON.stringify({ key_dates: election.key_dates, key_dates_source: election.key_dates_source, official_candidates_source: election.official_candidates_source }),
+    );
+
+    const regions = new Map<string, string>();
+    const insertPostcode = db.prepare("INSERT INTO state_postcodes (jurisdiction, postcode, district, share) VALUES (?, ?, ?, ?)");
+    for (const p of postcodes) {
+      regions.set(p.district, p.region);
+      insertPostcode.run(J, p.postcode, p.district, Number(p.share));
+    }
+
+    const insertDistrict = db.prepare("INSERT INTO state_districts (jurisdiction, district, region) VALUES (?, ?, ?)");
+    for (const d of new Set(results.map((r) => r.district))) insertDistrict.run(J, d, regions.get(d) ?? null);
+
+    const insertContest = db.prepare(
+      "INSERT INTO state_contests (jurisdiction, district, contest, date, source_url, tcp_source, results) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    );
+    for (const r of results) {
+      insertContest.run(J, r.district, r.contest, r.date, r.source_url, r.two_candidate_source ?? null, JSON.stringify({
+        first_preferences: r.first_preferences,
+        after_preferences: r.after_preferences,
+        two_candidate_preferred: r.two_candidate_preferred,
+      }));
+    }
+
+    const insertMember = db.prepare(
+      "INSERT INTO state_members (jurisdiction, district, name, party, note, source_url, as_of) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    );
+    for (const m of members.members) insertMember.run(J, m.district, m.name, m.party, m.note, members.source_url, members.as_of);
+    for (const v of members.vacancies) insertMember.run(J, v.district, null, null, v.note, v.source_url, v.since);
+
+    const insertCandidate = db.prepare(`
+      INSERT INTO state_candidates (election_id, district, name, party, status, website, bio, sources, reviewed, listed_by, no_longer_listed)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    for (const c of candidates) {
+      insertCandidate.run(election.id, c.district, c.name, c.party, c.status, c.website, c.bio, JSON.stringify(c.sources), c.reviewed ? 1 : 0, JSON.stringify(c.listed_by), c.no_longer_listed ? 1 : 0);
+    }
+  })();
+
+  setMeta(db, "vic_updated_at", new Date().toISOString());
+  console.log(`Victoria: ${results.length} contests, ${members.members.length} members, ${candidates.length} candidates, ${postcodes.length} postcode rows`);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  ingestVic(openWritableDb());
+}

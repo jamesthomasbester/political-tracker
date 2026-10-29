@@ -4,6 +4,7 @@ import { formatDate, party } from "@/lib/format";
 import { DataTable, PartyBadge, partyColor } from "@/components/viz";
 import { marginLabel } from "@/components/ElectionResult";
 import { BarList, Card, Eyebrow, StatStrip } from "@/components/ui";
+import { listStateElections, stateCandidates } from "@/lib/state";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,19 @@ export default function ElectionsPage() {
           on the <Link href="/" className="link">home page</Link>.
         </p>
       </header>
+
+      {listStateElections()
+        .filter((e) => e.date >= new Date().toISOString().slice(0, 10))
+        .map((e) => (
+          <Link key={e.id} href={`/elections/${e.id}`} className="card block border-l-4 p-6 hover:border-accent" style={{ borderLeftColor: "var(--accent)" }}>
+            <p className="text-xs font-semibold tracking-wider text-ink-2 uppercase">Upcoming</p>
+            <h2 className="mt-1 text-2xl font-semibold">{e.name} →</h2>
+            <p className="mt-1 text-ink-2">
+              {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" })} ·{" "}
+              {stateCandidates(e.id).length} candidates announced so far · results, candidates and profiles for every district
+            </p>
+          </Link>
+        ))}
 
       <section className="card p-5">
         <h2 className="text-xl font-semibold">{upcoming ? upcoming.name : "Next federal election"}</h2>

@@ -13,6 +13,7 @@
     "ingest:interests": "tsx scripts/ingest-interests.ts",
     "ingest:elections": "tsx scripts/ingest-elections.ts",
     "ingest:donations": "tsx scripts/ingest-donations.ts",
+    "ingest:vic": "tsx scripts/ingest-vic.ts",
     "build:postcodes": "uv run scripts/build_postcodes.py"
   },
   "dependencies": {
