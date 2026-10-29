@@ -28,7 +28,7 @@ Ingest options:
 
 | Page | What it shows |
 | --- | --- |
-| `/` | Find your member and senators by postcode, or members by name or electorate; each chamber's composition by party |
+| `/` | Find your member and senators by suburb or postcode, or members by name or electorate; each chamber's composition by party |
 | `/members/[id]` | Attendance, votes against their party, declared interests, last election result, position on every policy, recent votes |
 | `/members/[id]/donations` | Their own candidate and annual returns, plus their party branch's donors, each shown as a separate recipient |
 | `/members/[id]/interests` | Their full register of interests, plus every change notified since |
@@ -55,10 +55,10 @@ They Vote For You API ──► scripts/ingest.ts ──► data/tracker.db (SQL
   appear next to the party name, never as colour alone. The 7-step agreement scale is diverging
   (red ↔ grey ↔ blue), and both arms have been checked for even lightness steps.
 
-## Postcode lookup
+## Postcode and suburb lookup
 
 `data/postcodes.csv` maps each postcode to the electorates it overlaps, with the share of its residents in
-each. It's committed to the repo, and `npm run ingest` (or `npm run load:postcodes`) loads it into SQLite.
+each; `data/suburbs.csv` does the same for suburbs and localities (ABS SAL 2021). They're committed to the repo, and `npm run ingest` (or `npm run load:postcodes`) loads it into SQLite.
 
 To rebuild it, for example after an electoral redistribution, run `npm run build:postcodes` (needs
 [uv](https://docs.astral.sh/uv/)). The script downloads ABS Mesh Block allocation files for postal areas
@@ -66,6 +66,13 @@ To rebuild it, for example after an electoral redistribution, run `npm run build
 population. To move to new boundaries, change the CED file in `scripts/build_postcodes.py`.
 
 Limitations: ABS postal areas approximate Australia Post postcodes, and PO-box-only postcodes aren't included.
+
+## Electorate maps
+
+Electorate and district pages draw the boundary from `public/boundaries/{federal,vic}/<slug>.json`, simplified
+GeoJSON outlines built from the ABS digital boundary files by `npm run build:boundaries` (needs uv). They're
+committed, so rebuild only after a redistribution. The base map is OpenStreetMap data with free
+[OpenFreeMap](https://openfreemap.org) tiles via MapLibre, so there's no API key.
 Where a postcode is split, the site lists every electorate and links to the AEC electorate finder.
 
 ## Victorian state election 2026

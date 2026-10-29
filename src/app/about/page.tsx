@@ -29,13 +29,19 @@ export default function AboutPage() {
           published by the Parliament of Australia.
         </p>
         <p>
-          Postcode lookups use{" "}
+          Postcode and suburb lookups use{" "}
           <a className="link" href="https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026">
             Australian Bureau of Statistics
           </a>{" "}
-          postal areas and 2025 electoral boundaries, weighted by 2021 Census population (CC BY 4.0). Postal areas
-          approximate Australia Post postcodes, so for a specific address the{" "}
+          postal areas, suburbs and localities, and 2025 electoral boundaries, weighted by 2021 Census population
+          (CC BY 4.0). Postal areas approximate Australia Post postcodes and suburb boundaries can differ slightly
+          from local usage, so for a specific address the{" "}
           <a className="link" href="https://electorate.aec.gov.au/">AEC electorate finder</a> is authoritative.
+        </p>
+        <p>
+          Electorate maps draw the same ABS boundaries over{" "}
+          <a className="link" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data (© OpenStreetMap
+          contributors, ODbL), with map tiles from <a className="link" href="https://openfreemap.org">OpenFreeMap</a>.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

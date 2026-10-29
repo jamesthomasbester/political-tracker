@@ -6,6 +6,7 @@ import { Kicker, PageHeader, RowList, WithAside } from "@/components/ui";
 import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
 import { incumbentStatus } from "@/lib/candidacy";
 import { marginLabel } from "@/components/ElectionResult";
+import { ElectorateMap } from "@/components/ElectorateMap";
 
 export const dynamic = "force-dynamic";
 
@@ -80,38 +81,48 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
 
       <WithAside
         main={
-          <section aria-labelledby="candidates">
-            <div className="border-t border-ink/80 pt-5">
-              <Kicker>Candidates</Kicker>
-              <h2 id="candidates" className="serif mt-1 text-3xl font-semibold sm:text-4xl">
-                Who&apos;s running
-              </h2>
-              <p className="mt-2 max-w-3xl text-ink-2">
-                {candidates.length === 0
-                  ? "No candidates have been announced yet."
-                  : `${candidates.length} candidates have been announced or preselected for ${name}, listed by surname. The VEC draws ballot order and publishes the official list after nominations close at 12 noon on 9 November.`}
-              </p>
-            </div>
-            <div className="mt-2 divide-y divide-rule">
-              {candidates.map((c) => {
-                const k = nameKey(c.name);
-                const prior = lastNames.get(k);
-                const ranBefore = prior
-                  ? `Ran here in ${last!.date.slice(0, 4)}: ${prior.pct.toFixed(1)}%`
-                  : earlierNames.has(k)
-                    ? "Has run here before"
-                    : null;
-                return <CandidateCard key={c.name} c={c} sitting={k === sitting} ranBefore={k === sitting ? null : ranBefore} />;
-              })}
-            </div>
-            {candidates[0] && (
-              <p className="mt-4 border-t border-rule pt-3 text-sm text-ink-2">
-                Candidate list: <a className="link" href={candidates[0].listed_by.url}>{candidates[0].listed_by.label}</a>
-                {candidates[0].listed_by.accessed && `, checked ${formatDate(candidates[0].listed_by.accessed)}`}. Profiles are written by
-                this site from the sources listed with each one.
-              </p>
-            )}
-          </section>
+          <>
+            <section aria-labelledby="candidates">
+              <div className="border-t border-ink/80 pt-5">
+                <Kicker>Candidates</Kicker>
+                <h2 id="candidates" className="serif mt-1 text-3xl font-semibold sm:text-4xl">
+                  Who&apos;s running
+                </h2>
+                <p className="mt-2 max-w-3xl text-ink-2">
+                  {candidates.length === 0
+                    ? "No candidates have been announced yet."
+                    : `${candidates.length} candidates have been announced or preselected for ${name}, listed by surname. The VEC draws ballot order and publishes the official list after nominations close at 12 noon on 9 November.`}
+                </p>
+              </div>
+              <div className="mt-2 divide-y divide-rule">
+                {candidates.map((c) => {
+                  const k = nameKey(c.name);
+                  const prior = lastNames.get(k);
+                  const ranBefore = prior
+                    ? `Ran here in ${last!.date.slice(0, 4)}: ${prior.pct.toFixed(1)}%`
+                    : earlierNames.has(k)
+                      ? "Has run here before"
+                      : null;
+                  return <CandidateCard key={c.name} c={c} sitting={k === sitting} ranBefore={k === sitting ? null : ranBefore} />;
+                })}
+              </div>
+              {candidates[0] && (
+                <p className="mt-4 border-t border-rule pt-3 text-sm text-ink-2">
+                  Candidate list: <a className="link" href={candidates[0].listed_by.url}>{candidates[0].listed_by.label}</a>
+                  {candidates[0].listed_by.accessed && `, checked ${formatDate(candidates[0].listed_by.accessed)}`}. Profiles are written by
+                  this site from the sources listed with each one.
+                </p>
+              )}
+            </section>
+            <section aria-labelledby="map" className="border-t border-ink/80 pt-5">
+              <h2 id="map" className="serif mb-4 text-2xl font-semibold sm:text-3xl">Where {name} is</h2>
+              <ElectorateMap
+                src={`/boundaries/${j}/${slug}.json`}
+                name={name}
+                boundary="District boundary from the 2021 redivision, via the ABS."
+              />
+            </section>
+          </>
         }
         aside={
           <>

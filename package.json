@@ -18,11 +18,13 @@
     "ingest:service": "tsx scripts/ingest-service.ts",
     "ingest:photos": "tsx scripts/ingest-photos.ts",
     "publish-db": "tsx scripts/publish-db.ts",
-    "build:postcodes": "uv run scripts/build_postcodes.py"
+    "build:postcodes": "uv run scripts/build_postcodes.py",
+    "build:boundaries": "uv run scripts/build_boundaries.py"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3",
     "fflate": "^0.8.3",
+    "maplibre-gl": "^6.16.0",
     "next": "^16.4.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

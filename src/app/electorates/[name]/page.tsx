@@ -8,10 +8,11 @@ import {
   latestElection,
   memberForElectorate,
 } from "@/lib/queries";
-import { formatDate, party, partyName, formatMargin } from "@/lib/format";
+import { formatDate, party, partyName, formatMargin, slugify } from "@/lib/format";
 import { Callout, Card, Kicker, PageHeader, StatStrip, WithAside } from "@/components/ui";
 import { CandidateList } from "@/components/CandidateList";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
+import { ElectorateMap } from "@/components/ElectorateMap";
 
 export const dynamic = "force-dynamic";
 
@@ -119,6 +120,13 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
               {nominated.length === 0 && announced.length === 0 && (
                 <p className="mt-4 text-sm text-ink-2">No other candidates have been recorded for {name} yet.</p>
               )}
+            </Card>
+            <Card title={`Where ${name} is`}>
+              <ElectorateMap
+                src={`/boundaries/federal/${slugify(name)}.json`}
+                name={name}
+                boundary="Boundary used at the 2025 federal election, from the ABS."
+              />
             </Card>
             {past && results.length > 0 && <ElectionResultCard title={`${past.name} result`} results={results} electionId={past.id} />}
           </>
