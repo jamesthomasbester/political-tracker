@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui";
 import { CompareChart } from "@/components/CompareChart";
 import topicData from "../../../data/policy-topics.json";
 import { MemberPicker } from "@/components/MemberPicker";
+import { comparePolicyVotes } from "@/lib/compare";
 
 export const dynamic = "force-dynamic";
 
@@ -53,14 +54,10 @@ function Comparison({ a, b }: { a: Person; b: Person }) {
   const bName = `${b.first_name} ${b.last_name}`;
   const topics = topicData.assignments as Record<string, string>;
 
-  // Sample size per policy: each member's counted votes on that policy's divisions.
-  const countVotes = (personId: number) => {
-    const n = new Map<number, number>();
-    for (const v of getPolicyVotes(personId)) if (v.vote !== null) n.set(v.policy_id, (n.get(v.policy_id) ?? 0) + 1);
-    return n;
-  };
-  const aCounts = countVotes(a.id);
-  const bCounts = countVotes(b.id);
+  // Each policy is compared only on divisions both members voted in (src/lib/compare.ts).
+  const sharedPolicy = comparePolicyVotes(getPolicyVotes(a.id), getPolicyVotes(b.id));
+  const comparable = policies.filter((p) => sharedPolicy.has(p.policy_id));
+  const noShared = policies.filter((p) => !sharedPolicy.has(p.policy_id));
 
   return (
     <>
@@ -90,46 +87,59 @@ function Comparison({ a, b }: { a: Person; b: Person }) {
       <section className="border-t border-ink/80 pt-5">
         <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">Policy scores side by side</h2>
         <p className="mt-1 mb-5 text-sm text-ink-2">
-          Each score is They Vote For You&apos;s weighted agreement between a member&apos;s votes and a policy, from 0% (always
-          voted against) to 100% (always voted for). The vote counts show how much evidence each score rests on. {policies.length}{" "}
-          policies have scores for both members.
+          To compare like with like, each policy is compared only on the divisions both members voted in. The chart shows
+          each member&apos;s share of those shared votes that went the way the policy does, with the number of shared
+          divisions. {comparable.length} of the {policies.length} policies both have a record on have at least one shared
+          division
+          {noShared.length > 0 && `; the other ${noShared.length} can't be compared because they never voted in the same division on them`}
+          . They Vote For You&apos;s own all-years scores, which can cover different periods for each member, are in the table
+          below.
         </p>
-        {policies.length ? (
+        {comparable.length ? (
           <CompareChart
             aName={aName}
             bName={bName}
-            rows={policies.map((p) => ({
-              policy_id: p.policy_id,
-              name: p.name,
-              topic: topics[String(p.policy_id)] ?? null,
-              a: p.a!,
-              b: p.b!,
-              aVotes: aCounts.get(p.policy_id) ?? 0,
-              bVotes: bCounts.get(p.policy_id) ?? 0,
-            }))}
+            rows={comparable.map((p) => {
+              const c = sharedPolicy.get(p.policy_id)!;
+              return {
+                policy_id: p.policy_id,
+                name: p.name,
+                topic: topics[String(p.policy_id)] ?? null,
+                a: (c.aInLine / c.shared) * 100,
+                b: (c.bInLine / c.shared) * 100,
+                shared: c.shared,
+                aInLine: c.aInLine,
+                bInLine: c.bInLine,
+              };
+            })}
           />
         ) : (
-          <p className="text-ink-2">No policies have scores for both members.</p>
+          <p className="text-ink-2">
+            Not enough data: these members never voted in the same division on any policy, so their policy records can&apos;t be
+            compared directly.
+          </p>
         )}
         <DataTable summary={`All ${policies.length} shared policies as a table`}>
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-ink-2">
               <tr className="border-b border-line">
                 <th className="py-1.5 pr-4 font-normal">Policy</th>
-                <th className="py-1.5 pr-4 text-right font-normal">{a.last_name} score</th>
-                <th className="py-1.5 pr-4 text-right font-normal">votes</th>
-                <th className="py-1.5 pr-4 text-right font-normal">{b.last_name} score</th>
-                <th className="py-1.5 text-right font-normal">votes</th>
+                <th className="py-1.5 pr-4 text-right font-normal">Shared divisions</th>
+                <th className="py-1.5 pr-4 text-right font-normal">{a.last_name} in line</th>
+                <th className="py-1.5 pr-4 text-right font-normal">{b.last_name} in line</th>
+                <th className="py-1.5 pr-4 text-right font-normal">{a.last_name} TVFY score (all years)</th>
+                <th className="py-1.5 text-right font-normal">{b.last_name} TVFY score (all years)</th>
               </tr>
             </thead>
             <tbody>
               {policies.map((p) => (
                 <tr key={p.policy_id} className="border-b border-line">
                   <td className="py-1.5 pr-4">{capitalise(p.name)}</td>
+                  <td className="py-1.5 pr-4 text-right">{sharedPolicy.get(p.policy_id)?.shared ?? "none"}</td>
+                  <td className="py-1.5 pr-4 text-right">{sharedPolicy.get(p.policy_id)?.aInLine ?? "—"}</td>
+                  <td className="py-1.5 pr-4 text-right">{sharedPolicy.get(p.policy_id)?.bInLine ?? "—"}</td>
                   <td className="py-1.5 pr-4 text-right">{p.a!.toFixed(0)}%</td>
-                  <td className="py-1.5 pr-4 text-right">{aCounts.get(p.policy_id) ?? 0}</td>
-                  <td className="py-1.5 pr-4 text-right">{p.b!.toFixed(0)}%</td>
-                  <td className="py-1.5 text-right">{bCounts.get(p.policy_id) ?? 0}</td>
+                  <td className="py-1.5 text-right">{p.b!.toFixed(0)}%</td>
                 </tr>
               ))}
             </tbody>
@@ -137,7 +147,7 @@ function Comparison({ a, b }: { a: Person; b: Person }) {
         </DataTable>
         {meanGap !== null && (
           <details className="mt-3 text-sm">
-            <summary className="cursor-pointer text-ink-2 hover:text-ink">Average difference in scores</summary>
+            <summary className="cursor-pointer text-ink-2 hover:text-ink">Average difference in They Vote For You scores</summary>
             <p className="mt-2 text-ink-2">
               Across the {policies.length} policies both have scores for, their scores differ by an average of{" "}
               <span className="tabular">{meanGap.toFixed(0)}</span> percentage points. This depends on which policies happen to have

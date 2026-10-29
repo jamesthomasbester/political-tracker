@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPolicy, getPolicyDivisions, getPolicyMembers } from "@/lib/queries";
-import { capitalise, formatDate, houseLabel } from "@/lib/format";
+import { TVFY_CATEGORIES, capitalise, formatDate, houseLabel, positionLabel } from "@/lib/format";
 import { BANDS, BandLegend, DataTable, PartyBadge, StackedBar, bandIndex } from "@/components/viz";
 import { Eyebrow, SegmentedLinks } from "@/components/ui";
 
@@ -22,13 +22,23 @@ export default async function PolicyPage({
   const members = getPolicyMembers(policy.id, house);
   const divisions = getPolicyDivisions(policy.id);
 
-  // Count members in each agreement band, per party.
+  // Count members in each of They Vote For You's categories, per party. Members TVFY
+  // says have "not enough votes" are counted separately, outside the bars.
+  const band = (m: (typeof members)[number]) =>
+    m.category ? (TVFY_CATEGORIES[m.category]?.band ?? null) : bandIndex(m.agreement);
   const byParty = new Map<string, number[]>();
+  const notEnough = new Map<string, number>();
   for (const m of members) {
+    const b = band(m);
+    if (b === null) {
+      notEnough.set(m.party, (notEnough.get(m.party) ?? 0) + 1);
+      continue;
+    }
     const counts = byParty.get(m.party) ?? BANDS.map(() => 0);
-    counts[bandIndex(m.agreement)]++;
+    counts[b]++;
     byParty.set(m.party, counts);
   }
+  for (const p of notEnough.keys()) if (!byParty.has(p)) byParty.set(p, BANDS.map(() => 0));
   const parties = [...byParty.entries()].sort((x, y) => sum(y[1]) - sum(x[1]));
 
   return (
@@ -56,9 +66,10 @@ export default async function PolicyPage({
           />
         </div>
         <p className="mt-2 mb-3 text-sm text-ink-2">
-          Each bar is 100% of a party&apos;s current members in the {houseLabel(house)} who have a record on this policy, split
-          by They Vote For You&apos;s seven agreement groups. Bars show percentages of members, not vote totals. The number
-          beside each bar is how many members that is.
+          Each bar is 100% of a party&apos;s current members in the {houseLabel(house)} whom They Vote For You places in one of
+          its seven agreement groups for this policy (its own categories, shown as published). Bars show percentages of
+          members, not vote totals; the number beside each bar is how many members that is. Members They Vote For You says
+          haven&apos;t cast enough votes on the policy are counted separately, not in the bars.
         </p>
         <BandLegend />
 
@@ -79,6 +90,7 @@ export default async function PolicyPage({
                 />
                 <span className="text-sm text-ink-2 tabular">
                   {sum(counts)} {sum(counts) === 1 ? "member" : "members"}
+                  {notEnough.get(name) ? <span className="block text-xs">+{notEnough.get(name)} not enough votes</span> : null}
                 </span>
               </div>
             ))}
@@ -94,7 +106,8 @@ export default async function PolicyPage({
                   {BANDS.map((b) => (
                     <th key={b.key} className="py-1.5 pr-3 text-right font-normal">{b.label}</th>
                   ))}
-                  <th className="py-1.5 text-right font-normal">Members</th>
+                  <th className="py-1.5 pr-3 text-right font-normal">Not enough votes</th>
+                  <th className="py-1.5 text-right font-normal">Members in bar</th>
                 </tr>
               </thead>
               <tbody>
@@ -104,6 +117,7 @@ export default async function PolicyPage({
                     {counts.map((n, i) => (
                       <td key={i} className="py-1.5 pr-3 text-right">{n}</td>
                     ))}
+                    <td className="py-1.5 pr-3 text-right">{notEnough.get(name) ?? 0}</td>
                     <td className="py-1.5 text-right font-semibold">{sum(counts)}</td>
                   </tr>
                 ))}
@@ -132,7 +146,7 @@ export default async function PolicyPage({
                     <span className="text-muted">({m.electorate})</span>
                   </td>
                   <td className="py-1 pr-4"><PartyBadge name={m.party} /></td>
-                  <td className="py-1 pr-4 text-ink-2">{BANDS[bandIndex(m.agreement)].label}</td>
+                  <td className="py-1 pr-4 text-ink-2">{positionLabel(m.category, m.agreement)}</td>
                   <td className="py-1 text-right tabular">{m.agreement.toFixed(0)}%</td>
                 </tr>
               ))}

@@ -85,6 +85,7 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
                   policy_id: p.policy_id,
                   name: p.name,
                   agreement: p.agreement!,
+                  category: p.category,
                   topic: topics[String(p.policy_id)] ?? null,
                   votes: votesByPolicy.get(p.policy_id) ?? [],
                 }))}
@@ -103,14 +104,15 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
                 {recent.map((v) => {
                   const { title, stage } = splitDivisionName(v.name);
                   const passed = (v.aye_votes ?? 0) > (v.no_votes ?? 0);
-                  const rebelled = canRebel && v.party_majority && v.party_majority !== v.vote;
+                  // Compared with party colleagues at the time; ties, independents and presiding officers aren't flagged.
+                  const rebelled = v.line.status === "against";
                   return (
                     <li key={v.id} className="py-4 first:pt-0">
                       <div className="flex flex-wrap gap-1.5">
                         <Chip>
                           {shortDate(v.date)} · Voted {v.vote === "aye" ? "Aye" : "No"}
                         </Chip>
-                        {rebelled && <Chip tone="warn">Against party</Chip>}
+                        {rebelled && <Chip tone="warn">Voted differently from most party colleagues</Chip>}
                       </div>
                       <Link href={`/divisions/${v.id}`} className="mt-2 block leading-snug hover:underline">
                         {title}

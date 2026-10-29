@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { capitalise } from "@/lib/format";
 
-export type CompareRow = { policy_id: number; name: string; topic: string | null; a: number; b: number; aVotes: number; bVotes: number };
+/** a/b: each member's share (0–100) of the shared divisions where they voted in line with the policy. */
+export type CompareRow = { policy_id: number; name: string; topic: string | null; a: number; b: number; shared: number; aInLine: number; bInLine: number };
 
 const SORTS = {
   gap: "Biggest difference first",
@@ -88,11 +89,12 @@ export function CompareChart({ rows, aName, bName }: { rows: CompareRow[]; aName
               </Link>
               <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-ink-2 tabular">
                 <span className="inline-flex items-center gap-1.5">
-                  <MarkerA size={10} /> {r.a.toFixed(0)}% · {r.aVotes} {r.aVotes === 1 ? "vote" : "votes"}
+                  <MarkerA size={10} /> {r.aInLine} of {r.shared} in line
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MarkerB size={10} /> {r.b.toFixed(0)}% · {r.bVotes} {r.bVotes === 1 ? "vote" : "votes"}
+                  <MarkerB size={10} /> {r.bInLine} of {r.shared} in line
                 </span>
+                {r.shared < 3 && <span className="font-semibold">limited evidence</span>}
               </p>
             </div>
             <div className="relative h-10" role="img" aria-label={`${aName} ${r.a.toFixed(0)}%, ${bName} ${r.b.toFixed(0)}%`}>
@@ -111,9 +113,9 @@ export function CompareChart({ rows, aName, bName }: { rows: CompareRow[]; aName
       </ul>
       <div className="mt-1 hidden justify-end text-xs text-ink-2 md:flex" aria-hidden>
         <div className="flex w-[40%] min-w-48 justify-between">
-          <span>0% always against</span>
+          <span>0% in line</span>
           <span>50%</span>
-          <span>100% always for</span>
+          <span>100% in line</span>
         </div>
       </div>
       {shown.length > limit && (

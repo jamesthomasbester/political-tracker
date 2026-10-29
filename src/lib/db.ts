@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS person_policy (
   policy_id  INTEGER NOT NULL REFERENCES policies(id),
   agreement  REAL,
   voted      INTEGER NOT NULL,
+  category   TEXT,                       -- TVFY's own label: for3..against3, mixture, not_enough
   PRIMARY KEY (person_id, policy_id)
 );
 
@@ -60,6 +61,7 @@ CREATE TABLE IF NOT EXISTS votes (
   division_id INTEGER NOT NULL REFERENCES divisions(id),
   person_id   INTEGER NOT NULL REFERENCES people(id),
   vote        TEXT NOT NULL,              -- 'aye' | 'no'
+  party       TEXT,                       -- the member's party at the time of this division (TVFY)
   PRIMARY KEY (division_id, person_id)
 );
 CREATE INDEX IF NOT EXISTS votes_person ON votes(person_id);
@@ -281,6 +283,26 @@ CREATE TABLE IF NOT EXISTS person_party_branch (
   branch    TEXT NOT NULL,
   basis     TEXT                         -- 'own-return': named on their candidate return; 'party-state': same party and state
 );
+
+-- Periods of service from OpenAustralia's hand-maintained terms (representatives.csv, senators.csv).
+CREATE TABLE IF NOT EXISTS service_terms (
+  person_id  INTEGER NOT NULL REFERENCES people(id),
+  house      TEXT NOT NULL,               -- 'representatives' | 'senate'
+  start_date TEXT NOT NULL,
+  end_date   TEXT,                        -- NULL while still in office
+  reason     TEXT,                        -- why the term ended, as recorded (defeated, retired, ...)
+  PRIMARY KEY (person_id, house, start_date)
+);
+
+-- Time in the chair as Speaker (from data/presiding-officers.json).
+CREATE TABLE IF NOT EXISTS presiding_terms (
+  person_id  INTEGER NOT NULL REFERENCES people(id),
+  house      TEXT NOT NULL,
+  role       TEXT NOT NULL,
+  start_date TEXT NOT NULL,
+  end_date   TEXT,
+  PRIMARY KEY (person_id, house, start_date)
+);
 `;
 
 let readonlyDb: Database.Database | null = null;
@@ -318,6 +340,8 @@ export function applySchema(db: Database.Database) {
 function migrate(db: Database.Database) {
   const columns = (table: string) => (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((c) => c.name);
   if (!columns("divisions").includes("edited")) db.exec("ALTER TABLE divisions ADD COLUMN edited INTEGER");
+  if (!columns("person_policy").includes("category")) db.exec("ALTER TABLE person_policy ADD COLUMN category TEXT");
+  if (!columns("votes").includes("party")) db.exec("ALTER TABLE votes ADD COLUMN party TEXT");
   if (!columns("person_party_branch").includes("basis")) db.exec("ALTER TABLE person_party_branch ADD COLUMN basis TEXT");
 }
 

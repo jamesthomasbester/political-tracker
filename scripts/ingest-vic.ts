@@ -15,6 +15,7 @@ const J = "vic";
 const read = (f: string) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8"));
 
 export function ingestVic(db: Database.Database) {
+  setMeta(db, "vic_attempted_at", new Date().toISOString());
   const election = read("election.json");
   const results = read("results.json") as {
     district: string;

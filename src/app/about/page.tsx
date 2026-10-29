@@ -1,10 +1,12 @@
 import { getMeta } from "@/lib/queries";
+import { SOURCES, freshness } from "@/lib/freshness";
 
 export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
   const meta = getMeta();
-  const updated = meta.updated_at ? new Date(meta.updated_at).toLocaleString("en-AU") : "never";
+  const fmt = (iso: string | null | undefined) =>
+    iso ? new Date(iso).toLocaleString("en-AU", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : "—";
 
   return (
     <article className="max-w-3xl space-y-6 text-ink-2">
@@ -35,7 +37,43 @@ export default function AboutPage() {
           approximate Australia Post postcodes, so for a specific address the{" "}
           <a className="link" href="https://electorate.aec.gov.au/">AEC electorate finder</a> is authoritative.
         </p>
-        <p>Last updated: {updated}.</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <caption className="mb-2 text-left font-semibold text-ink">Data freshness</caption>
+            <thead className="text-left text-xs text-ink-2">
+              <tr className="border-b border-rule">
+                <th className="py-1.5 pr-3 font-normal">Data</th>
+                <th className="py-1.5 pr-3 font-normal">Last successful import</th>
+                <th className="py-1.5 pr-3 font-normal">Status</th>
+                <th className="py-1.5 font-normal">Published by source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SOURCES.map((src) => {
+                const f = freshness(meta[`${src.key}_attempted_at`], meta[src.success]);
+                return (
+                  <tr key={src.key} className="border-b border-rule align-top">
+                    <td className="py-1.5 pr-3 text-ink">
+                      {src.label}
+                      <span className="block text-xs text-ink-2">{src.source}</span>
+                    </td>
+                    <td className="py-1.5 pr-3">{f.status === "never" ? "Never" : fmt(f.succeeded)}</td>
+                    <td className="py-1.5 pr-3">
+                      {f.status === "failed" ? (
+                        <span className="font-semibold text-ink">Last refresh failed ({fmt(f.attempted)}); showing older data</span>
+                      ) : f.status === "ok" ? (
+                        "OK"
+                      ) : (
+                        "Not imported"
+                      )}
+                    </td>
+                    <td className="py-1.5">{meta[`${src.key}_source_published_at`] ? fmt(meta[`${src.key}_source_published_at`]) : "Not stated by source"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="space-y-2">
@@ -101,6 +139,68 @@ export default function AboutPage() {
           own pages and official council and parliamentary records. Profiles marked &ldquo;draft&rdquo; haven&apos;t been
           checked by a person yet. Please tell us about any errors.
         </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="serif text-2xl font-semibold text-ink">How figures are calculated</h2>
+        <p>
+          Figures are either <strong className="text-ink">sourced</strong> (shown as published) or <strong className="text-ink">calculated
+          here</strong> by a documented, versioned method.
+        </p>
+        <dl className="space-y-3">
+          <div>
+            <dt className="font-semibold text-ink">Sourced from They Vote For You</dt>
+            <dd>
+              Recorded-vote participation, the &ldquo;voted with party majority&rdquo; figure (from TVFY&apos;s rebellion count), policy
+              agreement scores, and each position label (&ldquo;Voted consistently for&rdquo;, &ldquo;Not enough votes to
+              say&rdquo;). Labels are TVFY&apos;s own categories, never recomputed from the score.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">Votes counted on each policy (calculated, v2)</dt>
+            <dd>
+              The member&apos;s recorded Aye/No on each division in the policy, compared with the policy&apos;s position on that
+              division (which can be Aye or No). A division counts as one they didn&apos;t vote in only if it was held during one
+              of their terms in that chamber. Term dates come from{" "}
+              <a href="https://github.com/openaustralia/openaustralia-parser/tree/master/data" className="link">
+                OpenAustralia&apos;s record of every MP&apos;s and senator&apos;s terms
+              </a>
+              , compiled by hand from the Parliamentary Handbook. Time as Speaker isn&apos;t counted, because the Speaker
+              presides and only has a casting vote (
+              <a href="https://en.wikipedia.org/wiki/Speaker_of_the_Australian_House_of_Representatives" className="link">
+                dates from the list of Speakers
+              </a>
+              ). For anyone with no recorded terms, service is inferred from their own votes instead: consecutive votes up to
+              180 days apart. Fewer than 3 counted votes is labelled limited evidence.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">Voted differently from party colleagues (calculated, v1)</dt>
+            <dd>
+              Compares a vote with how the member&apos;s party colleagues voted in the same division, using the party they
+              belonged to at the time and excluding the member. Ties, independents, presiding officers and parties with no other
+              member voting are never flagged. This doesn&apos;t show that a formal party position existed; free votes look the
+              same.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">Comparing two members (calculated, v1)</dt>
+            <dd>
+              Vote agreement and policy comparisons use only divisions both members voted in, and say how many there were. With
+              no shared divisions, no comparison is shown. TVFY&apos;s all-years scores appear separately, because they can cover
+              different periods for each member.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-ink">Donations</dt>
+            <dd>
+              Amounts are summed as published. Identical-looking receipts (same donor and amount) are kept as separate
+              receipts, because the AEC files list them separately and their totals reconcile with the parties&apos; reported
+              totals. Where a candidate&apos;s itemised gifts exceed the total on their own return, both figures are shown and
+              the difference is flagged. The AEC files don&apos;t distinguish cash from in-kind gifts.
+            </dd>
+          </div>
+        </dl>
       </section>
 
       <section className="space-y-2">

@@ -165,7 +165,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
           main={
             <Card
               title="What parliamentarians declare"
-              subtitle="How many MPs and senators declared at least one item in each category. These are counts of declarations, not their value."
+              subtitle="How many MPs and senators declared at least one item in each category this parliament, in their statement or a later addition. Item counts include both and don't subtract removals. These are counts of declarations, not their value."
             >
               <BarList
                 items={counts.map((c) => ({

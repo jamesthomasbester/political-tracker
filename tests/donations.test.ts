@@ -46,3 +46,20 @@ test("donor totals merge spelling variants and sort by amount", () => {
   assert.equal(rows.length, 2);
   assert.deepEqual(rows[0], { donor: "Climate 200 Pty Limited", value: 150, gifts: 2, first: "2024-12-01" });
 });
+
+test("a return whose itemised gifts exceed its own total is flagged, not adjusted", () => {
+  const s = returnState({ nil_return: 0, total_gifts: 2985, donor_count: 0 }, [
+    { donor: "A", date: null, value: 1500 },
+    { donor: "B", date: null, value: 1504 },
+  ]);
+  assert.ok(s.kind === "gifts" && s.inconsistent);
+  assert.ok(s.kind === "gifts" && s.total === 2985 && s.named === 3004 && s.unnamed === 0);
+});
+
+test("duplicate-looking gifts (same donor, date and amount) are kept as separate gifts", () => {
+  const rows = donorTotals([
+    { donor: "Badger, Keith and Debby", date: "2022-04-14", value: 1500 },
+    { donor: "Badger, Keith and Debby", date: "2022-04-14", value: 1500 },
+  ]);
+  assert.deepEqual([rows[0].gifts, rows[0].value], [2, 3000]);
+});

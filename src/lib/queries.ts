@@ -1,5 +1,7 @@
 import "server-only";
 import { getDb } from "./db";
+import { chamberService, withinService, type Span, type Term } from "./eligibility";
+import { partyLine, type PartyLine } from "./party-line";
 
 export type Person = {
   id: number;
@@ -21,6 +23,8 @@ export type PolicyPosition = {
   provisional: number;
   agreement: number | null;
   voted: number;
+  /** They Vote For You's own category, e.g. "for3" or "not_enough". */
+  category: string | null;
 };
 
 export type Division = {
@@ -82,7 +86,7 @@ export function getPerson(id: number): Person | undefined {
 export function getPolicyPositions(personId: number): PolicyPosition[] {
   return getDb()
     .prepare(
-      `SELECT pp.policy_id, po.name, po.description, po.provisional, pp.agreement, pp.voted
+      `SELECT pp.policy_id, po.name, po.description, po.provisional, pp.agreement, pp.voted, pp.category
        FROM person_policy pp JOIN policies po ON po.id = pp.policy_id
        WHERE pp.person_id = ?
        ORDER BY pp.voted DESC, po.name`,
@@ -90,26 +94,29 @@ export function getPolicyPositions(personId: number): PolicyPosition[] {
     .all(personId) as PolicyPosition[];
 }
 
-export type MemberVote = Division & { vote: string; party_majority: string | null };
+export type MemberVote = Division & { vote: string; party_at_time: string | null; line: PartyLine };
 
 /**
- * A member's recent votes, with how most of their party voted so rebellions stand out.
+ * A member's recent votes, each compared with how their party colleagues voted
+ * in the same division (see src/lib/party-line.ts for the method).
  */
 export function getRecentVotes(personId: number, limit = 30): MemberVote[] {
-  return getDb()
+  const rows = getDb()
     .prepare(
-      `SELECT d.*, v.vote,
-         (SELECT v2.vote FROM votes v2 JOIN people p2 ON p2.id = v2.person_id
-          WHERE v2.division_id = d.id AND p2.party = me.party
-          GROUP BY v2.vote ORDER BY COUNT(*) DESC LIMIT 1) AS party_majority
+      `SELECT d.*, v.vote, v.party AS party_at_time,
+         (SELECT COUNT(*) FROM votes c WHERE c.division_id = d.id AND c.party = v.party AND c.person_id != v.person_id AND c.vote = 'aye') AS colleague_aye,
+         (SELECT COUNT(*) FROM votes c WHERE c.division_id = d.id AND c.party = v.party AND c.person_id != v.person_id AND c.vote = 'no') AS colleague_no
        FROM votes v
        JOIN divisions d ON d.id = v.division_id
-       JOIN people me ON me.id = v.person_id
        WHERE v.person_id = ?
        ORDER BY d.date DESC, d.number DESC
        LIMIT ?`,
     )
-    .all(personId, limit) as MemberVote[];
+    .all(personId, limit) as (Division & { vote: string; party_at_time: string | null; colleague_aye: number; colleague_no: number })[];
+  return rows.map(({ colleague_aye, colleague_no, ...r }) => ({
+    ...r,
+    line: partyLine(r.party_at_time, r.vote, { aye: colleague_aye, no: colleague_no }),
+  }));
 }
 
 export type PairedPosition = {
@@ -183,7 +190,7 @@ export function getPolicy(id: number) {
 export function getPolicyMembers(policyId: number, house: string) {
   return getDb()
     .prepare(
-      `SELECT p.id, p.first_name, p.last_name, p.party, p.electorate, pp.agreement
+      `SELECT p.id, p.first_name, p.last_name, p.party, p.electorate, pp.agreement, pp.category
        FROM person_policy pp JOIN people p ON p.id = pp.person_id
        WHERE pp.policy_id = ? AND pp.voted = 1 AND p.house = ? AND ${CURRENT}
        ORDER BY pp.agreement DESC`,
@@ -195,6 +202,7 @@ export function getPolicyMembers(policyId: number, house: string) {
     party: string;
     electorate: string;
     agreement: number;
+    category: string | null;
   }[];
 }
 
@@ -441,7 +449,8 @@ export function partyPolicyPositions(partyNames: string[]) {
     .prepare(
       `SELECT po.id AS policy_id, po.name, AVG(pp.agreement) AS agreement, COUNT(*) AS members
        FROM person_policy pp JOIN people p ON p.id = pp.person_id JOIN policies po ON po.id = pp.policy_id
-       WHERE pp.voted = 1 AND ${CURRENT} AND p.party IN (${partyNames.map(() => "?").join(",")})
+       WHERE pp.voted = 1 AND COALESCE(pp.category, '') != 'not_enough'
+         AND ${CURRENT} AND p.party IN (${partyNames.map(() => "?").join(",")})
        GROUP BY po.id
        HAVING members >= 3
        ORDER BY ABS(AVG(pp.agreement) - 50) DESC, po.name`,
@@ -483,27 +492,41 @@ export type PolicyVote = {
 };
 
 /**
- * Every division in each policy that this person could have voted in, with
- * their vote. "Could have" = same chamber, between their first and last
- * recorded vote there, and the division's votes are loaded.
+ * Every division in each policy this person could have voted in, with their
+ * vote (null = didn't vote). "Could have" = same chamber, inside one of their
+ * terms of service minus time as Speaker (src/lib/eligibility.ts; inferred
+ * from their own votes if no terms are recorded), and the division's votes
+ * are loaded.
  */
 export function getPolicyVotes(personId: number): PolicyVote[] {
-  return getDb()
+  const db = getDb();
+  const voteDates = db
+    .prepare("SELECT DISTINCT d.house, d.date FROM votes v JOIN divisions d ON d.id = v.division_id WHERE v.person_id = ?")
+    .all(personId) as { house: string; date: string }[];
+  const terms = db
+    .prepare("SELECT house, start_date AS \"from\", end_date AS \"to\" FROM service_terms WHERE person_id = ?")
+    .all(personId) as (Term & { house: string })[];
+  const presiding = db
+    .prepare("SELECT house, start_date AS \"from\", end_date AS \"to\" FROM presiding_terms WHERE person_id = ?")
+    .all(personId) as (Term & { house: string })[];
+  const spans = new Map<string, Span[]>();
+  for (const house of new Set([...voteDates, ...terms].map((r) => r.house))) {
+    const inHouse = <T extends { house: string }>(rows: T[]) => rows.filter((r) => r.house === house);
+    spans.set(house, chamberService(inHouse(terms), inHouse(presiding), inHouse(voteDates).map((r) => r.date)).spans);
+  }
+  const rows = db
     .prepare(
-      `WITH span AS (
-         SELECT d.house, MIN(d.date) AS first, MAX(d.date) AS last
-         FROM votes v JOIN divisions d ON d.id = v.division_id
-         WHERE v.person_id = @id GROUP BY d.house
-       )
-       SELECT pd.policy_id, d.id AS division_id, d.date, d.name, pd.vote AS policy_vote, v.vote
+      `SELECT pd.policy_id, d.id AS division_id, d.date, d.name, d.house, pd.vote AS policy_vote, v.vote
        FROM policy_divisions pd
        JOIN divisions d ON d.id = pd.division_id
-       JOIN span ON span.house = d.house AND d.date BETWEEN span.first AND span.last
        LEFT JOIN votes v ON v.division_id = d.id AND v.person_id = @id
        WHERE EXISTS (SELECT 1 FROM votes x WHERE x.division_id = d.id)
        ORDER BY d.date DESC, d.number DESC`,
     )
-    .all({ id: personId }) as PolicyVote[];
+    .all({ id: personId }) as (PolicyVote & { house: string })[];
+  return rows
+    .filter((r) => r.vote !== null || withinService(r.date, spans.get(r.house) ?? []))
+    .map(({ house: _house, ...r }) => r);
 }
 
 /** State or territory for a member (from their electorate) or senator. */

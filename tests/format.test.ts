@@ -18,3 +18,16 @@ test("party codes and electoral-commission names", () => {
   assert.equal(partyAbbr("Victorian Socialists"), "VS");
   assert.equal(displayName("McLELLAND-HOWE, Vyonne"), "Vyonne McLelland-Howe");
 });
+
+import { positionLabel, isNotEnough } from "../src/lib/format";
+
+test("TVFY 'not_enough' is shown as such, never as a position, even with a 100% score", () => {
+  assert.equal(positionLabel("not_enough", 100), "Not enough votes to say");
+  assert.ok(isNotEnough("not_enough"));
+});
+
+test("TVFY's category wins over the score at band edges", () => {
+  // TVFY placed a 95% score in for2; recomputing from the score would say for3.
+  assert.equal(positionLabel("for2", 95), "Voted almost always for");
+  assert.equal(positionLabel(null, 95), "Voted consistently for"); // fallback only when no category is stored
+});

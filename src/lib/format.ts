@@ -212,3 +212,30 @@ export function formatMargin(points: number): string {
   if (m < 0.1) return `${m.toFixed(2)} pts`;
   return `${m.toFixed(1)} pts`;
 }
+
+/**
+ * They Vote For You's own category for a person on a policy. Displayed as
+ * sourced, never recomputed from the score: TVFY decides "not enough" and its
+ * band edges itself.
+ */
+export const TVFY_CATEGORIES: Record<string, { label: string; band: number | null }> = {
+  against3: { label: "Voted consistently against", band: 0 },
+  against2: { label: "Voted almost always against", band: 1 },
+  against1: { label: "Voted generally against", band: 2 },
+  mixture: { label: "Voted a mixture of for and against", band: 3 },
+  for1: { label: "Voted generally for", band: 4 },
+  for2: { label: "Voted almost always for", band: 5 },
+  for3: { label: "Voted consistently for", band: 6 },
+  not_enough: { label: "Not enough votes to say", band: null },
+};
+
+/** Label for a position: TVFY's category when we have it, else (older data) derived from the score. */
+export function positionLabel(category: string | null | undefined, agreement: number | null, voted = true): string {
+  if (!voted || agreement === null) return "Has never voted on";
+  if (category && TVFY_CATEGORIES[category]) return TVFY_CATEGORIES[category].label;
+  return agreementLabel(agreement, voted);
+}
+
+export function isNotEnough(category: string | null | undefined): boolean {
+  return category === "not_enough";
+}

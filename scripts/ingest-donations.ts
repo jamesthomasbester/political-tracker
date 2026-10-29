@@ -60,6 +60,7 @@ const eventYear = (event: string, latestGift: string | null) =>
   Number(event.match(/\b(19|20)\d{2}\b/)?.[0] ?? latestGift?.slice(0, 4) ?? 0);
 
 export async function ingestDonations(db: Database.Database) {
+  setMeta(db, "donations_attempted_at", new Date().toISOString());
   const [election, annual] = await Promise.all([download("AllElectionsData"), download("AllAnnualData")]);
   const summaries = election["Senate Groups and Candidate Return Summary"];
   const gifts = election["Senate Groups and Candidate Donations"];

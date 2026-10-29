@@ -18,10 +18,13 @@ import type Database from "better-sqlite3";
 import { openWritableDb, setMeta } from "../src/lib/db";
 import { parseCsv } from "../src/lib/csv";
 
+let lastGenerated: string | null = null;
+
 type Election = { id: number; name: string; date: string | null; status: "final" | "upcoming"; downloads: string };
 type Row = Record<string, string>;
 
 export async function ingestElections(db: Database.Database) {
+  setMeta(db, "elections_attempted_at", new Date().toISOString());
   const elections = JSON.parse(fs.readFileSync("data/elections.json", "utf8")) as Election[];
   const findPerson = personMatcher(db);
 
@@ -47,6 +50,7 @@ export async function ingestElections(db: Database.Database) {
 
   loadAnnounced(db, findPerson);
   setMeta(db, "elections_updated_at", new Date().toISOString());
+  if (lastGenerated) setMeta(db, "elections_source_published_at", lastGenerated);
 }
 
 type CandidateRow = {
@@ -121,7 +125,10 @@ async function aecCsv(e: Election, name: string): Promise<Row[]> {
   const url = `${e.downloads}/${name}-${e.id}.csv`;
   const res = await fetch(url, { headers: { "User-Agent": "political-tracker/0.1" } });
   if (!res.ok) throw new Error(`GET ${url} failed: ${res.status}`);
-  const [, header, ...lines] = parseCsv(await res.text());
+  const [banner, header, ...lines] = parseCsv(await res.text());
+  // The AEC banner line records when the file was generated, e.g. "Generated:2025-06-16T10:38:40".
+  const generated = banner.join(",").match(/Generated:([0-9T:-]+)/)?.[1];
+  if (generated) lastGenerated = generated;
   return lines.filter((l) => l.length === header.length).map((l) => Object.fromEntries(header.map((h, i) => [h, l[i]])));
 }
 

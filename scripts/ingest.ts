@@ -15,6 +15,7 @@ import { ingestInterests } from "./ingest-interests";
 import { ingestElections } from "./ingest-elections";
 import { ingestDonations } from "./ingest-donations";
 import { ingestVic } from "./ingest-vic";
+import { ingestService } from "./ingest-service";
 
 const API = "https://theyvoteforyou.org.au/api/v1";
 const CACHE_DIR = path.resolve("data/cache");
@@ -31,6 +32,8 @@ const args = process.argv.slice(2);
 const since = argValue("--since") ?? "2022-07-01";
 const skipDivisions = args.includes("--skip-divisions");
 const onlyPolicyVotes = args.includes("--policy-votes-only");
+const onlyPolicies = args.includes("--policies-only");
+const onlyVoteParties = args.includes("--vote-parties-from-cache");
 
 // ---------- API types (only the fields we use) ----------
 
@@ -85,6 +88,7 @@ type ApiDivision = ApiDivisionSummary & {
 };
 type ApiPolicyDetail = ApiPolicy & {
   policy_divisions?: { division: ApiDivisionSummary; vote: string; strong?: boolean }[];
+  people_comparisons?: { person: { id: number }; agreement: string | number | null; voted: boolean; category?: string }[];
 };
 
 // ---------- HTTP ----------
@@ -158,9 +162,11 @@ const upsertDivision = db.prepare(`
     summary = COALESCE(excluded.summary, divisions.summary), edited = COALESCE(excluded.edited, divisions.edited)
 `);
 const upsertVote = db.prepare(`
-  INSERT INTO votes (division_id, person_id, vote) VALUES (?, ?, ?)
-  ON CONFLICT(division_id, person_id) DO UPDATE SET vote = excluded.vote
+  INSERT INTO votes (division_id, person_id, vote, party) VALUES (?, ?, ?, ?)
+  ON CONFLICT(division_id, person_id) DO UPDATE SET vote = excluded.vote, party = excluded.party
 `);
+// TVFY's own category for a person on a policy (including "not_enough"); only for people we hold.
+const setCategory = db.prepare("UPDATE person_policy SET category = ? WHERE person_id = ? AND policy_id = ?");
 const upsertPolicyDivision = db.prepare(`
   INSERT INTO policy_divisions (policy_id, division_id, vote) VALUES (?, ?, ?)
   ON CONFLICT(policy_id, division_id) DO UPDATE SET vote = excluded.vote
@@ -241,6 +247,7 @@ async function ingestPolicies() {
         const vote = pd.strong && !pd.vote.endsWith("3") ? `${pd.vote}3` : pd.vote;
         upsertPolicyDivision.run(p.id, pd.division.id, vote);
       }
+      for (const pc of p.people_comparisons ?? []) setCategory.run(pc.category ?? null, pc.person.id, p.id);
     })();
     progress("  policies", ++done, policies.length);
   }
@@ -273,7 +280,7 @@ function saveDivisionVotes(d: ApiDivision) {
         house: d.house,
         party: m.party,
       });
-      upsertVote.run(d.id, m.person.id, v.vote);
+      upsertVote.run(d.id, m.person.id, v.vote, m.party);
     }
   })();
 }
@@ -297,6 +304,20 @@ async function ingestPolicyDivisionVotes() {
   }
 }
 
+/** Fill votes.party (party at the time of each division) from cached division responses; no network. */
+function backfillVotePartiesFromCache() {
+  const update = db.prepare("UPDATE votes SET party = ? WHERE division_id = ? AND person_id = ?");
+  let n = 0;
+  db.transaction(() => {
+    for (const f of fs.readdirSync(CACHE_DIR)) {
+      if (!/^divisions_\d+\.json$/.test(f)) continue;
+      const d = JSON.parse(fs.readFileSync(path.join(CACHE_DIR, f), "utf8")) as ApiDivision;
+      for (const v of d.votes ?? []) n += update.run(v.member.party, d.id, v.member.person.id).changes;
+    }
+  })();
+  console.log(`Vote parties backfilled: ${n}`);
+}
+
 async function ingestDivisions() {
   const all: ApiDivisionSummary[] = [];
   let cursor = new Date(since);
@@ -317,7 +338,14 @@ async function ingestDivisions() {
 }
 
 async function main() {
+  setMeta(db, "votes_attempted_at", new Date().toISOString());
   if (onlyPolicyVotes) return ingestPolicyDivisionVotes();
+  if (onlyPolicies) {
+    await ingestPolicies();
+    setMeta(db, "policies_updated_at", new Date().toISOString());
+    return;
+  }
+  if (onlyVoteParties) return backfillVotePartiesFromCache();
   loadPostcodes(db);
   await ingestPeople();
   await ingestPolicies();
@@ -325,6 +353,7 @@ async function main() {
     await ingestDivisions();
     await ingestPolicyDivisionVotes();
   }
+  await ingestService(db);
   await ingestInterests(db);
   await ingestElections(db);
   await ingestDonations(db);

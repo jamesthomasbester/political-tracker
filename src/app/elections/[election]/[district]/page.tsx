@@ -4,6 +4,7 @@ import { districtContests, getStateElection, stateCandidates, stateDistrictPostc
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
 import { Kicker, PageHeader, RowList, WithAside } from "@/components/ui";
 import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
+import { incumbentStatus } from "@/lib/candidacy";
 import { marginLabel } from "@/components/ElectionResult";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const lastNames = new Map((last?.first_preferences ?? []).map((r) => [nameKey(r.name), r]));
   const earlierNames = new Set(earlier.flatMap((c) => c.first_preferences.map((r) => nameKey(r.name))));
   const sitting = member?.name ? nameKey(member.name) : null;
-  const recontesting = sitting !== null && candidates.some((c) => nameKey(c.name) === sitting);
+  const incumbent = incumbentStatus(member?.name ?? null, candidates);
   const isByElection = last && last.contest !== "2022 state election";
 
   return (
@@ -59,8 +60,14 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                 <>
                   {member.name}, {partyName(member.party!)}
                   {member.note && <span className="text-ink-2"> ({member.note})</span>}
-                  {!recontesting && candidates.length > 0 && (
-                    <span className="block text-ink-2">Not among the announced candidates for {election.date.slice(0, 4)}.</span>
+                  {incumbent.status === "not-announced" && (
+                    <span className="block text-ink-2">
+                      Not among the candidates announced so far for {election.date.slice(0, 4)}. The list may be incomplete; this
+                      doesn&apos;t mean they&apos;re retiring.
+                    </span>
+                  )}
+                  {incumbent.status === "not-nominated" && (
+                    <span className="block text-ink-2">Not on the official list of nominated candidates for {election.date.slice(0, 4)}.</span>
                   )}
                 </>
               ) : (
@@ -125,7 +132,8 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                       <p className="serif text-4xl font-semibold tabular">{formatMargin(margin)}</p>
                     </div>
                     <p className="border-l border-rule pl-4 text-sm text-ink-2">
-                      {party(tcp[0].party).short} won by this much after preferences in {last.date.slice(0, 4)}: a {marginLabel(margin)} seat.
+                      {party(tcp[0].party).short} won by this much after preferences in {last.date.slice(0, 4)}. By the AEC&apos;s
+                      thresholds that result was {marginLabel(margin)}. It describes the last result, not a forecast.
                     </p>
                   </div>
                 )}

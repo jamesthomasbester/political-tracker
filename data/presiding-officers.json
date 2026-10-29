@@ -1,0 +1,16 @@
+{
+  "about": "Speakers of the House of Representatives since 2004. The Speaker presides and has only a casting vote, so divisions while in the chair are not counted as ones they didn't vote in. Dates as listed in the Parliamentary Handbook's historical tables, reproduced on Wikipedia; 'to' is null while in office.",
+  "sources": [
+    { "label": "Wikipedia: Speaker of the Australian House of Representatives (list of speakers, citing the Parliamentary Handbook)", "url": "https://en.wikipedia.org/wiki/Speaker_of_the_Australian_House_of_Representatives", "accessed": "2026-10-29" }
+  ],
+  "terms": [
+    { "name": "David Hawker", "house": "representatives", "role": "Speaker", "from": "2004-11-16", "to": "2007-10-17" },
+    { "name": "Harry Jenkins", "house": "representatives", "role": "Speaker", "from": "2008-02-12", "to": "2011-11-24" },
+    { "name": "Peter Slipper", "house": "representatives", "role": "Speaker", "from": "2011-11-24", "to": "2012-10-09" },
+    { "name": "Anna Burke", "house": "representatives", "role": "Speaker", "from": "2012-10-09", "to": "2013-08-05" },
+    { "name": "Bronwyn Bishop", "house": "representatives", "role": "Speaker", "from": "2013-11-12", "to": "2015-08-02" },
+    { "name": "Tony Smith", "house": "representatives", "role": "Speaker", "from": "2015-08-10", "to": "2021-11-23" },
+    { "name": "Andrew Wallace", "house": "representatives", "role": "Speaker", "from": "2021-11-23", "to": "2022-04-11" },
+    { "name": "Milton Dick", "house": "representatives", "role": "Speaker", "from": "2022-07-26", "to": null }
+  ]
+}

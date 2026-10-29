@@ -1,5 +1,6 @@
 import "server-only";
 import { getDb } from "./db";
+import { latestByDistrict } from "./candidacy";
 
 export type KeyDate = { date: string; end?: string; label: string; detail: string };
 export type StateElection = {
@@ -57,9 +58,7 @@ export function latestContests(jurisdiction: string): Map<string, StateContest> 
   const rows = getDb()
     .prepare("SELECT * FROM state_contests WHERE jurisdiction = ? ORDER BY date")
     .all(jurisdiction) as ({ results: string } & StateContest)[];
-  const out = new Map<string, StateContest>();
-  for (const r of rows) out.set(r.district, parseContest(r)); // later dates overwrite
-  return out;
+  return latestByDistrict(rows.map(parseContest));
 }
 
 export function districtContests(jurisdiction: string, district: string): StateContest[] {

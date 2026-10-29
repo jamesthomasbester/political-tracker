@@ -18,14 +18,22 @@ export type ReturnState =
   | { kind: "missing" }
   | { kind: "nil" }
   | { kind: "zero" }
-  | { kind: "gifts"; total: number; named: number; unnamed: number; donorCount: number };
+  | { kind: "gifts"; total: number; named: number; unnamed: number; donorCount: number; inconsistent: boolean };
 
 export function returnState(ret: ReturnSummary | undefined, gifts: Gift[]): ReturnState {
   if (!ret) return { kind: "missing" };
   if (ret.nil_return) return { kind: "nil" };
   if (ret.total_gifts <= 0) return { kind: "zero" };
   const named = gifts.reduce((s, g) => s + g.value, 0);
-  return { kind: "gifts", total: ret.total_gifts, named, unnamed: Math.max(ret.total_gifts - named, 0), donorCount: ret.donor_count };
+  // Some returns itemise more than their own reported total; both are shown as published, never adjusted.
+  return {
+    kind: "gifts",
+    total: ret.total_gifts,
+    named,
+    unnamed: Math.max(ret.total_gifts - named, 0),
+    donorCount: ret.donor_count,
+    inconsistent: named > ret.total_gifts + 0.5,
+  };
 }
 
 export type Recipient = "candidate" | "member" | "party";

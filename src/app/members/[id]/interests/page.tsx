@@ -39,7 +39,7 @@ export default async function MemberInterestsPage({
     <div className="space-y-6">
       <StatStrip
         items={[
-          { label: "Declared items", value: register.interests.length.toLocaleString(), note: `Across ${categories.length} categories` },
+          { label: "Items in statement", value: register.interests.length.toLocaleString(), note: `As lodged, across ${categories.length} categories` },
           {
             label: "Changes notified",
             value: register.alterations.length.toLocaleString(),
@@ -57,8 +57,8 @@ export default async function MemberInterestsPage({
         main={
           <>
             <Card
-              title="What they've declared"
-              subtitle="Their own interests and those of their spouse or partner and dependent children. Values aren't required."
+              title="Statement as lodged"
+              subtitle="Items in their original statement, for themselves, their spouse or partner and dependent children. Later additions and removals are listed separately below and aren't subtracted here, because removals are free text that can't be reliably matched to items; this is declaration history, not a list of current holdings. Values aren't declared."
             >
               <SegmentedLinks
                 active={view}

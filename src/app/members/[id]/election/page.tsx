@@ -20,7 +20,7 @@ export default async function MemberElectionPage({ params }: { params: Promise<{
         <p className="text-ink-2">
           {person.house === "senate"
             ? "Senate election results aren't loaded yet. This tab currently covers House of Representatives seats."
-            : "No House election result is recorded for this member."}
+            : "No result is loaded for this member. They may have been elected at a by-election: only the 2025 federal general election is in the data loaded here, so this isn't evidence they weren't elected."}
         </p>
       </Card>
     );

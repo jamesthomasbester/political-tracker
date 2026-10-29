@@ -89,6 +89,8 @@ function summarise(fields: Record<string, string>): string {
 }
 
 export async function ingestInterests(db: Database.Database) {
+  setMeta(db, "interests_attempted_at", new Date().toISOString());
+  const index = await get<{ generated_at?: string }>("index.json").catch(() => ({ generated_at: undefined }));
   const [statements, roster] = await Promise.all([
     get<Statement[]>("statements.json"),
     get<RosterPerson[]>("people.json"),
@@ -138,6 +140,7 @@ export async function ingestInterests(db: Database.Database) {
   })();
 
   setMeta(db, "interests_updated_at", new Date().toISOString());
+  if (index.generated_at) setMeta(db, "interests_source_published_at", index.generated_at);
   console.log(`Interests: ${statements.length} statements loaded`);
   if (unmatched.length) console.log(`  not matched to a current member: ${unmatched.join("; ")}`);
 }

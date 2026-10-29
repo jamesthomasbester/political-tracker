@@ -168,6 +168,12 @@ function CandidateView({ base, name, returns, selectedId, view }: { base: string
                 ]}
               />
               <p className="mt-2 text-sm text-ink-2">Donors who gave less than the disclosure threshold aren&apos;t named.</p>
+              {state.inconsistent && (
+                <p className="mt-2 text-sm font-semibold">
+                  The gifts itemised on this return ({money(state.named)}) add up to more than the total it reports ({money(state.total)}).
+                  Both figures are shown as published by the AEC.
+                </p>
+              )}
             </div>
 
             <SegmentedLinks

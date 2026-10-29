@@ -67,7 +67,8 @@ export function searchInterestsPage(db: Database.Database, opts: InterestSearch)
       `SELECT x.id, x.category, x.holder, x.summary, x.date, x.kind, x.last_updated, x.source_url,
               p.id AS person_id, p.first_name, p.last_name, p.party, p.electorate, p.house
        ${base}
-       ORDER BY p.last_name, p.first_name, x.kind = 'statement' DESC, x.date DESC, x.id
+       -- Fully determined order (person id and record kind break ties), so pages never repeat or skip rows.
+       ORDER BY p.last_name, p.first_name, p.id, x.kind = 'statement' DESC, x.kind, x.date DESC, x.id
        LIMIT @limit OFFSET @offset`,
     )
     .all({ ...params, limit: pageSize, offset: (page - 1) * pageSize }) as InterestRow[];

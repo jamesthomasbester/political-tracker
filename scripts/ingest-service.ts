@@ -1,0 +1,101 @@
+/**
+ * Loads members' terms of service from OpenAustralia's hand-maintained data
+ * (https://github.com/openaustralia/openaustralia-parser/tree/master/data),
+ * plus Speakers' time in the chair from data/presiding-officers.json.
+ *
+ *   npm run ingest:service
+ *
+ * Run after `npm run ingest`, so terms can be matched to people. The files are
+ * fetched at a pinned commit, recorded as the source version.
+ */
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+import type Database from "better-sqlite3";
+import { openWritableDb, setMeta } from "../src/lib/db";
+import { parseCsv } from "../src/lib/csv";
+import { TVFY_ID_OFFSET, nameIndex, parseTerms } from "../src/lib/oa-terms";
+
+const REPO = "openaustralia/openaustralia-parser";
+
+async function text(url: string): Promise<string> {
+  const res = await fetch(url, { headers: { "User-Agent": "political-tracker" } });
+  if (!res.ok) throw new Error(`GET ${url} failed: ${res.status}`);
+  return res.text();
+}
+
+/** The latest commit touching data/, so every file comes from the same version. */
+async function latestDataCommit(): Promise<{ sha: string; date: string }> {
+  const [c] = JSON.parse(await text(`https://api.github.com/repos/${REPO}/commits?path=data&per_page=1`));
+  return { sha: c.sha, date: c.commit.committer.date };
+}
+
+export async function ingestService(db: Database.Database) {
+  setMeta(db, "service_attempted_at", new Date().toISOString());
+  const commit = await latestDataCommit();
+  const raw = (f: string) => text(`https://raw.githubusercontent.com/${REPO}/${commit.sha}/data/${f}`).then(parseCsv);
+  const [people, reps, senators] = await Promise.all([raw("people.csv"), raw("representatives.csv"), raw("senators.csv")]);
+
+  const names = nameIndex(people);
+  const parsed = [parseTerms(reps, "representatives", names), parseTerms(senators, "senate", names)];
+  const known = new Set((db.prepare("SELECT id FROM people").all() as { id: number }[]).map((r) => r.id));
+
+  const presiding = JSON.parse(fs.readFileSync("data/presiding-officers.json", "utf8")) as {
+    terms: { name: string; house: string; role: string; from: string; to: string | null }[];
+  };
+  const byName = db.prepare("SELECT id FROM people WHERE house = ? AND first_name || ' ' || last_name = ?");
+
+  const insertTerm = db.prepare(
+    "INSERT OR REPLACE INTO service_terms (person_id, house, start_date, end_date, reason) VALUES (?, ?, ?, ?, ?)",
+  );
+  const insertPresiding = db.prepare(
+    "INSERT OR REPLACE INTO presiding_terms (person_id, house, role, start_date, end_date) VALUES (?, ?, ?, ?, ?)",
+  );
+
+  let loaded = 0;
+  const unmatchedPresiding: string[] = [];
+  db.transaction(() => {
+    // Full replace: the source is the complete record.
+    db.exec("DELETE FROM service_terms; DELETE FROM presiding_terms;");
+    for (const { terms } of parsed) {
+      for (const t of terms) {
+        const id = t.personCount + TVFY_ID_OFFSET;
+        if (!known.has(id)) continue; // before They Vote For You's records
+        insertTerm.run(id, t.house, t.from, t.to, t.reason);
+        loaded++;
+      }
+    }
+    for (const p of presiding.terms) {
+      const rows = byName.all(p.house, p.name) as { id: number }[];
+      if (rows.length !== 1) {
+        unmatchedPresiding.push(p.name);
+        continue;
+      }
+      insertPresiding.run(rows[0].id, p.house, p.role, p.from, p.to);
+    }
+  })();
+
+  // People who voted but have no recorded term in that chamber fall back to inferred service.
+  const withoutTerms = db
+    .prepare(
+      `SELECT DISTINCT p.first_name || ' ' || p.last_name AS name, d.house FROM votes v
+       JOIN divisions d ON d.id = v.division_id JOIN people p ON p.id = v.person_id
+       WHERE NOT EXISTS (SELECT 1 FROM service_terms t WHERE t.person_id = v.person_id AND t.house = d.house)`,
+    )
+    .all() as { name: string; house: string }[];
+
+  setMeta(db, "service_source_version", commit.sha);
+  setMeta(db, "service_source_published_at", commit.date);
+  setMeta(db, "service_updated_at", new Date().toISOString());
+  console.log(`Service terms: ${loaded} terms loaded (OpenAustralia ${commit.sha.slice(0, 7)}, ${commit.date})`);
+  const skipped = parsed.flatMap((p) => p.unmatched);
+  if (skipped.length) console.log(`  rows not matched to a person: ${skipped.join("; ")}`);
+  if (unmatchedPresiding.length) console.log(`  Speakers not matched: ${unmatchedPresiding.join("; ")}`);
+  if (withoutTerms.length) console.log(`  voted with no recorded term (inferred instead): ${withoutTerms.map((r) => `${r.name} (${r.house})`).join("; ")}`);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  ingestService(openWritableDb()).catch((err) => {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  });
+}

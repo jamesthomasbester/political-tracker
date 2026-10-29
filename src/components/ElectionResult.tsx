@@ -40,7 +40,8 @@ export function ElectionResultCard({ title, results, electionId }: { title: stri
           <h3 className="mb-2 font-semibold">After preferences (two-candidate preferred)</h3>
           <TcpBar rows={two.map((c) => ({ name: `${c.given_name} ${c.surname}`, party: c.party, pct: c.tcp_pct! }))} />
           <p className="mt-2 text-sm text-ink-2">
-            Margin {formatMargin(two[0].tcp_pct! - 50)} ({party(two[0].party).short}), a {marginLabel(two[0].tcp_pct! - 50)} seat.
+            Margin {formatMargin(two[0].tcp_pct! - 50)} ({party(two[0].party).short}): {marginLabel(two[0].tcp_pct! - 50)} by the
+            AEC&apos;s thresholds (under 6 points marginal, 6–10 fairly safe, over 10 safe). This describes this result, not a forecast.
           </p>
         </div>
       )}

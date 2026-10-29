@@ -124,7 +124,7 @@ export default function ElectionsPage() {
 
           <Card
             title={`Closest seats at the ${past.name}`}
-            subtitle="Margin is how far the winner finished above 50% after preferences. Bar colour shows the winning party."
+            subtitle="Margin is how far the winner finished above 50% after preferences at the 2025 election. Bar colour shows the winning party. Marginal and safe use the AEC's thresholds and describe that result, not a forecast."
           >
             <BarList
               items={seats.slice(0, SHOWN).map((s) => ({

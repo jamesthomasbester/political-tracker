@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
-import { agreementLabel, capitalise, divisionKind, formatDate, splitDivisionName } from "@/lib/format";
+import { capitalise, divisionKind, formatDate, isNotEnough, positionLabel, splitDivisionName } from "@/lib/format";
 import { PARLIAMENTS, inPeriod, type PeriodKey } from "@/lib/parliaments";
 
 export type RecordVote = { division_id: number; date: string; name: string; policy_vote: string; vote: string | null };
@@ -12,6 +12,8 @@ export type RecordItem = {
   name: string;
   /** They Vote For You agreement score, 0–100, across all years. Weighted; not a vote count. */
   agreement: number;
+  /** They Vote For You's category ("for3", "not_enough", ...); shown as sourced. */
+  category?: string | null;
   topic?: string | null;
   /** Individual votes, when available. Party pages pass averages without votes. */
   votes?: RecordVote[];
@@ -80,10 +82,12 @@ export function PolicyRecord({ items, showFilters = true }: { items: RecordItem[
       // A period filter only makes sense where there are votes in that period.
       .filter((i) => period === "all" || !hasVotes || (i.periodVotes?.some((v) => v.vote !== null) ?? false));
     const cast = (i: (typeof scoped)[number]) => i.periodVotes?.filter((v) => v.vote !== null).length ?? 0;
+    // Positions TVFY calls "not enough votes" go last in every position-based sort.
+    const ne = (i: (typeof scoped)[number]) => (isNotEnough(i.category) ? 1 : 0);
     const by: Record<SortKey, (a: (typeof scoped)[number], b: (typeof scoped)[number]) => number> = {
-      strength: (a, b) => Math.abs(b.agreement - 50) - Math.abs(a.agreement - 50) || cast(b) - cast(a),
-      for: (a, b) => b.agreement - a.agreement || cast(b) - cast(a),
-      against: (a, b) => a.agreement - b.agreement || cast(b) - cast(a),
+      strength: (a, b) => ne(a) - ne(b) || Math.abs(b.agreement - 50) - Math.abs(a.agreement - 50) || cast(b) - cast(a),
+      for: (a, b) => ne(a) - ne(b) || b.agreement - a.agreement || cast(b) - cast(a),
+      against: (a, b) => ne(a) - ne(b) || a.agreement - b.agreement || cast(b) - cast(a),
       votes: (a, b) => cast(b) - cast(a) || a.name.localeCompare(b.name),
       name: (a, b) => a.name.localeCompare(b.name),
     };
@@ -247,16 +251,22 @@ function PolicyRow({
 
         <span className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-ink-2">
           <span>
-            {agreementLabel(item.agreement, true)}
-            <span className="tabular"> · score {item.agreement.toFixed(0)}%</span>
-            {periodLabel && <span> (all years)</span>}
+            {isNotEnough(item.category) ? (
+              <>They Vote For You: not enough votes to say</>
+            ) : (
+              <>
+                {positionLabel(item.category, item.agreement)}
+                <span className="tabular"> · score {item.agreement.toFixed(0)}%</span>
+                {periodLabel && <span> (all years)</span>}
+              </>
+            )}
           </span>
           <span className="tabular">
             {item.note ??
               (votes
                 ? [
                     counted && `${against} against`,
-                    missed > 0 && `${missed} not voted`,
+                    missed > 0 && `${missed} not recorded voting`,
                     limited && "limited evidence",
                   ]
                     .filter(Boolean)
@@ -270,7 +280,7 @@ function PolicyRow({
         <div id={panelId} className="mb-5 space-y-3">
           <p className="text-sm text-ink-2">
             {cast.length} {cast.length === 1 ? "vote" : "votes"} counted{periodLabel ? ` in the ${periodLabel}` : ""}: {withPolicy} in line with
-            the policy, {against} against{missed ? `, and ${missed} divisions they could have voted in but didn't` : ""}. The score (
+            the policy, {against} against{missed ? `, and ${missed} divisions held during their terms where they aren't recorded voting (absent, paired or on leave; the record doesn't say which)` : ""}. The score (
             {item.agreement.toFixed(0)}%) is They Vote For You&apos;s weighted measure across all years, so it can differ from these
             counts.{" "}
             <Link href={`/policies/${item.policy_id}`} className="link">
@@ -296,7 +306,7 @@ function PolicyRow({
                   </span>
                   <span className="whitespace-nowrap sm:text-right">
                     {v.vote === null ? (
-                      <span className="text-ink-2">Didn&apos;t vote</span>
+                      <span className="text-ink-2">Not recorded voting</span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5">
                         <span className="inline-block size-2.5 rounded-sm" style={{ background: inLine(v) ? "var(--inline)" : "var(--offline)" }} aria-hidden />

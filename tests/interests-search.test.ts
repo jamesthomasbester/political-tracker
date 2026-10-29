@@ -55,3 +55,28 @@ test("category filter and empty results", () => {
   const none = searchInterestsPage(db, { q: "no such thing" });
   assert.deepEqual([none.total, none.rows.length, none.from, none.pages], [0, 0, 0, 1]);
 });
+
+test("paging never repeats or skips rows, even when two members share a name", () => {
+  const db = fixture();
+  // Two different people both called "Test Bell".
+  db.prepare("INSERT INTO people (id, first_name, last_name, electorate, house, party, votes_possible) VALUES (9, 'Test', 'Bell', 'Other seat', 'representatives', 'Liberal', 1)").run();
+  db.prepare("INSERT INTO interest_statements (aph_id, person_id, chamber, display_name, method, unverified) VALUES ('B9', 9, 'house', 'Bell', 'pdf-text', 0)").run();
+  for (let i = 0; i < 37; i++) db.prepare("INSERT INTO interests (aph_id, category, holder, summary, fields) VALUES ('B9', 'gifts', 'spouse', ?, '{}')").run(`Twin ${i}`);
+  const all = searchInterestsPage(db, { pageSize: 1000 });
+  const seen: string[] = [];
+  for (let page = 1; page <= Math.ceil(all.total / 7); page++) {
+    for (const r of searchInterestsPage(db, { pageSize: 7, page }).rows) seen.push(`${r.kind}:${r.id}`);
+  }
+  assert.equal(seen.length, all.total);
+  assert.equal(new Set(seen).size, all.total);
+  assert.deepEqual(seen, all.rows.map((r) => `${r.kind}:${r.id}`));
+});
+
+test("holders stay distinct and removals aren't subtracted from statement items", () => {
+  const db = fixture();
+  db.prepare("INSERT INTO interest_alterations (aph_id, kind, category, holder, details, date) VALUES ('A0', 'deletion', 'shareholdings', 'spouse', 'Sold Item 1', '2026-02-01')").run();
+  const r = searchInterestsPage(db, { q: "Item 1" });
+  const kinds = r.rows.map((x) => x.kind);
+  assert.ok(kinds.includes("statement") && kinds.includes("deletion"), "both the original item and the removal are kept");
+  assert.equal(r.rows.find((x) => x.kind === "deletion")!.holder, "spouse");
+});
