@@ -313,6 +313,8 @@ export type Suburb = { locality: string; suburb: string; state: string; electora
  * With `prefix`, matches names starting with `name` instead, for suggestions.
  */
 export function findSuburbs(name: string, opts: { state?: string; prefix?: boolean; limit?: number } = {}): Suburb[] {
+  // A database published before suburbs were added has no table yet; search by everything else until the next ingest.
+  if (!getDb().prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'suburb_electorates'").get()) return [];
   return getDb()
     .prepare(
       `SELECT locality, suburb, state, GROUP_CONCAT(electorate, ', ') AS electorates
