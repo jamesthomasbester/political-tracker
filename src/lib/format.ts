@@ -239,3 +239,23 @@ export function positionLabel(category: string | null | undefined, agreement: nu
 export function isNotEnough(category: string | null | undefined): boolean {
   return category === "not_enough";
 }
+
+const STATE_ABBRS = ["NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT", "ACT"];
+
+/**
+ * Splits a suburb search like "Ascot Vale VIC 3032" or "richmond, vic" into the suburb name
+ * and an optional state. A trailing postcode is dropped: the suburb alone is more precise.
+ */
+export function parseSuburbQuery(q: string): { name: string; state?: string } {
+  let name = q.replace(/[\s,]+\d{3,4}$/, "").trim();
+  const m = name.match(/^(.+?)[\s,]+([a-z]{2,3})$/i);
+  const state = m && STATE_ABBRS.includes(m[2].toUpperCase()) ? m[2].toUpperCase() : undefined;
+  if (state) name = m![1];
+  return { name: name.replace(/,$/, "").trim(), ...(state && { state }) };
+}
+
+/** "Richmond (Mackay - Qld)" -> "near Mackay": the ABS's disambiguating region, if it has one beyond the state. */
+export function localityRegion(locality: string): string | null {
+  const region = locality.match(/\((.+) - [^)]+\)$/)?.[1];
+  return region ? `near ${region}` : null;
+}

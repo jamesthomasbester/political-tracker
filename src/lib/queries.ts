@@ -284,14 +284,49 @@ export type PostcodeMatch = { electorate: string; state: string; share: number; 
 
 /** Electorates overlapping a postcode, largest share of residents first, with their sitting member. */
 export function lookupPostcode(postcode: string): PostcodeMatch[] {
-  const db = getDb();
-  const rows = db
+  const rows = getDb()
     .prepare("SELECT electorate, state, share FROM postcode_electorates WHERE postcode = ? ORDER BY share DESC")
     .all(postcode) as { electorate: string; state: string; share: number }[];
-  const member = db.prepare(
+  return withMembers(rows);
+}
+
+/** Electorates overlapping a suburb (by its full ABS locality name), largest share of residents first. */
+export function lookupSuburb(locality: string): PostcodeMatch[] {
+  const rows = getDb()
+    .prepare("SELECT electorate, state, share FROM suburb_electorates WHERE locality = ? ORDER BY share DESC")
+    .all(locality) as { electorate: string; state: string; share: number }[];
+  return withMembers(rows);
+}
+
+function withMembers(rows: { electorate: string; state: string; share: number }[]): PostcodeMatch[] {
+  const member = getDb().prepare(
     `SELECT p.* FROM people p WHERE p.house = 'representatives' AND p.electorate = ? AND ${CURRENT}`,
   );
   return rows.map((r) => ({ ...r, member: member.get(r.electorate) as Person | undefined }));
+}
+
+export type Suburb = { locality: string; suburb: string; state: string; electorates: string };
+
+/**
+ * Suburbs named exactly `name` (ignoring case), or whose full ABS name is `name`, such as
+ * "Richmond (Vic.)". A common name like "Richmond" finds one per state, or more.
+ * With `prefix`, matches names starting with `name` instead, for suggestions.
+ */
+export function findSuburbs(name: string, opts: { state?: string; prefix?: boolean; limit?: number } = {}): Suburb[] {
+  return getDb()
+    .prepare(
+      `SELECT locality, suburb, state, GROUP_CONCAT(electorate, ', ') AS electorates
+       FROM (SELECT * FROM suburb_electorates ORDER BY share DESC)
+       WHERE ${opts.prefix ? "suburb LIKE @like ESCAPE '\\'" : "(suburb = @name OR locality = @name COLLATE NOCASE)"}
+         AND (@state IS NULL OR state = @state)
+       GROUP BY locality ORDER BY suburb, state, locality LIMIT @limit`,
+    )
+    .all({
+      name,
+      like: `${name.replace(/[\\%_]/g, "\\$&")}%`,
+      state: opts.state ?? null,
+      limit: opts.limit ?? 50,
+    }) as Suburb[];
 }
 
 /** TVFY names some Senate "electorates" by abbreviation and others in full. */

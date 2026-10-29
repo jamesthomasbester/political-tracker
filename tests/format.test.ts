@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatMargin, residentShare, partyAbbr, displayName } from "../src/lib/format";
+import { formatMargin, residentShare, partyAbbr, displayName, parseSuburbQuery, localityRegion } from "../src/lib/format";
 
 test("close margins never round to zero", () => {
   assert.equal(formatMargin(0.0384), "0.04 pts");
@@ -30,4 +30,14 @@ test("TVFY's category wins over the score at band edges", () => {
   // TVFY placed a 95% score in for2; recomputing from the score would say for3.
   assert.equal(positionLabel("for2", 95), "Voted almost always for");
   assert.equal(positionLabel(null, 95), "Voted consistently for"); // fallback only when no category is stored
+});
+
+test("suburb searches accept a trailing state and postcode", () => {
+  assert.deepEqual(parseSuburbQuery("Ascot Vale"), { name: "Ascot Vale" });
+  assert.deepEqual(parseSuburbQuery("Ascot Vale VIC 3032"), { name: "Ascot Vale", state: "VIC" });
+  assert.deepEqual(parseSuburbQuery("richmond, vic"), { name: "richmond", state: "VIC" });
+  // A short last word that isn't a state stays part of the name.
+  assert.deepEqual(parseSuburbQuery("Mount Isa"), { name: "Mount Isa" });
+  assert.equal(localityRegion("Richmond (Mackay - Qld)"), "near Mackay");
+  assert.equal(localityRegion("Richmond (Vic.)"), null);
 });

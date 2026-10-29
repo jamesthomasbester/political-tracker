@@ -43,12 +43,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ThemeToggle />
               <form action="/" role="search" className="order-first flex w-full min-w-0 sm:order-none sm:w-auto">
                 <label htmlFor="site-search" className="sr-only">
-                  Search by postcode, member or electorate
+                  Search by suburb, postcode, member or electorate
                 </label>
                 <input
                   id="site-search"
                   name="q"
-                  placeholder="Postcode, member or electorate"
+                  placeholder="Suburb, postcode or member"
                   className="field min-h-10 w-full min-w-0 rounded-r-none sm:w-72"
                 />
                 <button className="btn-primary min-h-10 rounded-l-none px-3 text-sm">Search</button>
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               registers of interests from{" "}
               <a className="link" href="https://anucybernetics.github.io/peculiar-interests/">Peculiar Interests</a> (CC BY 4.0);
               federal results and donations from the Australian Electoral Commission; Victorian results from the VEC;
-              postcodes from the ABS (CC BY 4.0).{" "}
+              postcodes and suburbs from the ABS (CC BY 4.0).{" "}
               <Link className="link" href="/about">About the data</Link>
             </p>
           </div>

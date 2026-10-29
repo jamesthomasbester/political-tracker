@@ -83,6 +83,18 @@ CREATE TABLE IF NOT EXISTS postcode_electorates (
   PRIMARY KEY (postcode, electorate)
 );
 
+-- The same for suburbs and localities. locality is the ABS name, suffixed where a
+-- name repeats ("Richmond (Vic.)"); suburb is the plain name people search for.
+CREATE TABLE IF NOT EXISTS suburb_electorates (
+  locality   TEXT NOT NULL,
+  suburb     TEXT NOT NULL COLLATE NOCASE,
+  state      TEXT NOT NULL,
+  electorate TEXT NOT NULL,
+  share      REAL NOT NULL,
+  PRIMARY KEY (locality, electorate)
+);
+CREATE INDEX IF NOT EXISTS suburb_electorates_suburb ON suburb_electorates(suburb);
+
 -- Register of interests (from Peculiar Interests, see scripts/ingest-interests.ts).
 CREATE TABLE IF NOT EXISTS interest_statements (
   aph_id         TEXT PRIMARY KEY,
@@ -276,6 +288,14 @@ CREATE TABLE IF NOT EXISTS state_postcodes (
   district     TEXT NOT NULL,
   share        REAL NOT NULL,
   PRIMARY KEY (jurisdiction, postcode, district)
+);
+
+CREATE TABLE IF NOT EXISTS state_suburbs (
+  jurisdiction TEXT NOT NULL,
+  locality     TEXT NOT NULL,
+  district     TEXT NOT NULL,
+  share        REAL NOT NULL,
+  PRIMARY KEY (jurisdiction, locality, district)
 );
 
 CREATE TABLE IF NOT EXISTS person_party_branch (

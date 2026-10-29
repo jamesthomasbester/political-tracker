@@ -41,9 +41,10 @@ export function ingestVic(db: Database.Database) {
     no_longer_listed?: boolean;
   }[];
   const postcodes = csvRecords(fs.readFileSync("data/postcodes-vic.csv", "utf8"));
+  const suburbs = csvRecords(fs.readFileSync("data/suburbs-vic.csv", "utf8"));
 
   db.transaction(() => {
-    for (const t of ["state_candidates", "state_members", "state_contests", "state_districts", "state_postcodes"]) {
+    for (const t of ["state_candidates", "state_members", "state_contests", "state_districts", "state_postcodes", "state_suburbs"]) {
       db.prepare(`DELETE FROM ${t} WHERE ${t === "state_candidates" ? "election_id = ?" : "jurisdiction = ?"}`).run(
         t === "state_candidates" ? election.id : J,
       );
@@ -63,6 +64,8 @@ export function ingestVic(db: Database.Database) {
       regions.set(p.district, p.region);
       insertPostcode.run(J, p.postcode, p.district, Number(p.share));
     }
+    const insertSuburb = db.prepare("INSERT INTO state_suburbs (jurisdiction, locality, district, share) VALUES (?, ?, ?, ?)");
+    for (const s of suburbs) insertSuburb.run(J, s.locality, s.district, Number(s.share));
 
     const insertDistrict = db.prepare("INSERT INTO state_districts (jurisdiction, district, region) VALUES (?, ?, ?)");
     for (const d of new Set(results.map((r) => r.district))) insertDistrict.run(J, d, regions.get(d) ?? null);

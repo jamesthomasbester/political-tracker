@@ -102,6 +102,12 @@ export function statePostcodeDistricts(jurisdiction: string, postcode: string) {
     .all(jurisdiction, postcode) as { district: string; share: number }[];
 }
 
+export function stateSuburbDistricts(jurisdiction: string, locality: string) {
+  return getDb()
+    .prepare("SELECT district, share FROM state_suburbs WHERE jurisdiction = ? AND locality = ? ORDER BY share DESC")
+    .all(jurisdiction, locality) as { district: string; share: number }[];
+}
+
 export function stateDistrictPostcodes(jurisdiction: string, district: string) {
   return getDb()
     .prepare("SELECT postcode, share FROM state_postcodes WHERE jurisdiction = ? AND district = ? ORDER BY postcode")

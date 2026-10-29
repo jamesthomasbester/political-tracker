@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { listSenators, lookupPostcode, type Person } from "@/lib/queries";
+import { listSenators, lookupPostcode, lookupSuburb, type PostcodeMatch, type Person, type Suburb } from "@/lib/queries";
 import { PartyBadge, partyColor } from "./viz";
-import { listStateElections, statePostcodeDistricts } from "@/lib/state";
+import { listStateElections, statePostcodeDistricts, stateSuburbDistricts } from "@/lib/state";
 import { participation, residentShare, slugify } from "@/lib/format";
 
 const AEC_FINDER = "https://electorate.aec.gov.au/";
@@ -22,6 +22,39 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
     );
   }
 
+  return (
+    <AreaResult
+      name={`Postcode ${postcode}`}
+      matches={matches}
+      stateDistricts={(jurisdiction) => statePostcodeDistricts(jurisdiction, postcode)}
+      footnote="Postcode boundaries are approximated from ABS 2021 postal areas and matched to electorate boundaries used at the 2025 federal election, weighted by 2021 Census population."
+    />
+  );
+}
+
+/** The same, for one suburb or locality. */
+export function SuburbResult({ suburb }: { suburb: Suburb }) {
+  return (
+    <AreaResult
+      name={`${suburb.suburb}, ${suburb.state}`}
+      matches={lookupSuburb(suburb.locality)}
+      stateDistricts={(jurisdiction) => stateSuburbDistricts(jurisdiction, suburb.locality)}
+      footnote="Suburb boundaries are the ABS 2021 suburbs and localities, matched to electorate boundaries used at the 2025 federal election and weighted by 2021 Census population."
+    />
+  );
+}
+
+function AreaResult({
+  name,
+  matches,
+  stateDistricts,
+  footnote,
+}: {
+  name: string;
+  matches: PostcodeMatch[];
+  stateDistricts: (jurisdiction: string) => { district: string; share: number }[];
+  footnote: string;
+}) {
   const split = matches.length > 1;
   const states = [...new Set(matches.map((m) => m.state))];
 
@@ -30,14 +63,13 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
       <section className="border-t border-ink/80 pt-5">
         <h2 className="serif text-2xl font-semibold sm:text-[1.75rem]">
           {split
-            ? `Postcode ${postcode} is split across ${matches.length} electorates`
-            : `Postcode ${postcode} is in the electorate of ${matches[0].electorate}`}
+            ? `${name} is split across ${matches.length} electorates`
+            : `${name} is in the electorate of ${matches[0].electorate}`}
         </h2>
         {split && (
           <p className="mt-1 text-sm text-ink-2">
-            Which one you&apos;re in depends on your street address. Each bar shows the share of the postcode&apos;s
-            residents living in each electorate. To confirm yours, use the{" "}
-            <a className="link" href={AEC_FINDER}>AEC electorate finder</a>.
+            Which one you&apos;re in depends on your street address. Each bar shows the share of residents living in
+            each electorate. To confirm yours, use the <a className="link" href={AEC_FINDER}>AEC electorate finder</a>.
           </p>
         )}
 
@@ -66,16 +98,13 @@ export function PostcodeResult({ postcode }: { postcode: string }) {
         </ul>
       </section>
 
-      <StateElections postcode={postcode} />
+      <StateElections area={name} stateDistricts={stateDistricts} />
 
       {states.map((state) => (
         <Senators key={state} state={state} />
       ))}
 
-      <p className="text-xs text-muted">
-        Postcode boundaries are approximated from ABS 2021 postal areas and matched to electorate boundaries used at
-        the 2025 federal election, weighted by 2021 Census population.
-      </p>
+      <p className="text-xs text-muted">{footnote}</p>
     </div>
   );
 }
@@ -137,12 +166,18 @@ function Senators({ state }: { state: string }) {
   );
 }
 
-/** Upcoming state elections covering this postcode, with its district(s). */
-function StateElections({ postcode }: { postcode: string }) {
+/** Upcoming state elections covering this area, with its district(s). */
+function StateElections({
+  area,
+  stateDistricts,
+}: {
+  area: string;
+  stateDistricts: (jurisdiction: string) => { district: string; share: number }[];
+}) {
   const today = new Date().toISOString().slice(0, 10);
   const items = listStateElections()
     .filter((e) => e.date >= today)
-    .map((e) => ({ e, districts: statePostcodeDistricts(e.jurisdiction, postcode) }))
+    .map((e) => ({ e, districts: stateDistricts(e.jurisdiction) }))
     .filter((x) => x.districts.length > 0);
   if (items.length === 0) return null;
   return (
@@ -154,7 +189,7 @@ function StateElections({ postcode }: { postcode: string }) {
           </p>
           <h2 className="mt-1 text-xl font-semibold">{e.name}</h2>
           <p className="mt-1 text-sm text-ink-2">
-            {districts.length === 1 ? "Your state district:" : `Postcode ${postcode} is split across ${districts.length} state districts:`}
+            {districts.length === 1 ? "Your state district:" : `${area} is split across ${districts.length} state districts:`}
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {districts.map((d) => (
