@@ -83,6 +83,25 @@ export function getPerson(id: number): Person | undefined {
   return getDb().prepare("SELECT * FROM people WHERE id = ?").get(id) as Person | undefined;
 }
 
+export type ServiceTerm = { house: string; start_date: string; end_date: string | null; reason: string | null };
+export type OfficeTerm = { kind: "minister" | "shadow"; role: string; start_date: string; end_date: string | null; corrected: number };
+
+/** Terms in each chamber and ministerial or shadow roles, most recent first. */
+export function getCareer(personId: number): { terms: ServiceTerm[]; offices: OfficeTerm[] } {
+  const db = getDb();
+  return {
+    terms: db
+      .prepare("SELECT house, start_date, end_date, reason FROM service_terms WHERE person_id = ? ORDER BY start_date DESC")
+      .all(personId) as ServiceTerm[],
+    offices: db
+      .prepare(
+        `SELECT kind, role, start_date, end_date, corrected FROM office_terms WHERE person_id = ?
+         ORDER BY end_date IS NOT NULL, COALESCE(end_date, start_date) DESC, start_date DESC, role`,
+      )
+      .all(personId) as OfficeTerm[],
+  };
+}
+
 export function getPolicyPositions(personId: number): PolicyPosition[] {
   return getDb()
     .prepare(

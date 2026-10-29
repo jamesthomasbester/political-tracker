@@ -23,12 +23,12 @@ export function parseOaDate(s: string): string | null {
   return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
 }
 
-const TITLES = /\b(the|hon|mr|mrs|ms|miss|dr|senator|sir|dame|lady|qc|sc|am|ao|ac|mp)\b\.?/g;
+const TITLES = /\b(the|hon|mr|mrs|ms|miss|dr|senator|sir|dame|lady|qc|kc|sc|am|ao|ac|csc|mp)\b\.?/g;
 
 export function normaliseName(s: string): string {
   return s
     .toLowerCase()
-    .replace(/[.,']/g, " ")
+    .replace(/[.,'’]/g, " ")
     .replace(TITLES, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -60,13 +60,25 @@ export function nameIndex(peopleRows: string[][]): Map<string, number | null> {
   return index;
 }
 
-/** Exact spelling first, then first and last name alone. */
+/**
+ * Exact spelling first, then first and last name alone, then a shortened first
+ * name (Matt → Matthew) when exactly one person with that surname fits.
+ */
 export function lookupName(names: Map<string, number | null>, name: string): number | null {
   const n = normaliseName(name);
   const exact = names.get(n);
   if (exact !== undefined) return exact;
   const parts = n.split(" ");
-  return names.get(`~${parts[0]} ${parts[parts.length - 1]}`) ?? names.get(`${parts[0]} ${parts[parts.length - 1]}`) ?? null;
+  const [first, last] = [parts[0], parts[parts.length - 1]];
+  const short = names.get(`~${first} ${last}`) ?? names.get(`${first} ${last}`);
+  if (short !== undefined) return short;
+  if (first.length < 3) return null;
+  const fits = new Set<number | null>();
+  for (const [key, id] of names) {
+    const k = key.replace(/^~/, "").split(" ");
+    if (k[k.length - 1] === last && k[0].startsWith(first)) fits.add(id);
+  }
+  return fits.size === 1 ? [...fits][0] : null;
 }
 
 /**
@@ -94,4 +106,63 @@ export function parseTerms(
     terms.push({ personCount, house, from, to: parseOaDate(r[7] ?? ""), reason: reason === "still_in_office" ? null : reason });
   }
   return { terms, unmatched };
+}
+
+export type OaOffice = {
+  personCount: number;
+  kind: "minister" | "shadow";
+  role: string;
+  from: string;
+  to: string | null;
+};
+
+/** "23/05/2022" → "2022-05-23". */
+export function parseSlashDate(s: string): string | null {
+  const m = s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
+}
+
+/** Roles from ministers.csv or shadow-ministers.csv rows (Name, From, To, role). */
+export function parseOffices(
+  rows: string[][],
+  kind: OaOffice["kind"],
+  names: Map<string, number | null>,
+): { offices: OaOffice[]; unmatched: string[] } {
+  const offices: OaOffice[] = [];
+  const unmatched: string[] = [];
+  for (const [name = "", fromRaw = "", toRaw = "", role = ""] of rows) {
+    const from = parseSlashDate(fromRaw);
+    if (!name.trim() || !from || !role.trim()) continue; // header, blank and comment rows
+    const personCount = lookupName(names, name);
+    if (!personCount) {
+      unmatched.push(name.trim());
+      continue;
+    }
+    offices.push({ personCount, kind, role: role.trim(), from, to: parseSlashDate(toRaw) });
+  }
+  return { offices, unmatched };
+}
+
+export type OfficeCorrection = { role: string; from: string; to?: string | null; replaces_from?: string };
+
+/**
+ * Apply documented corrections for one person: a correction with
+ * `replaces_from` moves that role's start date; one without adds the role.
+ * Returns the corrected list and any correction that found nothing to replace.
+ */
+export function applyCorrections<T extends { role: string; from: string; to: string | null; corrected?: boolean }>(
+  offices: T[],
+  corrections: OfficeCorrection[],
+  make: (c: OfficeCorrection) => T,
+): { offices: T[]; unused: OfficeCorrection[] } {
+  const out = offices.map((o) => ({ ...o }));
+  const unused: OfficeCorrection[] = [];
+  for (const c of corrections) {
+    if (c.replaces_from) {
+      const hit = out.find((o) => o.role === c.role && o.from === c.replaces_from);
+      if (hit) (hit.from = c.from), (hit.corrected = true);
+      else unused.push(c);
+    } else if (!out.some((o) => o.role === c.role && o.from === c.from)) out.push({ ...make(c), corrected: true });
+  }
+  return { offices: out, unused };
 }

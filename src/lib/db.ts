@@ -294,6 +294,18 @@ CREATE TABLE IF NOT EXISTS service_terms (
   PRIMARY KEY (person_id, house, start_date)
 );
 
+-- Ministerial and shadow ministerial roles (OpenAustralia ministers.csv, shadow-ministers.csv,
+-- with documented corrections from data/ministry-corrections.json).
+CREATE TABLE IF NOT EXISTS office_terms (
+  person_id  INTEGER NOT NULL REFERENCES people(id),
+  kind       TEXT NOT NULL,               -- 'minister' | 'shadow'
+  role       TEXT NOT NULL,
+  start_date TEXT NOT NULL,
+  end_date   TEXT,                        -- NULL while current
+  corrected  INTEGER NOT NULL DEFAULT 0,  -- 1 if the dates come from a correction
+  PRIMARY KEY (person_id, kind, role, start_date)
+);
+
 -- Time in the chair as Speaker (from data/presiding-officers.json).
 CREATE TABLE IF NOT EXISTS presiding_terms (
   person_id  INTEGER NOT NULL REFERENCES people(id),

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chamberService, termSpans, withinService } from "../src/lib/eligibility";
-import { lookupName, nameIndex, parseOaDate, parseTerms } from "../src/lib/oa-terms";
+import { applyCorrections, lookupName, nameIndex, parseOaDate, parseOffices, parseTerms } from "../src/lib/oa-terms";
 
 // Synthetic fixtures only.
 test("recorded terms are used when present, and a gap between terms isn't service", () => {
@@ -72,4 +72,54 @@ test("terms match people by their own id, exact name, or unambiguous first and l
     { personCount: 3, house: "representatives", from: "2025-05-03", to: null, reason: null },
   ]);
   assert.deepEqual(unmatched, ["Robin Jay Example"]);
+});
+
+test("ministerial roles parse from the ministers file, skipping header and blank rows", () => {
+  const names = nameIndex([["1", "X1", "Alex Quentin Sample"]]);
+  const { offices, unmatched } = parseOffices(
+    [
+      ["Name", "From", "To", "Ministers"],
+      ["", "", "", ""],
+      ["The Hon Dr Alex Sample MP", "01/06/2022", "", "Treasurer"],
+      ["Senator the Hon Nobody Known", "01/06/2022", "13/05/2025", "Minister for Things"],
+    ],
+    "minister",
+    names,
+  );
+  assert.deepEqual(offices, [{ personCount: 1, kind: "minister", role: "Treasurer", from: "2022-06-01", to: null }]);
+  assert.deepEqual(unmatched, ["Senator the Hon Nobody Known"]);
+});
+
+test("a correction moves one role's start date and is marked; an unmatched correction is reported", () => {
+  const rows = [
+    { role: "Treasurer", from: "2022-06-01", to: null },
+    { role: "Minister for Things", from: "2022-06-01", to: null },
+  ];
+  const { offices, unused } = applyCorrections(
+    rows,
+    [
+      { role: "Treasurer", from: "2022-05-23", replaces_from: "2022-06-01" },
+      { role: "Attorney-General", from: "2022-05-23", to: "2022-06-01" },
+      { role: "Prime Minister", from: "2022-05-23", replaces_from: "2022-06-01" },
+    ],
+    (c) => ({ role: c.role, from: c.from, to: c.to ?? null }),
+  );
+  assert.deepEqual(offices, [
+    { role: "Treasurer", from: "2022-05-23", to: null, corrected: true },
+    { role: "Minister for Things", from: "2022-06-01", to: null },
+    { role: "Attorney-General", from: "2022-05-23", to: "2022-06-01", corrected: true },
+  ]);
+  assert.equal(unused.length, 1);
+  assert.equal(rows[0].from, "2022-06-01", "input rows aren't changed");
+});
+
+test("a shortened first name matches only when one person fits", () => {
+  const names = nameIndex([
+    ["1", "X1", "Matthew Sample"],
+    ["2", "X2", "Pat Example"],
+    ["3", "X3", "Patricia Example"],
+  ]);
+  assert.equal(lookupName(names, "Senator the Hon Matt Sample"), 1);
+  assert.equal(lookupName(names, "Patr Example"), 3);
+  assert.equal(lookupName(names, "Pa Example"), null, "too short to guess");
 });

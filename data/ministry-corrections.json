@@ -1,0 +1,18 @@
+{
+  "about": "Corrections applied on top of OpenAustralia's ministers.csv. OpenAustralia dates the first Albanese ministry from 1 June 2022, when the full ministry was sworn in, but five ministers were sworn in two days after the election, on 23 May 2022, as an interim ministry. 'replaces_from' names the OpenAustralia start date being corrected; entries without it add a role OpenAustralia doesn't list.",
+  "sources": [
+    { "label": "Parliamentary Handbook ministries table (aph.gov.au), as viewed by the site owner, showing 23/05/2022 start dates", "url": "https://handbook.aph.gov.au/", "accessed": "2026-10-29" },
+    { "label": "Wikipedia: First Albanese ministry, 'Initial arrangement' (citing the PM&C ministry list of 23 May 2022 and ABC News)", "url": "https://en.wikipedia.org/wiki/First_Albanese_ministry", "accessed": "2026-10-29" }
+  ],
+  "corrections": [
+    { "person": "Anthony Albanese", "role": "Prime Minister", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Richard Marles", "role": "Deputy Prime Minister", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Jim Chalmers", "role": "Treasurer", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Penny Wong", "role": "Minister for Foreign Affairs", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Katy Gallagher", "role": "Minister for Finance", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Katy Gallagher", "role": "Minister for Women", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Katy Gallagher", "role": "Vice-President of the Executive Council", "from": "2022-05-23", "replaces_from": "2022-06-01" },
+    { "person": "Richard Marles", "role": "Minister for Employment", "from": "2022-05-23", "to": "2022-06-01", "note": "Interim ministry only" },
+    { "person": "Katy Gallagher", "role": "Attorney-General", "from": "2022-05-23", "to": "2022-06-01", "note": "Interim ministry only" }
+  ]
+}

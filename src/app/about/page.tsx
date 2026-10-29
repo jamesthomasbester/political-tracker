@@ -175,6 +175,23 @@ export default function AboutPage() {
             </dd>
           </div>
           <div>
+            <dt className="font-semibold text-ink">Terms of service and ministerial roles</dt>
+            <dd>
+              Dates in Parliament and ministerial and shadow ministerial roles come from{" "}
+              <a href="https://github.com/openaustralia/openaustralia-parser/tree/master/data" className="link">
+                OpenAustralia&apos;s hand-maintained records
+              </a>
+              , which follow the Parliamentary Handbook. They are checked against They Vote For You&apos;s list of current
+              roles each time the data is refreshed. One documented correction is applied: OpenAustralia dates the first
+              Albanese ministry from 1 June 2022, but Anthony Albanese, Richard Marles, Jim Chalmers, Penny Wong and Katy
+              Gallagher were sworn in on 23 May 2022 as an interim ministry (
+              <a href="https://en.wikipedia.org/wiki/First_Albanese_ministry" className="link">
+                First Albanese ministry
+              </a>
+              , and the Parliamentary Handbook&apos;s ministries table). Corrected dates are marked on member pages.
+            </dd>
+          </div>
+          <div>
             <dt className="font-semibold text-ink">Voted differently from party colleagues (calculated, v1)</dt>
             <dd>
               Compares a vote with how the member&apos;s party colleagues voted in the same division, using the party they

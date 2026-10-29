@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPerson, getPolicyPositions, getPolicyVotes, getRecentVotes, type PolicyVote } from "@/lib/queries";
+import { getCareer, getPerson, getPolicyPositions, getPolicyVotes, getRecentVotes, type PolicyVote } from "@/lib/queries";
 import { PARTICIPATION_DEFINITION, formatDate, pct, shortDate, splitDivisionName } from "@/lib/format";
 import topicData from "../../../../data/policy-topics.json";
 import { Callout, Card, Chip, RowList, StatStrip, WithAside } from "@/components/ui";
 import { PolicyRecord } from "@/components/PolicyRecord";
+import { Career } from "@/components/Career";
 
 export const dynamic = "force-dynamic";
 
@@ -136,6 +137,8 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
           </Card>
         }
       />
+
+      <Career {...getCareer(person.id)} />
     </div>
   );
 }

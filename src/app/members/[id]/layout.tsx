@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPerson, personState } from "@/lib/queries";
-import { houseLabel, partyName } from "@/lib/format";
+import { getCareer, getPerson, personState } from "@/lib/queries";
+import { formatDate, houseLabel, partyName } from "@/lib/format";
 import { Chip, Eyebrow, Initials, Kicker } from "@/components/ui";
 import { partyColor } from "@/components/viz";
 import { Tabs } from "@/components/Tabs";
@@ -12,6 +12,8 @@ export default async function MemberLayout({ children, params }: { children: Rea
   if (!person) notFound();
 
   const offices: string[] = person.offices ? JSON.parse(person.offices) : [];
+  // When each current role began, where the role records have it.
+  const since = new Map(getCareer(person.id).offices.filter((o) => !o.end_date).map((o) => [o.role, o.start_date]));
   const state = personState(person);
   const base = `/members/${person.id}`;
   const role = person.house === "senate" ? `Senator for ${person.electorate}` : `Member for ${person.electorate}`;
@@ -40,7 +42,10 @@ export default async function MemberLayout({ children, params }: { children: Rea
             {offices.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {offices.map((o) => (
-                  <Chip key={o}>{o}</Chip>
+                  <Chip key={o}>
+                    {o}
+                    {since.has(o) && <span className="font-normal text-ink-2"> · since {formatDate(since.get(o)!)}</span>}
+                  </Chip>
                 ))}
               </div>
             )}

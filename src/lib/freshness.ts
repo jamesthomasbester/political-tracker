@@ -16,7 +16,7 @@ export function freshness(attempted: string | undefined, succeeded: string | und
 
 export const SOURCES = [
   { key: "votes", success: "updated_at", label: "Votes, people and policy scores", source: "They Vote For You API" },
-  { key: "service", success: "service_updated_at", label: "Members' terms of service", source: "OpenAustralia (openaustralia-parser data)" },
+  { key: "service", success: "service_updated_at", label: "Terms of service and ministerial roles", source: "OpenAustralia (openaustralia-parser data)" },
   { key: "interests", success: "interests_updated_at", label: "Registers of interests", source: "Peculiar Interests (ANU)" },
   { key: "elections", success: "elections_updated_at", label: "Federal election results and candidates", source: "AEC tally room" },
   { key: "donations", success: "donations_updated_at", label: "Donations", source: "AEC Transparency Register" },
