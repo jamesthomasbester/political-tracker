@@ -1,5 +1,5 @@
 import "server-only";
-import { getDb } from "./db";
+import { getDb, hasTable } from "./db";
 import { chamberService, withinService, type Span, type Term } from "./eligibility";
 import { partyLine, type PartyLine } from "./party-line";
 
@@ -314,7 +314,7 @@ export type Suburb = { locality: string; suburb: string; state: string; electora
  */
 export function findSuburbs(name: string, opts: { state?: string; prefix?: boolean; limit?: number } = {}): Suburb[] {
   // A database published before suburbs were added has no table yet; search by everything else until the next ingest.
-  if (!getDb().prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'suburb_electorates'").get()) return [];
+  if (!hasTable("suburb_electorates")) return [];
   return getDb()
     .prepare(
       `SELECT locality, suburb, state, GROUP_CONCAT(electorate, ', ') AS electorates

@@ -33,6 +33,9 @@ Ingest options:
 | `/members/[id]/donations` | Their own candidate and annual returns, plus their party branch's donors, each shown as a separate recipient |
 | `/members/[id]/interests` | Their full register of interests, plus every change notified since |
 | `/interests` | Search every parliamentarian's declarations (e.g. "Qantas"), category overview, latest declarations |
+| `/donations` | Who gave and who received the most declared donations each financial year (AEC annual returns), plus candidates' election-return gifts |
+| `/donations/donors/[slug]` | Every declared donation from one donor, all years and spellings combined |
+| `/donations/recipients/[name]` | A party branch, associated entity, third party or MP's declared donors by year |
 | `/electorates/[name]` | Sitting member, next-election candidates, last result (first preferences and final two), postcodes |
 | `/elections` | Upcoming elections, next-election candidates, and every federal seat ranked by margin |
 | `/elections/vic-2026` | Victorian state election: key dates, postcode finder, all 88 districts by margin, who's running |

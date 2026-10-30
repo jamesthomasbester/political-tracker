@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { donorTotals, resolveRecipient, returnState } from "../src/lib/donations";
+import { donorKey, donorTotals, recipientType, resolveRecipient, returnState } from "../src/lib/donations";
 
 test("no return is 'missing', not zero", () => {
   assert.deepEqual(returnState(undefined, []), { kind: "missing" });
@@ -62,4 +62,27 @@ test("duplicate-looking gifts (same donor, date and amount) are kept as separate
     { donor: "Badger, Keith and Debby", date: "2022-04-14", value: 1500 },
   ]);
   assert.deepEqual([rows[0].gifts, rows[0].value], [2, 3000]);
+});
+
+test("donor keys merge spellings of one donor (real AEC examples)", () => {
+  const same = (...names: string[]) => assert.equal(new Set(names.map(donorKey)).size, 1, names.join(" | "));
+  same("Climate 200", "Climate 200 Pty", "CLIMATE 200 PTY LTD", "Climate 200 Pty Limited", "Climate 200 Pty Limited - Donation");
+  same("Cormack Foundation Pty Ltd", "The Cormack Foundation Pty Ltd", "Cormack Foundation Pty. Ltd.");
+  same("Free Enterprise Foundation, The", "The Free Enterprise Foundation");
+  same("PRATT HOLDINGS PROPRIETARY LIMITED", "Pratt Holdings");
+  same("Shop, Distributive & Allied Employees' Association", "SHOP DISTRIBUTIVE AND ALLIED EMPLOYEES ASSOCIATION");
+  same("Pauline Hanson's One Nation Ltd", "Pauline Hanson’s One Nation");
+});
+
+test("donor keys never merge different donors", () => {
+  assert.notEqual(donorKey("Coal Australia Limited"), donorKey("Coal Australia Holdings"));
+  assert.notEqual(donorKey("Labor Holdings Pty Ltd"), donorKey("Labor Services & Holding Pty Ltd"));
+  assert.notEqual(donorKey("Climate 200"), donorKey("Climate 2000"));
+});
+
+test("AEC return types map to recipient types", () => {
+  assert.equal(recipientType("Political Party Return"), "party");
+  assert.equal(recipientType("Significant Third Party Return"), "third-party");
+  assert.equal(recipientType("Member of HOR Return"), "member");
+  assert.equal(recipientType("Donor Return"), null);
 });

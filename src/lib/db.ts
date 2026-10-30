@@ -226,6 +226,30 @@ CREATE TABLE IF NOT EXISTS party_receipts (
 );
 CREATE INDEX IF NOT EXISTS party_receipts_party ON party_receipts(party, financial_year);
 
+-- Every donation declared in an annual return (parties, associated entities, third parties,
+-- campaigners, MPs), all years. Only receipts the recipient declared as "Donation Received".
+CREATE TABLE IF NOT EXISTS annual_donations (
+  financial_year TEXT NOT NULL,
+  recipient      TEXT NOT NULL,
+  recipient_type TEXT NOT NULL,          -- 'party' | 'associated-entity' | 'third-party' | 'campaigner' | 'member'
+  donor          TEXT NOT NULL,          -- as written on the return
+  donor_key      TEXT NOT NULL,          -- see donorKey() in src/lib/donations.ts
+  value          REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS annual_donations_year ON annual_donations(financial_year);
+CREATE INDEX IF NOT EXISTS annual_donations_donor ON annual_donations(donor_key);
+CREATE INDEX IF NOT EXISTS annual_donations_recipient ON annual_donations(recipient);
+
+-- Organisations that lodge their own returns, so a donor that is one of them can be labelled:
+-- party branches, associated entities (with the parties they're associated with) and third parties.
+CREATE TABLE IF NOT EXISTS disclosure_entities (
+  name_key   TEXT NOT NULL,              -- donorKey() of the name
+  name       TEXT NOT NULL,
+  type       TEXT NOT NULL,              -- 'party' | 'associated-entity' | 'third-party' | 'campaigner'
+  associated TEXT,                       -- associated entities: the parties named on their returns
+  PRIMARY KEY (name_key, type)
+);
+
 -- Which party branch a member belongs to, derived from candidate returns.
 -- State elections (Victoria first), loaded from data/vic/ by scripts/ingest-vic.ts.
 CREATE TABLE IF NOT EXISTS state_elections (
@@ -367,6 +391,14 @@ export function getDb(): Database.Database {
     readonlyDb = new Database(/*turbopackIgnore: true*/ DB_PATH, { readonly: true, fileMustExist: true });
   }
   return readonlyDb;
+}
+
+/**
+ * Whether the database has a table. The site is built against the last published database,
+ * which lacks tables added since; pages check this to show "not loaded yet" rather than error.
+ */
+export function hasTable(name: string): boolean {
+  return !!getDb().prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name);
 }
 
 /** Writable handle for ingestion scripts; creates the schema if needed. */

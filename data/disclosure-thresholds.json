@@ -1,0 +1,15 @@
+{
+  "source_url": "https://www.aec.gov.au/Parties_and_Representatives/public_funding/threshold.htm",
+  "accessed": "2026-10-30",
+  "note": "Gifts above the threshold must be disclosed. Amounts are 'more than' the figure shown.",
+  "thresholds": {
+    "2025-26": 17300,
+    "2024-25": 16900,
+    "2023-24": 16300,
+    "2022-23": 15200,
+    "2021-22": 14500,
+    "2020-21": 14300,
+    "2019-20": 14000,
+    "2018-19": 13800
+  }
+}

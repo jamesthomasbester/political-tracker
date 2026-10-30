@@ -11,6 +11,8 @@
  * - Candidate election returns since the 2022 election, with itemised gifts
  * - Annual returns lodged by MPs and senators themselves
  * - Receipts of each party branch for the three latest financial years
+ * - Every donation declared in any annual return, all years, for the donations rankings
+ * - Which organisations lodge returns themselves (parties, associated entities, third parties)
  */
 import { unzipSync, strFromU8 } from "fflate";
 import { pathToFileURL } from "node:url";
@@ -18,6 +20,7 @@ import type Database from "better-sqlite3";
 import { openWritableDb, setMeta } from "../src/lib/db";
 import { csvRecords } from "../src/lib/csv";
 import { party } from "../src/lib/format";
+import { donorKey, recipientType } from "../src/lib/donations";
 
 const DOWNLOADS = "https://transparency.aec.gov.au/Download";
 const FIRST_EVENT_YEAR = 2022;
@@ -96,7 +99,8 @@ export async function ingestDonations(db: Database.Database) {
 
   db.transaction(() => {
     db.exec(`DELETE FROM candidate_donations; DELETE FROM donation_returns; DELETE FROM mp_receipts; DELETE FROM mp_returns;
-             DELETE FROM party_receipts; DELETE FROM person_party_branch;`);
+             DELETE FROM party_receipts; DELETE FROM person_party_branch; DELETE FROM annual_donations;
+             DELETE FROM disclosure_entities;`);
 
     for (const r of returns) {
       const info = insertReturn.run({
@@ -141,14 +145,51 @@ export async function ingestDonations(db: Database.Database) {
       insertPartyReceipt.run(r["Financial Year"], r["Recipient Name"], clean(r["Received From"]), r["Receipt Type"] || "Unspecified", Number(r.Value || 0));
     }
 
+    // Only what the recipient declared as a donation. Other receipts include public funding,
+    // investment income, loans and commercial payments, which would swamp the rankings.
+    const insertDonation = db.prepare(
+      "INSERT INTO annual_donations (financial_year, recipient, recipient_type, donor, donor_key, value) VALUES (?, ?, ?, ?, ?, ?)",
+    );
+    for (const r of receipts) {
+      const type = recipientType(r["Return Type"]);
+      if (r["Receipt Type"] !== "Donation Received" || !type) continue;
+      const donor = clean(r["Received From"]);
+      insertDonation.run(r["Financial Year"], clean(r["Recipient Name"]), type, donor, donorKey(donor), Number(r.Value || 0));
+    }
+    loadDisclosureEntities(db, annual);
+
     assignPartyBranches(db);
   })();
 
   const counts = db
-    .prepare("SELECT (SELECT COUNT(*) FROM donation_returns) r, (SELECT COUNT(*) FROM donation_returns WHERE person_id IS NOT NULL) m, (SELECT COUNT(*) FROM candidate_donations) g, (SELECT COUNT(*) FROM party_receipts) p")
-    .get() as { r: number; m: number; g: number; p: number };
+    .prepare(
+      `SELECT (SELECT COUNT(*) FROM donation_returns) r, (SELECT COUNT(*) FROM donation_returns WHERE person_id IS NOT NULL) m,
+       (SELECT COUNT(*) FROM candidate_donations) g, (SELECT COUNT(*) FROM party_receipts) p, (SELECT COUNT(*) FROM annual_donations) a`,
+    )
+    .get() as { r: number; m: number; g: number; p: number; a: number };
   setMeta(db, "donations_updated_at", new Date().toISOString());
-  console.log(`Donations: ${counts.r} candidate returns (${counts.m} matched to members), ${counts.g} itemised gifts, ${counts.p} party receipts`);
+  console.log(`Donations: ${counts.r} candidate returns (${counts.m} matched to members), ${counts.g} itemised gifts, ${counts.p} party receipts, ${counts.a} declared donations in annual returns`);
+}
+
+/**
+ * Organisations that lodge returns themselves, from the AEC's return lists. Associated entities
+ * carry the parties named on their latest return, so the rankings can say whose they are.
+ */
+function loadDisclosureEntities(db: Database.Database, annual: Record<string, Row[]>) {
+  const insert = db.prepare(
+    "INSERT OR REPLACE INTO disclosure_entities (name_key, name, type, associated) VALUES (?, ?, ?, ?)",
+  );
+  const oldestFirst = (rows: Row[] = []) => [...rows].sort((a, b) => fyStart(a["Financial Year"]) - fyStart(b["Financial Year"]));
+  // Oldest first, so the latest return's name and associations win.
+  for (const r of oldestFirst(annual["Party Returns"])) insert.run(donorKey(clean(r.Name)), clean(r.Name), "party", null);
+  for (const r of oldestFirst(annual["Associated Entity Returns"])) {
+    const parties = r.AssociatedParties.split(";").map((p) => clean(p)).filter(Boolean);
+    insert.run(donorKey(clean(r.Name)), clean(r.Name), "associated-entity", parties.length ? JSON.stringify(parties) : null);
+  }
+  for (const r of oldestFirst([...(annual["Significant Third Party Returns"] ?? []), ...(annual["Third Party Returns"] ?? [])])) {
+    const type = /campaigner/i.test(`${r["Return Type"] ?? ""} ${r.ClientType ?? ""}`) ? "campaigner" : "third-party";
+    insert.run(donorKey(clean(r.Name)), clean(r.Name), type, null);
+  }
 }
 
 /** Formal first names on returns vs the short forms members are known by. */

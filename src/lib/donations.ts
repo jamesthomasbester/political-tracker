@@ -80,3 +80,55 @@ export function giftsByMonth(gifts: Gift[]) {
   }
   return [...by.values()].sort((a, b) => a.month.localeCompare(b.month));
 }
+
+const COMPANY_SUFFIX = /(\s+(pty|proprietary|ltd|limited|inc|incorporated|co|company|corporation|corp|the))+$/;
+
+/**
+ * Groups spellings of one donor across returns: "Climate 200 Pty Ltd", "CLIMATE 200 PTY LTD" and
+ * "Climate 200" share a key. Only case, punctuation, "&"/"and", a leading or trailing "The", company
+ * suffixes and a trailing "- Donation" are ignored; nothing fuzzier, so different donors never merge.
+ * Expects HTML entities already decoded.
+ */
+export function donorKey(name: string): string {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/\s*-\s*donations?$/, "")
+    .replace(/&/g, " and ")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/^the\s+/, "")
+    .replace(COMPANY_SUFFIX, "")
+    .trim();
+}
+
+/** AEC return types, as stored in annual_donations.recipient_type. */
+export const RECIPIENT_TYPES = {
+  party: "Party",
+  "associated-entity": "Associated entity",
+  "third-party": "Third party",
+  campaigner: "Political campaigner",
+  member: "MP",
+} as const;
+export type RecipientType = keyof typeof RECIPIENT_TYPES;
+
+export function recipientType(aecReturnType: string): RecipientType | null {
+  if (aecReturnType === "Political Party Return") return "party";
+  if (aecReturnType === "Associated Entity Return") return "associated-entity";
+  if (aecReturnType === "Significant Third Party Return" || aecReturnType === "Third Party Return") return "third-party";
+  if (aecReturnType === "Political Campaigner Return") return "campaigner";
+  if (/^Member of|Senator/i.test(aecReturnType)) return "member";
+  return null;
+}
+
+/** "2024-25" -> "2024–25" */
+export const fyLabel = (fy: string) => fy.replace("-", "–");
+
+/** How a donor that lodges its own returns is described, from the AEC's register of returns. */
+export function entityLabel(e: { type: "party" | "associated-entity" | "third-party" | "campaigner"; associated: string[] }): string {
+  if (e.type === "associated-entity")
+    return e.associated.length ? `Associated entity of ${e.associated.join(", ")}` : "Associated entity of a party";
+  if (e.type === "party") return "Registered party";
+  return e.type === "campaigner" ? "Also lodges returns as a political campaigner" : "Also lodges returns as a third party";
+}

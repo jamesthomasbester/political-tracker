@@ -1,6 +1,6 @@
 import { money } from "@/lib/format";
 
-export type DonorRow = { key: string; name: string; value: number; note?: string; muted?: boolean };
+export type DonorRow = { key: string; name: React.ReactNode; value: number; note?: string; muted?: boolean };
 
 /**
  * Ranked donors: name (wraps freely), amount and share in aligned columns, and a

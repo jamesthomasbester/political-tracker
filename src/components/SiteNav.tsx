@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/compare", label: "Compare", match: (p: string) => p.startsWith("/compare") },
   { href: "/policies", label: "Policies", match: (p: string) => p.startsWith("/policies") || p.startsWith("/parties") },
   { href: "/interests", label: "Interests", match: (p: string) => p.startsWith("/interests") },
+  { href: "/donations", label: "Donations", match: (p: string) => p.startsWith("/donations") },
   { href: "/divisions", label: "Votes", match: (p: string) => p.startsWith("/divisions") },
   { href: "/about", label: "About", match: (p: string) => p.startsWith("/about") },
 ];
