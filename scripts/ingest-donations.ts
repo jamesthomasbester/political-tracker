@@ -13,6 +13,8 @@
  * - Receipts of each party branch for the three latest financial years
  * - Every donation declared in any annual return, all years, for the donations rankings
  * - Which organisations lodge returns themselves (parties, associated entities, third parties)
+ * - Dated gifts from donors' own returns, all years
+ * - Each return's totals, its itemised receipts by source, and its debts by creditor
  */
 import { unzipSync, strFromU8 } from "fflate";
 import { pathToFileURL } from "node:url";
@@ -20,7 +22,7 @@ import type Database from "better-sqlite3";
 import { openWritableDb, setMeta } from "../src/lib/db";
 import { csvRecords } from "../src/lib/csv";
 import { party } from "../src/lib/format";
-import { donorKey, recipientType } from "../src/lib/donations";
+import { donorKey, receiptCategory, recipientType } from "../src/lib/donations";
 
 const DOWNLOADS = "https://transparency.aec.gov.au/Download";
 const FIRST_EVENT_YEAR = 2022;
@@ -33,7 +35,13 @@ async function download(name: string): Promise<Record<string, Row[]>> {
   if (!res.ok) throw new Error(`GET ${name} failed: ${res.status}`);
   const files = unzipSync(new Uint8Array(await res.arrayBuffer()));
   return Object.fromEntries(
-    Object.entries(files).map(([path, bytes]) => [path.split("/").pop()!.replace(/\.csv$/i, ""), csvRecords(strFromU8(bytes))]),
+    Object.entries(files).map(([path, bytes]) => [
+      path
+        .split("/")
+        .pop()!
+        .replace(/\.csv$/i, ""),
+      csvRecords(strFromU8(bytes)),
+    ]),
   );
 }
 
@@ -59,6 +67,8 @@ function isoDate(d: string): string | null {
 /** "2024-25" or "2004-2005" -> 2024 */
 const fyStart = (fy: string) => Number(fy.slice(0, 4));
 
+const inFinancialYear = (date: string, fy: string) => date >= `${fyStart(fy)}-07-01` && date <= `${fyStart(fy) + 1}-06-30`;
+
 const eventYear = (event: string, latestGift: string | null) =>
   Number(event.match(/\b(19|20)\d{2}\b/)?.[0] ?? latestGift?.slice(0, 4) ?? 0);
 
@@ -78,7 +88,8 @@ export async function ingestDonations(db: Database.Database) {
 
   const matchPerson = personMatcher(db);
   const returns = summaries.filter(
-    (r) => r["Return Type (Candidate/Senate Group)"] === "Candidate" && eventYear(r.Event, eventDate.get(r.Event) ?? null) >= FIRST_EVENT_YEAR,
+    (r) =>
+      r["Return Type (Candidate/Senate Group)"] === "Candidate" && eventYear(r.Event, eventDate.get(r.Event) ?? null) >= FIRST_EVENT_YEAR,
   );
 
   const insertReturn = db.prepare(`
@@ -100,7 +111,8 @@ export async function ingestDonations(db: Database.Database) {
   db.transaction(() => {
     db.exec(`DELETE FROM candidate_donations; DELETE FROM donation_returns; DELETE FROM mp_receipts; DELETE FROM mp_returns;
              DELETE FROM party_receipts; DELETE FROM person_party_branch; DELETE FROM annual_donations;
-             DELETE FROM disclosure_entities;`);
+             DELETE FROM disclosure_entities; DELETE FROM donor_gifts; DELETE FROM entity_finances;
+             DELETE FROM receipt_categories; DELETE FROM entity_debts;`);
 
     for (const r of returns) {
       const info = insertReturn.run({
@@ -125,7 +137,13 @@ export async function ingestDonations(db: Database.Database) {
       "INSERT OR REPLACE INTO mp_returns (financial_year, recipient, total, donor_count, person_id) VALUES (?, ?, ?, ?, ?)",
     );
     for (const r of annual["MemberOfParliamentReturns"] ?? []) {
-      insertMpReturn.run(r["Financial Year"], r.Name, Number(r["Total Donations Received"] || 0), Number(r["Number of Donors"] || 0), matchPerson.mp(r.Name));
+      insertMpReturn.run(
+        r["Financial Year"],
+        r.Name,
+        Number(r["Total Donations Received"] || 0),
+        Number(r["Number of Donors"] || 0),
+        matchPerson.mp(r.Name),
+      );
     }
 
     const receipts = annual["Detailed Receipts"];
@@ -133,7 +151,13 @@ export async function ingestDonations(db: Database.Database) {
       "INSERT INTO mp_receipts (financial_year, recipient, donor, receipt_type, value) VALUES (?, ?, ?, ?, ?)",
     );
     for (const r of receipts.filter((r) => /^Member of|Senator/i.test(r["Return Type"]))) {
-      insertMpReceipt.run(r["Financial Year"], r["Recipient Name"], clean(r["Received From"]), r["Receipt Type"] || "Unspecified", Number(r.Value || 0));
+      insertMpReceipt.run(
+        r["Financial Year"],
+        r["Recipient Name"],
+        clean(r["Received From"]),
+        r["Receipt Type"] || "Unspecified",
+        Number(r.Value || 0),
+      );
     }
 
     const partyRows = receipts.filter((r) => r["Return Type"] === "Political Party Return");
@@ -142,7 +166,13 @@ export async function ingestDonations(db: Database.Database) {
       "INSERT INTO party_receipts (financial_year, party, donor, receipt_type, value) VALUES (?, ?, ?, ?, ?)",
     );
     for (const r of partyRows.filter((r) => fyStart(r["Financial Year"]) > latestYear - PARTY_YEARS)) {
-      insertPartyReceipt.run(r["Financial Year"], r["Recipient Name"], clean(r["Received From"]), r["Receipt Type"] || "Unspecified", Number(r.Value || 0));
+      insertPartyReceipt.run(
+        r["Financial Year"],
+        r["Recipient Name"],
+        clean(r["Received From"]),
+        r["Receipt Type"] || "Unspecified",
+        Number(r.Value || 0),
+      );
     }
 
     // Only what the recipient declared as a donation. Other receipts include public funding,
@@ -157,6 +187,8 @@ export async function ingestDonations(db: Database.Database) {
       insertDonation.run(r["Financial Year"], clean(r["Recipient Name"]), type, donor, donorKey(donor), Number(r.Value || 0));
     }
     loadDisclosureEntities(db, annual);
+    loadDonorGifts(db, annual["Donations Made"] ?? []);
+    loadFinances(db, annual, receipts);
 
     assignPartyBranches(db);
   })();
@@ -168,7 +200,86 @@ export async function ingestDonations(db: Database.Database) {
     )
     .get() as { r: number; m: number; g: number; p: number; a: number };
   setMeta(db, "donations_updated_at", new Date().toISOString());
-  console.log(`Donations: ${counts.r} candidate returns (${counts.m} matched to members), ${counts.g} itemised gifts, ${counts.p} party receipts, ${counts.a} declared donations in annual returns`);
+  console.log(
+    `Donations: ${counts.r} candidate returns (${counts.m} matched to members), ${counts.g} itemised gifts, ${counts.p} party receipts, ${counts.a} declared donations in annual returns`,
+  );
+}
+
+/** Gifts as donors reported them; the only annual source with a date on each gift. */
+function loadDonorGifts(db: Database.Database, rows: Row[]) {
+  const insert = db.prepare(
+    "INSERT INTO donor_gifts (financial_year, donor, donor_key, recipient, date, date_lodged, value) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  );
+  let outside = 0;
+  for (const r of rows) {
+    const donor = clean(r["Donor Name"]);
+    const date = isoDate(r.Date);
+    // A return covers one financial year, so a date outside it (2106 for 2016, or last year's gift) can't be placed on a timeline.
+    const inYear = !date || inFinancialYear(date, r["Financial Year"]);
+    if (!inYear) outside++;
+    insert.run(
+      r["Financial Year"],
+      donor,
+      donorKey(donor),
+      clean(r["Donation Made To"]),
+      inYear ? date : null,
+      inYear ? null : date,
+      Number(r.Value || 0),
+    );
+  }
+  console.log(`Donor gifts dated outside their return's financial year (date not used): ${outside}`);
+}
+
+/** Each return's totals, its itemised receipts summed by source, and its debts. */
+function loadFinances(db: Database.Database, annual: Record<string, Row[]>, receipts: Row[]) {
+  const insertTotals = db.prepare(
+    `INSERT OR REPLACE INTO entity_finances (financial_year, name, type, total_receipts, total_payments, total_debts)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+  );
+  const sources: [string, string][] = [
+    ["Party Returns", "party"],
+    ["Associated Entity Returns", "associated-entity"],
+    ["Significant Third Party Returns", "third-party"],
+  ];
+  for (const [file, type] of sources) {
+    for (const r of annual[file] ?? []) {
+      insertTotals.run(
+        r["Financial Year"],
+        clean(r.Name),
+        type,
+        Number(r["Total Receipts"] || 0),
+        Number(r["Total Payments"] || 0),
+        Number(r["Total Debts"] || 0),
+      );
+    }
+  }
+
+  const sums = new Map<string, { fy: string; recipient: string; category: string; value: number; items: number }>();
+  for (const r of receipts) {
+    if (recipientType(r["Return Type"]) === "member") continue;
+    const recipient = clean(r["Recipient Name"]);
+    const category = receiptCategory(r["Receipt Type"], clean(r["Received From"]));
+    const key = `${r["Financial Year"]}|${recipient}|${category}`;
+    const row = sums.get(key) ?? { fy: r["Financial Year"], recipient, category, value: 0, items: 0 };
+    row.value += Number(r.Value || 0);
+    row.items++;
+    sums.set(key, row);
+  }
+  const insertCategory = db.prepare(
+    "INSERT INTO receipt_categories (financial_year, recipient, category, value, items) VALUES (?, ?, ?, ?, ?)",
+  );
+  for (const r of sums.values()) insertCategory.run(r.fy, r.recipient, r.category, r.value, r.items);
+
+  const insertDebt = db.prepare("INSERT INTO entity_debts (financial_year, name, creditor, amount, institution) VALUES (?, ?, ?, ?, ?)");
+  for (const r of annual["Detailed Debts"] ?? []) {
+    insertDebt.run(
+      r["Financial Year"],
+      clean(r.Name),
+      clean(r["Creditor Name"]),
+      Number(r["Amount owed"] || 0),
+      r["Financial or Non-financial institution"] || null,
+    );
+  }
 }
 
 /**
@@ -176,14 +287,14 @@ export async function ingestDonations(db: Database.Database) {
  * carry the parties named on their latest return, so the rankings can say whose they are.
  */
 function loadDisclosureEntities(db: Database.Database, annual: Record<string, Row[]>) {
-  const insert = db.prepare(
-    "INSERT OR REPLACE INTO disclosure_entities (name_key, name, type, associated) VALUES (?, ?, ?, ?)",
-  );
+  const insert = db.prepare("INSERT OR REPLACE INTO disclosure_entities (name_key, name, type, associated) VALUES (?, ?, ?, ?)");
   const oldestFirst = (rows: Row[] = []) => [...rows].sort((a, b) => fyStart(a["Financial Year"]) - fyStart(b["Financial Year"]));
   // Oldest first, so the latest return's name and associations win.
   for (const r of oldestFirst(annual["Party Returns"])) insert.run(donorKey(clean(r.Name)), clean(r.Name), "party", null);
   for (const r of oldestFirst(annual["Associated Entity Returns"])) {
-    const parties = r.AssociatedParties.split(";").map((p) => clean(p)).filter(Boolean);
+    const parties = r.AssociatedParties.split(";")
+      .map((p) => clean(p))
+      .filter(Boolean);
     insert.run(donorKey(clean(r.Name)), clean(r.Name), "associated-entity", parties.length ? JSON.stringify(parties) : null);
   }
   for (const r of oldestFirst([...(annual["Significant Third Party Returns"] ?? []), ...(annual["Third Party Returns"] ?? [])])) {
@@ -194,12 +305,34 @@ function loadDisclosureEntities(db: Database.Database, annual: Record<string, Ro
 
 /** Formal first names on returns vs the short forms members are known by. */
 const NICKNAMES: Record<string, string[]> = {
-  anthony: ["tony"], antony: ["tony"], antonio: ["tony"], robert: ["bob", "rob"], james: ["jim", "jimmy"],
-  william: ["bill", "will"], michael: ["mike"], richard: ["dick", "rick"], edward: ["ted", "ed"],
-  joseph: ["joe"], daniel: ["dan"], matthew: ["matt"], patrick: ["pat"], christopher: ["chris"],
-  nicholas: ["nick"], benjamin: ["ben"], samuel: ["sam"], thomas: ["tom"], andrew: ["andy"],
-  catherine: ["kate", "cathy"], katherine: ["kate"], elizabeth: ["liz", "libby"], jennifer: ["jenny"],
-  susan: ["sue"], deborah: ["deb"], patricia: ["trish"], rebecca: ["bec"], penelope: ["penny"],
+  anthony: ["tony"],
+  antony: ["tony"],
+  antonio: ["tony"],
+  robert: ["bob", "rob"],
+  james: ["jim", "jimmy"],
+  william: ["bill", "will"],
+  michael: ["mike"],
+  richard: ["dick", "rick"],
+  edward: ["ted", "ed"],
+  joseph: ["joe"],
+  daniel: ["dan"],
+  matthew: ["matt"],
+  patrick: ["pat"],
+  christopher: ["chris"],
+  nicholas: ["nick"],
+  benjamin: ["ben"],
+  samuel: ["sam"],
+  thomas: ["tom"],
+  andrew: ["andy"],
+  catherine: ["kate", "cathy"],
+  katherine: ["kate"],
+  elizabeth: ["liz", "libby"],
+  jennifer: ["jenny"],
+  susan: ["sue"],
+  deborah: ["deb"],
+  patricia: ["trish"],
+  rebecca: ["bec"],
+  penelope: ["penny"],
 };
 const firstNameForms = (n: string) => [n.toLowerCase(), ...(NICKNAMES[n.toLowerCase()] ?? [])];
 
@@ -209,12 +342,12 @@ function personMatcher(db: Database.Database) {
     `SELECT DISTINCT c.person_id FROM election_candidates c JOIN elections e ON e.id = c.election_id
      WHERE c.person_id IS NOT NULL AND c.electorate = ? AND upper(c.surname) = ?`,
   );
-  const fromMembers = db.prepare(
-    "SELECT id FROM people WHERE house = 'representatives' AND electorate = ? AND upper(last_name) = ?",
-  );
+  const fromMembers = db.prepare("SELECT id FROM people WHERE house = 'representatives' AND electorate = ? AND upper(last_name) = ?");
   const firstName = db.prepare("SELECT first_name FROM people WHERE id = ?");
   // Current members first, so a former member with the same name doesn't make a match ambiguous.
-  const people = db.prepare("SELECT id, first_name, last_name, votes_possible IS NOT NULL AS current FROM people ORDER BY current DESC").all() as {
+  const people = db
+    .prepare("SELECT id, first_name, last_name, votes_possible IS NOT NULL AS current FROM people ORDER BY current DESC")
+    .all() as {
     id: number;
     first_name: string;
     last_name: string;
@@ -243,12 +376,12 @@ function personMatcher(db: Database.Database) {
       const words = name
         .replace(/\(.*?\)/g, "")
         .split(/\s+/)
-        .filter((w) => w && !/^(Dr|Hon|The|Ms|Mr|Mrs|Miss|Senator|Prof|MP|OAM|AM|AO|AC|CSC|RFD|PSM|APM|DSC|MG)$/i.test(w.replace(/\./g, "")));
+        .filter(
+          (w) => w && !/^(Dr|Hon|The|Ms|Mr|Mrs|Miss|Senator|Prof|MP|OAM|AM|AO|AC|CSC|RFD|PSM|APM|DSC|MG)$/i.test(w.replace(/\./g, "")),
+        );
       const full = words.join(" ").toLowerCase();
       const forms = firstNameForms(words[0] ?? "");
-      const hits = people.filter(
-        (p) => full.endsWith(` ${p.last_name.toLowerCase()}`) && forms.includes(p.first_name.toLowerCase()),
-      );
+      const hits = people.filter((p) => full.endsWith(` ${p.last_name.toLowerCase()}`) && forms.includes(p.first_name.toLowerCase()));
       // Prefer a unique current member; otherwise a unique former one.
       const now = hits.filter((h) => h.current);
       if (now.length === 1) return now[0].id;
@@ -273,7 +406,10 @@ function assignPartyBranches(db: Database.Database) {
   for (const r of own) branch.set(r.person_id, r.party); // later rows overwrite earlier ones
 
   const byPartyState = new Map<string, Map<string, number>>();
-  for (const r of db.prepare("SELECT party, state FROM donation_returns WHERE party IS NOT NULL AND state IS NOT NULL").all() as { party: string; state: string }[]) {
+  for (const r of db.prepare("SELECT party, state FROM donation_returns WHERE party IS NOT NULL AND state IS NOT NULL").all() as {
+    party: string;
+    state: string;
+  }[]) {
     const key = `${party(r.party).short}|${r.state}`;
     const counts = byPartyState.get(key) ?? new Map<string, number>();
     counts.set(r.party, (counts.get(r.party) ?? 0) + 1);
@@ -288,8 +424,14 @@ function assignPartyBranches(db: Database.Database) {
   }[];
   const repState = db.prepare("SELECT state FROM postcode_electorates WHERE electorate = ? LIMIT 1");
   const senateState: Record<string, string> = {
-    "New South Wales": "NSW", Victoria: "VIC", Queensland: "QLD", "Western Australia": "WA",
-    "South Australia": "SA", Tasmania: "TAS", "Australian Capital Territory": "ACT", "Northern Territory": "NT",
+    "New South Wales": "NSW",
+    Victoria: "VIC",
+    Queensland: "QLD",
+    "Western Australia": "WA",
+    "South Australia": "SA",
+    Tasmania: "TAS",
+    "Australian Capital Territory": "ACT",
+    "Northern Territory": "NT",
   };
   const insert = db.prepare("INSERT INTO person_party_branch (person_id, branch, basis) VALUES (?, ?, ?)");
 
@@ -301,7 +443,7 @@ function assignPartyBranches(db: Database.Database) {
       basis = "party-state";
       const state =
         p.house === "senate"
-          ? senateState[p.electorate] ?? p.electorate
+          ? (senateState[p.electorate] ?? p.electorate)
           : (repState.get(p.electorate) as { state: string } | undefined)?.state;
       // In Queensland the Liberals and Nationals are one party, the LNP.
       const short = state === "QLD" && /national|liberal/i.test(p.party) ? "LNP" : party(p.party).short;

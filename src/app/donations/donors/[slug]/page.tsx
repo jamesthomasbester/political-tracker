@@ -1,23 +1,115 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { donorHistory, keyFromSlug } from "@/lib/donation-rankings";
+import { donorGifts, donorHistory, electionsInYear, keyFromSlug } from "@/lib/donation-rankings";
 import { RECIPIENT_TYPES, entityLabel, fyLabel } from "@/lib/donations";
-import { money } from "@/lib/format";
+import { formatDate, money } from "@/lib/format";
 import { Callout, PageHeader, StatStrip } from "@/components/ui";
 import { PartyBadge } from "@/components/viz";
 
 export const dynamic = "force-dynamic";
 
-/** Every declared donation from one donor, all years, grouped by financial year. */
+const RUN_UP = 90;
+const OPEN_YEARS = 5;
+
+/**
+ * One donor, all years: what recipients declared receiving from them, and beside it the dated
+ * gifts the donor reported in its own returns. The two sources are shown apart, never added.
+ */
 export default async function DonorPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { rows, names, entity } = donorHistory(keyFromSlug(decodeURIComponent(slug)));
-  if (rows.length === 0) notFound();
+  const key = keyFromSlug(decodeURIComponent(slug));
+  const { rows, names: declaredNames, entity, summary } = donorHistory(key);
+  const gifts = donorGifts(key);
+  if (rows.length === 0 && gifts.length === 0) notFound();
+  const names = declaredNames.length ? declaredNames : [...new Set(gifts.map((g) => g.donor))];
 
   const total = rows.reduce((s, r) => s + r.value, 0);
-  const years = [...new Set(rows.map((r) => r.financial_year))];
+  const giftTotal = gifts.reduce((s, g) => s + g.value, 0);
+  const years = [...new Set([...rows, ...gifts].map((r) => r.financial_year))].sort().reverse();
   const recipients = new Set(rows.map((r) => r.recipient));
   const recipientHref = (name: string) => `/donations/recipients/${encodeURIComponent(name)}`;
+
+  const renderYear = (fy: string) => {
+    const inYear = rows.filter((r) => r.financial_year === fy);
+    const giftsInYear = gifts.filter((g) => g.financial_year === fy);
+    const elections = electionsInYear(fy);
+    return (
+      <section key={fy} aria-labelledby={`fy-${fy}`} className="border-t border-ink/80 pt-4">
+        <h2 id={`fy-${fy}`} className="serif text-2xl font-semibold">
+          {fyLabel(fy)}
+        </h2>
+        <div className="mt-3 grid items-start gap-8 lg:grid-cols-2">
+          <div>
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule pb-1.5">
+              <h3 className="font-semibold">Declared by recipients</h3>
+              <span className="font-semibold tabular">{inYear.length ? money(yearSum(rows, fy)) : "—"}</span>
+            </div>
+            {inYear.length === 0 && (
+              <p className="py-2 text-sm text-ink-2">No recipient declared a donation from this name in {fyLabel(fy)}.</p>
+            )}
+            <ul className="divide-y divide-rule">
+              {inYear.map((r) => (
+                <li key={r.recipient} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2">
+                  <span className="min-w-0">
+                    <Link href={`${recipientHref(r.recipient)}?year=${fy}`} className="link">
+                      {r.recipient}
+                    </Link>
+                    <span className="ml-2 text-sm text-ink-2">
+                      {r.recipient_type === "party" ? <PartyBadge name={r.recipient} /> : RECIPIENT_TYPES[r.recipient_type]}
+                    </span>
+                  </span>
+                  <span className="tabular">
+                    {money(r.value)}
+                    {r.gifts > 1 && <span className="ml-2 text-sm text-ink-2">{r.gifts} gifts</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule pb-1.5">
+              <h3 className="font-semibold">Reported by the donor, with dates</h3>
+              <span className="font-semibold tabular">{giftsInYear.length ? money(yearSum(giftsInYear, fy)) : "—"}</span>
+            </div>
+            {giftsInYear.length === 0 && <p className="py-2 text-sm text-ink-2">No donor return under this name for {fyLabel(fy)}.</p>}
+            <ul className="divide-y divide-rule">
+              {giftsInYear.map((g, i) => {
+                const before = g.date
+                  ? elections.find((e) => e.date > g.date! && Date.parse(e.date) - Date.parse(g.date!) <= RUN_UP * 86_400_000)
+                  : undefined;
+                const days = before && g.date ? Math.round((Date.parse(before.date) - Date.parse(g.date)) / 86_400_000) : 0;
+                return (
+                  <li key={i} className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-2 text-sm">
+                    <span className="text-ink-2 tabular">
+                      {g.date ? (
+                        formatDate(g.date)
+                      ) : g.date_lodged ? (
+                        <span title={`Lodged as ${g.date_lodged}, which is outside ${fyLabel(fy)}`}>
+                          {formatDate(g.date_lodged)}
+                          <span className="block text-xs">Outside the year, not used</span>
+                        </span>
+                      ) : (
+                        "No date"
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      {g.recipient}
+                      {before && (
+                        <span className="block text-xs text-ink-2">
+                          {days} {days === 1 ? "day" : "days"} before the {before.name}
+                        </span>
+                      )}
+                    </span>
+                    <span className="tabular">{money(g.value)}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </section>
+    );
+  };
 
   return (
     <div className="space-y-10">
@@ -36,56 +128,69 @@ export default async function DonorPage({ params }: { params: Promise<{ slug: st
         }
       />
 
+      {summary && (
+        <section aria-label="About this donor" className="max-w-3xl">
+          <p className="text-lg leading-relaxed">{summary.extract}</p>
+          <p className="mt-2 text-xs text-ink-2">
+            From the Wikipedia article{" "}
+            <a className="link" href={summary.url}>
+              &ldquo;{summary.title}&rdquo;
+            </a>
+            , available under{" "}
+            <a className="link" href="https://creativecommons.org/licenses/by-sa/4.0/">
+              CC BY-SA 4.0
+            </a>
+            . Matched to this donor by hand.
+          </p>
+        </section>
+      )}
+
       <StatStrip
         items={[
           {
-            label: "Declared donations, all years",
-            value: money(total, true),
-            note: `${years.length === 1 ? fyLabel(years[0]) : `${fyLabel(years[years.length - 1])} to ${fyLabel(years[0])}`}`,
+            label: "Declared by recipients, all years",
+            value: rows.length ? money(total, true) : "—",
+            note: rows.length
+              ? `To ${recipients.size} ${recipients.size === 1 ? "recipient" : "recipients"}`
+              : "No recipient declared a donation from this name",
           },
-          { label: "Recipients", value: String(recipients.size), note: "Each party branch counted separately" },
-          { label: "Largest year", value: money(Math.max(...years.map((y) => yearSum(rows, y))), true), note: fyLabel(largestYear(rows, years)) },
+          {
+            label: "Reported by the donor, all years",
+            value: gifts.length ? money(giftTotal, true) : "—",
+            note: gifts.length ? `${gifts.length} dated ${gifts.length === 1 ? "gift" : "gifts"}` : "No donor return found under this name",
+          },
+          {
+            label: "Years",
+            value: String(years.length),
+            note: years.length === 1 ? fyLabel(years[0]) : `${fyLabel(years[years.length - 1])} to ${fyLabel(years[0])}`,
+          },
         ]}
       />
 
       <div className="space-y-8">
-        {years.map((fy) => {
-          const inYear = rows.filter((r) => r.financial_year === fy);
-          return (
-            <section key={fy} aria-labelledby={`fy-${fy}`} className="border-t border-ink/80 pt-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 id={`fy-${fy}`} className="serif text-2xl font-semibold">{fyLabel(fy)}</h2>
-                <span className="font-semibold tabular">{money(yearSum(rows, fy))}</span>
-              </div>
-              <ul className="mt-2 divide-y divide-rule">
-                {inYear.map((r) => (
-                  <li key={r.recipient} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2">
-                    <span className="min-w-0">
-                      <Link href={`${recipientHref(r.recipient)}?year=${fy}`} className="link">
-                        {r.recipient}
-                      </Link>
-                      <span className="ml-2 text-sm text-ink-2">
-                        {r.recipient_type === "party" ? <PartyBadge name={r.recipient} /> : RECIPIENT_TYPES[r.recipient_type]}
-                      </span>
-                    </span>
-                    <span className="tabular">
-                      {money(r.value)}
-                      {r.gifts > 1 && <span className="ml-2 text-sm text-ink-2">{r.gifts} gifts</span>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+        {years.slice(0, OPEN_YEARS).map(renderYear)}
+        {years.length > OPEN_YEARS && (
+          <details className="border-t border-ink/80 pt-4">
+            <summary className="cursor-pointer font-semibold">
+              Earlier years: {fyLabel(years[years.length - 1])} to {fyLabel(years[OPEN_YEARS])}
+            </summary>
+            <div className="mt-4 space-y-8">{years.slice(OPEN_YEARS).map(renderYear)}</div>
+          </details>
+        )}
       </div>
 
       <Callout>
         <p className="text-sm text-ink-2">
-          As declared by the recipients in their AEC annual returns; only gifts above the disclosure threshold have to be
-          declared. Spellings that differ only in capitals, punctuation or company suffixes are combined. Gifts to
-          candidates on their election returns aren&apos;t included here. Source:{" "}
-          <a className="link" href="https://transparency.aec.gov.au">AEC Transparency Register</a>.
+          &ldquo;Declared by recipients&rdquo; is from the annual returns of the parties, entities and MPs who received the money;
+          &ldquo;Reported by the donor&rdquo; is from the donor&apos;s own annual returns, the only source with a date on each gift. They
+          often differ (timing, how a gift is split or named, or a return not lodged), so they&apos;re shown side by side and never added. A
+          gift must be reported once the donor&apos;s gifts to that recipient in the year total more than the disclosure threshold. Dates
+          outside the return&apos;s financial year (usually typos) are shown as lodged but not used. Spellings that differ only in capitals,
+          punctuation or company suffixes are combined. Source:{" "}
+          <a className="link" href="https://transparency.aec.gov.au">
+            AEC Transparency Register
+          </a>
+          .
         </p>
       </Callout>
     </div>
@@ -94,6 +199,3 @@ export default async function DonorPage({ params }: { params: Promise<{ slug: st
 
 const yearSum = (rows: { financial_year: string; value: number }[], fy: string) =>
   rows.filter((r) => r.financial_year === fy).reduce((s, r) => s + r.value, 0);
-
-const largestYear = (rows: { financial_year: string; value: number }[], years: string[]) =>
-  years.reduce((best, y) => (yearSum(rows, y) > yearSum(rows, best) ? y : best), years[0]);

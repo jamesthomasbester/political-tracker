@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { donorKey, donorTotals, recipientType, resolveRecipient, returnState } from "../src/lib/donations";
+import { donorKey, donorTotals, firstSentence, receiptCategory, recipientType, resolveRecipient, returnState } from "../src/lib/donations";
 
 test("no return is 'missing', not zero", () => {
   assert.deepEqual(returnState(undefined, []), { kind: "missing" });
@@ -85,4 +85,29 @@ test("AEC return types map to recipient types", () => {
   assert.equal(recipientType("Significant Third Party Return"), "third-party");
   assert.equal(recipientType("Member of HOR Return"), "member");
   assert.equal(recipientType("Donor Return"), null);
+});
+
+test("first sentence of a Wikipedia lead skips abbreviations", () => {
+  assert.equal(
+    firstSentence("Mineralogy is an Australian mining company owned by Clive Palmer. The company is involved in mining."),
+    "Mineralogy is an Australian mining company owned by Clive Palmer.",
+  );
+  assert.equal(
+    firstSentence("Cormack Foundation Pty. Ltd. is an Australian investment company. Named in honour of Magnus Cormack."),
+    "Cormack Foundation Pty. Ltd. is an Australian investment company.",
+  );
+  assert.equal(firstSentence("Founded by J. B. Were in 1840. It is old."), "Founded by J. B. Were in 1840.");
+  assert.equal(firstSentence("No full stop at all"), "No full stop at all");
+});
+
+test("public funding is recognised by payer as well as receipt type (real AEC spellings)", () => {
+  for (const from of ["Australian Electoral Commission", "NSW ELECTORAL COMMISSION for 00052564", "[ECQ] Electoral Commission of Queensland",
+    "AEC", "ECSA", "VEC Public Funding 2026", "State Electoral Office (NSW)", "Election Funding Authority NSW"]) {
+    assert.equal(receiptCategory("Other Receipt", from), "public-funding", from);
+  }
+  assert.equal(receiptCategory("Public Funding", "Anyone"), "public-funding");
+  assert.equal(receiptCategory("Other Receipt", "Deputy Commissioner of Taxation"), "other");
+  assert.equal(receiptCategory("Other Receipt", "Vecchio Holdings"), "other");
+  assert.equal(receiptCategory("Donation Received", "Mineralogy Pty Ltd"), "donation");
+  assert.equal(receiptCategory("Subscription", "A member"), "other");
 });

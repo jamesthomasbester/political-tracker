@@ -108,7 +108,7 @@ export default function AboutPage() {
           lodge nil returns because donations go to the party, so the party view is often where the money is.
         </p>
         <p>
-          Only gifts above the disclosure threshold have to be named. The rest appear only as a total, shown as
+          A donor has to be named once their gifts to one recipient total more than the disclosure threshold. The rest appear only as a total, shown as
           &ldquo;not named&rdquo;. Party receipts also include money that isn&apos;t a donation, such as public election
           funding and transfers between branches. These are listed separately and not counted as donations. A donation
           doesn&apos;t mean a donor influenced a vote or decision.

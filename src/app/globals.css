@@ -53,6 +53,13 @@
   --party-onenation: #e87ba4;
   --party-independent: #6250d6;
   --party-other: #898781;
+
+  /* Income by source (donations pages). Hues no party uses; validated with the dataviz
+     skill's validator against --surface in each mode. "Not itemised" is the neutral residual. */
+  --income-donations: #eb6834;
+  --income-public: #1baf7a;
+  --income-other: #8a5a9e;
+  --income-unitemised: #c4c2b8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -91,6 +98,10 @@
     --party-nationals: #c98500;
     --party-onenation: #d55181;
     --party-independent: #9085e9;
+    --income-donations: #d95926;
+    --income-public: #199e70;
+    --income-other: #a77bbb;
+    --income-unitemised: #4a4d45;
   }
 }
 :root[data-theme="dark"] {
@@ -128,6 +139,10 @@
   --party-nationals: #c98500;
   --party-onenation: #d55181;
   --party-independent: #9085e9;
+  --income-donations: #d95926;
+  --income-public: #199e70;
+  --income-other: #a77bbb;
+  --income-unitemised: #4a4d45;
 }
 
 @theme inline {

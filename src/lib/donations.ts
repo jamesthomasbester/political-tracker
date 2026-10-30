@@ -107,7 +107,7 @@ export function donorKey(name: string): string {
 export const RECIPIENT_TYPES = {
   party: "Party",
   "associated-entity": "Associated entity",
-  "third-party": "Third party",
+  "third-party": "Third-party campaigner",
   campaigner: "Political campaigner",
   member: "MP",
 } as const;
@@ -130,5 +130,44 @@ export function entityLabel(e: { type: "party" | "associated-entity" | "third-pa
   if (e.type === "associated-entity")
     return e.associated.length ? `Associated entity of ${e.associated.join(", ")}` : "Associated entity of a party";
   if (e.type === "party") return "Registered party";
-  return e.type === "campaigner" ? "Also lodges returns as a political campaigner" : "Also lodges returns as a third party";
+  // "Third party" is AEC jargon for anyone who spends on election campaigning, company or campaign group alike.
+  return e.type === "campaigner"
+    ? "Also lodges returns as a political campaigner (spends on election campaigning)"
+    : "Also lodges returns as a third-party campaigner (spends on election campaigning)";
 }
+
+/** Abbreviations whose full stop doesn't end a sentence ("Pty. Ltd.", "U.S."). */
+const NOT_SENTENCE_END = /(?:\b(?:Pty|Ltd|Co|Inc|Corp|St|Dr|Mr|Mrs|Ms|Mt|No|Jr|Sr|vs|etc|e\.g|i\.e)|\b[A-Z])\.$/;
+
+/** The first sentence of a Wikipedia lead, for a one-line summary under a donor's name. */
+export function firstSentence(text: string): string {
+  const re = /[.!?](?=\s+[A-Z"“(])/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const upTo = text.slice(0, m.index + 1);
+    if (!NOT_SENTENCE_END.test(upTo)) return upTo;
+  }
+  return text;
+}
+
+/** Electoral commissions, federal and state, however a return spells them. */
+const ELECTORAL_COMMISSION =
+  /electoral commission|electoral comm\b|^\s*(the\s+)?(aec|vec|waec|ecq|nswec|ecsa|tec)\b|\[ecq\]|state electoral office|election funding authority/i;
+
+export type ReceiptCategory = "donation" | "public-funding" | "other";
+
+/**
+ * Where an itemised receipt came from. Parties mostly record election funding as
+ * "Other Receipt" from an electoral commission, not as "Public Funding", so the payer counts too.
+ */
+export function receiptCategory(receiptType: string, from: string): ReceiptCategory {
+  if (receiptType === "Donation Received") return "donation";
+  if (receiptType === "Public Funding" || ELECTORAL_COMMISSION.test(from)) return "public-funding";
+  return "other";
+}
+
+export const RECEIPT_CATEGORIES: Record<ReceiptCategory | "unitemised", { label: string; color: string }> = {
+  donation: { label: "Declared donations", color: "var(--income-donations)" },
+  "public-funding": { label: "Public funding (electoral commissions)", color: "var(--income-public)" },
+  other: { label: "Other itemised receipts", color: "var(--income-other)" },
+  unitemised: { label: "Not itemised", color: "var(--income-unitemised)" },
+};

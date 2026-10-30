@@ -190,7 +190,7 @@ CREATE TABLE IF NOT EXISTS donation_returns (
 );
 CREATE INDEX IF NOT EXISTS donation_returns_person ON donation_returns(person_id);
 
--- Gifts itemised on candidate returns (only gifts above the disclosure threshold must be).
+-- Gifts itemised on candidate returns (only donors whose gifts total more than the disclosure threshold must be).
 CREATE TABLE IF NOT EXISTS candidate_donations (
   return_id  INTEGER NOT NULL REFERENCES donation_returns(id),
   donor      TEXT NOT NULL,
@@ -239,6 +239,61 @@ CREATE TABLE IF NOT EXISTS annual_donations (
 CREATE INDEX IF NOT EXISTS annual_donations_year ON annual_donations(financial_year);
 CREATE INDEX IF NOT EXISTS annual_donations_donor ON annual_donations(donor_key);
 CREATE INDEX IF NOT EXISTS annual_donations_recipient ON annual_donations(recipient);
+
+-- Gifts as donors reported them in their own annual donor returns. Unlike annual_donations
+-- (what recipients declared), each has a date. The two sources don't always agree; never add them.
+CREATE TABLE IF NOT EXISTS donor_gifts (
+  financial_year TEXT NOT NULL,
+  donor          TEXT NOT NULL,
+  donor_key      TEXT NOT NULL,
+  recipient      TEXT NOT NULL,          -- as the donor wrote it
+  date           TEXT,                   -- ISO date; NULL when missing or outside the return's financial year
+  date_lodged    TEXT,                   -- the date as written, kept when it fell outside the year (a typo or wrong return)
+  value          REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS donor_gifts_key ON donor_gifts(donor_key);
+CREATE INDEX IF NOT EXISTS donor_gifts_year ON donor_gifts(financial_year);
+
+-- Totals from each annual return (parties, associated entities, significant third parties).
+CREATE TABLE IF NOT EXISTS entity_finances (
+  financial_year TEXT NOT NULL,
+  name           TEXT NOT NULL,
+  type           TEXT NOT NULL,
+  total_receipts REAL NOT NULL,
+  total_payments REAL NOT NULL,
+  total_debts    REAL NOT NULL,
+  PRIMARY KEY (financial_year, name, type)
+);
+
+-- Itemised receipts summed by source; see receiptCategory() in src/lib/donations.ts.
+CREATE TABLE IF NOT EXISTS receipt_categories (
+  financial_year TEXT NOT NULL,
+  recipient      TEXT NOT NULL,
+  category       TEXT NOT NULL,          -- 'donation' | 'public-funding' | 'other'
+  value          REAL NOT NULL,
+  items          INTEGER NOT NULL,
+  PRIMARY KEY (financial_year, recipient, category)
+);
+
+-- Debts disclosed in annual returns, by creditor.
+CREATE TABLE IF NOT EXISTS entity_debts (
+  financial_year TEXT NOT NULL,
+  name           TEXT NOT NULL,
+  creditor       TEXT NOT NULL,
+  amount         REAL NOT NULL,
+  institution    TEXT                    -- 'Financial Institution' | 'Non Financial Institution'
+);
+CREATE INDEX IF NOT EXISTS entity_debts_name ON entity_debts(name, financial_year);
+
+-- Wikipedia summaries for donors matched by hand in data/donor-wikipedia.json (CC BY-SA 4.0).
+CREATE TABLE IF NOT EXISTS donor_summaries (
+  donor_key   TEXT PRIMARY KEY,
+  title       TEXT NOT NULL,
+  description TEXT,                      -- Wikipedia's short description, e.g. "Australian mining company"
+  extract     TEXT NOT NULL,             -- the article's lead paragraph
+  url         TEXT NOT NULL,
+  fetched_at  TEXT NOT NULL
+);
 
 -- Organisations that lodge their own returns, so a donor that is one of them can be labelled:
 -- party branches, associated entities (with the parties they're associated with) and third parties.
@@ -423,6 +478,7 @@ function migrate(db: Database.Database) {
   if (!columns("divisions").includes("edited")) db.exec("ALTER TABLE divisions ADD COLUMN edited INTEGER");
   if (!columns("person_policy").includes("category")) db.exec("ALTER TABLE person_policy ADD COLUMN category TEXT");
   if (!columns("votes").includes("party")) db.exec("ALTER TABLE votes ADD COLUMN party TEXT");
+  if (!columns("donor_gifts").includes("date_lodged")) db.exec("ALTER TABLE donor_gifts ADD COLUMN date_lodged TEXT");
   if (!columns("person_party_branch").includes("basis")) db.exec("ALTER TABLE person_party_branch ADD COLUMN basis TEXT");
 }
 

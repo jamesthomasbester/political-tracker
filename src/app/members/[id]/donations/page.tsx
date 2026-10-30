@@ -65,7 +65,7 @@ export default async function DonationsPage({ params, searchParams }: { params: 
             returns.
           </p>
           <p>
-            Only gifts above the disclosure threshold have to name the donor. The rest appear only in the total, shown
+            A donor has to be named once their gifts total more than the disclosure threshold. The rest appear only in the total, shown
             here as &ldquo;donors not named&rdquo;. A nil return means the candidate declared no gifts. &ldquo;No return
             found&rdquo; means none was matched in the data loaded here (candidate returns from 2022 onwards), which
             isn&apos;t the same as $0.
@@ -298,7 +298,7 @@ function PartyView({ base, name, branch, fy: requestedFy }: { base: string; name
       <StatStrip
         items={[
           { label: "Donations received", value: money(donated, true), note: `${fy} annual return · AUD` },
-          { label: "Donors named", value: donors.length.toLocaleString(), note: "Above the disclosure threshold" },
+          { label: "Donors named", value: donors.length.toLocaleString(), note: "Gave more than the disclosure threshold" },
           {
             label: "Largest donor",
             value: top && donated ? pct((top.value / donated) * 100) : "—",

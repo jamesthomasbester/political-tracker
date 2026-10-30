@@ -1,0 +1,306 @@
+{
+  "about": "Donors matched to an English Wikipedia article, checked by hand. Keys are donorKey() values (src/lib/donations.ts). Add only where the article is about the donor itself: not its owner, parent or subsidiary, a namesake, or a disambiguation page. Propose more with scripts/donors/propose-wikipedia.ts.",
+  "excluded": {
+    "palmer coolum resort": "Wikipedia redirects to Clive Palmer, the owner",
+    "pratt holdings": "No article on the company; Visy and Anthony Pratt are related, not the donor",
+    "macquarie bank": "Article is on Macquarie Group, the parent",
+    "coles myer": "Coles Group article is about the 2018 company, not Coles Myer Ltd",
+    "robert keldoulis": "Search finds Tibra, the firm he founded, not him",
+    "paul ramsay holdings": "No article on the company",
+    "liberal party of australia qld division": "Merged into the LNP in 2008; no matching article checked"
+  },
+  "donors": {
+    "alp national secretariat": {
+      "title": "Australian Labor Party",
+      "why": "The party's national organisation"
+    },
+    "anz banking group": {
+      "title": "ANZ (bank)",
+      "why": "Article is about this donor"
+    },
+    "austereo": {
+      "title": "Austereo",
+      "why": "Article is about this donor"
+    },
+    "australian greens": {
+      "title": "Australian Greens",
+      "why": "Article is about this donor"
+    },
+    "australian hotels association": {
+      "title": "Australian Hotels Association",
+      "why": "Article is about this donor"
+    },
+    "australian labor party": {
+      "title": "Australian Labor Party",
+      "why": "The party's national organisation"
+    },
+    "australian labor party alp": {
+      "title": "Australian Labor Party",
+      "why": "The party's national organisation"
+    },
+    "australian labor party alp national": {
+      "title": "Australian Labor Party",
+      "why": "The party's national organisation"
+    },
+    "australian labor party n s w branch": {
+      "title": "New South Wales Labor Party",
+      "why": "The party's NSW branch"
+    },
+    "australian labor party national secretariat": {
+      "title": "Australian Labor Party",
+      "why": "The party's national organisation"
+    },
+    "australian labor party nsw branch": {
+      "title": "New South Wales Labor Party",
+      "why": "The party's NSW branch"
+    },
+    "australian labor party sa branch": {
+      "title": "South Australian Labor Party",
+      "why": "The party's SA branch"
+    },
+    "australian labor party south australian branch": {
+      "title": "South Australian Labor Party",
+      "why": "The party's SA branch"
+    },
+    "australian labor party state of queensland": {
+      "title": "Queensland Labor Party",
+      "why": "The party's Queensland branch"
+    },
+    "australian labor party victorian branch": {
+      "title": "Victorian Labor Party",
+      "why": "The party's Victorian branch"
+    },
+    "australian manufacturing workers union": {
+      "title": "Australian Manufacturing Workers Union",
+      "why": "Article is about this donor"
+    },
+    "australian workers union": {
+      "title": "Australian Workers' Union",
+      "why": "Article is about this donor"
+    },
+    "cfmmeu": {
+      "title": "Construction, Forestry and Maritime Employees Union",
+      "why": "CFMMEU was the union's name from 2018 to 2023"
+    },
+    "chilla bulbeck": {
+      "title": "Chilla Bulbeck",
+      "why": "Unique name; Australian academic"
+    },
+    "citizens electoral council of australia": {
+      "title": "Australian Citizens Party",
+      "why": "Formerly the Citizens Electoral Council of Australia"
+    },
+    "climate 200": {
+      "title": "Climate 200",
+      "why": "Article is about this donor"
+    },
+    "coca cola amatil": {
+      "title": "Coca-Cola Amatil",
+      "why": "Article is about this donor"
+    },
+    "commonwealth bank of australia": {
+      "title": "Commonwealth Bank",
+      "why": "Article is about this donor"
+    },
+    "communications electrical and plumbing union": {
+      "title": "Communications, Electrical and Plumbing Union",
+      "why": "Article is about this donor"
+    },
+    "cormack foundation": {
+      "title": "Cormack Foundation",
+      "why": "Article is about this donor"
+    },
+    "electrical trades union": {
+      "title": "Electrical Trades Union of Australia",
+      "why": "Article is about this donor"
+    },
+    "graeme wood": {
+      "title": "Graeme Wood (businessman)",
+      "why": "Wotif founder, publicly reported Greens donor; donations match"
+    },
+    "hancock prospecting": {
+      "title": "Hancock Prospecting",
+      "why": "Article is about this donor"
+    },
+    "hon malcolm turnbull mp": {
+      "title": "Malcolm Turnbull",
+      "why": "Named on returns as 'The Hon Malcolm Turnbull MP'"
+    },
+    "inghams enterprises": {
+      "title": "Inghams",
+      "why": "Article is about this donor"
+    },
+    "j b were and son": {
+      "title": "JBWere",
+      "why": "J B Were & Son is the firm's historical name"
+    },
+    "john curtin house": {
+      "title": "John Curtin House",
+      "why": "Article is about John Curtin House Limited, the ALP's holding company"
+    },
+    "leighton holdings": {
+      "title": "CIMIC Group",
+      "why": "Leighton Holdings was renamed CIMIC Group in 2015"
+    },
+    "liberal party nsw division": {
+      "title": "New South Wales Liberal Party",
+      "why": "The party's NSW division"
+    },
+    "liberal party of australia": {
+      "title": "Liberal Party of Australia",
+      "why": "The party's national organisation"
+    },
+    "liberal party of australia national": {
+      "title": "Liberal Party of Australia",
+      "why": "The party's national organisation"
+    },
+    "liberal party of australia new south wales division": {
+      "title": "New South Wales Liberal Party",
+      "why": "The party's NSW division"
+    },
+    "liberal party of australia nsw division": {
+      "title": "New South Wales Liberal Party",
+      "why": "The party's NSW division"
+    },
+    "liberal party of australia vic division": {
+      "title": "Victorian Liberal Party",
+      "why": "The party's Victorian division"
+    },
+    "liberal party of australia victorian division": {
+      "title": "Victorian Liberal Party",
+      "why": "The party's Victorian division"
+    },
+    "liberal party of australia victorian division vic": {
+      "title": "Victorian Liberal Party",
+      "why": "The party's Victorian division"
+    },
+    "liberal party of australia wa division": {
+      "title": "Western Australian Liberal Party",
+      "why": "The party's WA division"
+    },
+    "liberal party vic division": {
+      "title": "Victorian Liberal Party",
+      "why": "The party's Victorian division"
+    },
+    "liberal party w a division": {
+      "title": "Western Australian Liberal Party",
+      "why": "The party's WA division"
+    },
+    "lord michael ashcroft kcmg": {
+      "title": "Michael Ashcroft",
+      "why": "Named on returns as 'Lord Michael Ashcroft KCMG'"
+    },
+    "manildra group": {
+      "title": "Manildra Group",
+      "why": "Article is about this donor"
+    },
+    "manildra group of companies": {
+      "title": "Manildra Group",
+      "why": "Article is about this donor"
+    },
+    "meriton": {
+      "title": "Meriton",
+      "why": "Article is about this donor"
+    },
+    "meriton apartments": {
+      "title": "Meriton",
+      "why": "Article is about this donor"
+    },
+    "michael cannon brookes": {
+      "title": "Mike Cannon-Brookes",
+      "why": "Atlassian co-founder; unique name"
+    },
+    "mineralogy": {
+      "title": "Mineralogy (mining company)",
+      "why": "Article is about this donor"
+    },
+    "mining and energy union": {
+      "title": "Mining and Energy Union",
+      "why": "Article is about this donor"
+    },
+    "national australia bank": {
+      "title": "National Australia Bank",
+      "why": "Article is about this donor"
+    },
+    "national party of australia": {
+      "title": "National Party of Australia",
+      "why": "Article is about this donor"
+    },
+    "nationals nsw": {
+      "title": "New South Wales National Party",
+      "why": "The party's NSW branch"
+    },
+    "nsw branch alp": {
+      "title": "New South Wales Labor Party",
+      "why": "The party's NSW branch"
+    },
+    "pauline hansons one nation": {
+      "title": "One Nation",
+      "why": "Article is about Pauline Hanson's One Nation"
+    },
+    "plumbing and pipe trades employees union": {
+      "title": "Plumbing Trades Employees Union",
+      "why": "Article is about the Plumbing and Pipe Trades Employees Union"
+    },
+    "qld branch alp": {
+      "title": "Queensland Labor Party",
+      "why": "The party's Queensland branch"
+    },
+    "queensland nickel": {
+      "title": "Queensland Nickel",
+      "why": "Article is about this donor"
+    },
+    "sa branch alp": {
+      "title": "South Australian Labor Party",
+      "why": "The party's SA branch"
+    },
+    "santos": {
+      "title": "Santos Limited",
+      "why": "Article is about this donor"
+    },
+    "scott farquhar": {
+      "title": "Scott Farquhar",
+      "why": "Atlassian co-founder; unique name, publicly reported Climate 200 donor"
+    },
+    "shop distributive and allied employees association": {
+      "title": "Shop, Distributive and Allied Employees Association",
+      "why": "Article is about this donor"
+    },
+    "tabcorp holdings": {
+      "title": "Tabcorp",
+      "why": "Article is about this donor"
+    },
+    "together queensland industrial union of employees": {
+      "title": "Together (union)",
+      "why": "Article is about this donor"
+    },
+    "united voice": {
+      "title": "United Voice",
+      "why": "Article is about this donor"
+    },
+    "united workers union": {
+      "title": "United Workers Union",
+      "why": "Article is about this donor"
+    },
+    "vic branch alp": {
+      "title": "Victorian Labor Party",
+      "why": "The party's Victorian branch"
+    },
+    "village roadshow": {
+      "title": "Village Roadshow",
+      "why": "Article is about this donor"
+    },
+    "wa branch alp": {
+      "title": "Western Australian Labor Party",
+      "why": "The party's WA branch"
+    },
+    "wesfarmers": {
+      "title": "Wesfarmers",
+      "why": "Article is about this donor"
+    },
+    "westpac banking": {
+      "title": "Westpac",
+      "why": "Article is about this donor"
+    }
+  }
+}

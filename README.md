@@ -33,9 +33,9 @@ Ingest options:
 | `/members/[id]/donations` | Their own candidate and annual returns, plus their party branch's donors, each shown as a separate recipient |
 | `/members/[id]/interests` | Their full register of interests, plus every change notified since |
 | `/interests` | Search every parliamentarian's declarations (e.g. "Qantas"), category overview, latest declarations |
-| `/donations` | Who gave and who received the most declared donations each financial year (AEC annual returns), plus candidates' election-return gifts |
-| `/donations/donors/[slug]` | Every declared donation from one donor, all years and spellings combined |
-| `/donations/recipients/[name]` | A party branch, associated entity, third party or MP's declared donors by year |
+| `/donations` | Who gave and who received the most declared donations each financial year (AEC annual returns); donor-reported gifts by month with the largest in the 90 days before polling day; where each party branch's money came from; candidates' election-return gifts |
+| `/donations/donors/[slug]` | One donor, all years: what recipients declared beside the dated gifts the donor reported itself (never added together) |
+| `/donations/recipients/[name]` | A party branch, associated entity, third party or MP's declared donors by year, plus income by source, payments and debts by creditor |
 | `/electorates/[name]` | Sitting member, next-election candidates, last result (first preferences and final two), postcodes |
 | `/elections` | Upcoming elections, next-election candidates, and every federal seat ranked by margin |
 | `/elections/vic-2026` | Victorian state election: key dates, postcode finder, all 88 districts by margin, who's running |
@@ -69,6 +69,15 @@ To rebuild it, for example after an electoral redistribution, run `npm run build
 population. To move to new boundaries, change the CED file in `scripts/build_postcodes.py`.
 
 Limitations: ABS postal areas approximate Australia Post postcodes, and PO-box-only postcodes aren't included.
+
+## Donor descriptions
+
+Donors on `/donations` show the lead of their Wikipedia article (CC BY-SA 4.0, credited and linked), fetched at
+ingest by `scripts/ingest-donor-summaries.ts`. Only donors listed in `data/donor-wikipedia.json` get one, and every
+entry there was checked by hand: Wikipedia search alone matched about half the top donors to the wrong article
+(a namesake, an owner, or something unrelated). To add more, run `npx tsx scripts/donors/propose-wikipedia.ts 200`,
+check each proposal, and add only articles about the donor itself. The ingest skips any article that has since
+become a disambiguation page or redirects elsewhere, and logs it.
 
 ## Electorate maps
 

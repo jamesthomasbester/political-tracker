@@ -14,6 +14,7 @@ import { loadPostcodes } from "./load-postcodes";
 import { ingestInterests } from "./ingest-interests";
 import { ingestElections } from "./ingest-elections";
 import { ingestDonations } from "./ingest-donations";
+import { ingestDonorSummaries } from "./ingest-donor-summaries";
 import { ingestVic } from "./ingest-vic";
 import { ingestService } from "./ingest-service";
 import { ingestPhotos } from "./ingest-photos";
@@ -359,6 +360,7 @@ async function main() {
   await ingestInterests(db);
   await ingestElections(db);
   await ingestDonations(db);
+  await ingestDonorSummaries(db);
   ingestVic(db);
   setMeta(db, "source", "theyvoteforyou");
   setMeta(db, "updated_at", new Date().toISOString());
