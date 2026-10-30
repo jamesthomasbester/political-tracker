@@ -107,7 +107,7 @@ export class SiteStack extends Stack {
       buildSpec: codebuild.BuildSpec.fromObject({
         version: "0.2",
         phases: {
-          install: { "runtime-versions": { nodejs: 20 } },
+          install: { "runtime-versions": { nodejs: 22 } }, // better-sqlite3 13 needs Node 22+; on 20 it segfaults
           pre_build: {
             commands: [
               'git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO_PATH}.git" "$CODEBUILD_SRC_DIR/site"',
