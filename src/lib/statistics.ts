@@ -1,5 +1,5 @@
 import "server-only";
-import fs from "node:fs";
+import elections from "../../data/elections.json";
 import { getDb, hasTable } from "./db";
 import { hasPartyRecord, party } from "./format";
 
@@ -10,7 +10,8 @@ import { hasPartyRecord, party } from "./format";
  * the member is left out of their own reference group, and ties set no majority.
  */
 
-const ELECTIONS = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ "data/elections.json", "utf8")) as { name: string; date: string }[];
+// Imported, not read from disk at runtime: only data/tracker.db is shipped with the server.
+const ELECTIONS: { name: string; date: string }[] = elections;
 export const LATEST_ELECTION = ELECTIONS.reduce((a, b) => (b.date > a.date ? b : a));
 
 /** Presiding officers vote by office code, not party. */

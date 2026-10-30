@@ -1,5 +1,5 @@
 import Link from "next/link";
-import fs from "node:fs";
+import thresholds from "../../../data/disclosure-thresholds.json";
 import {
   donationYears,
   donorSlug,
@@ -24,7 +24,8 @@ export const dynamic = "force-dynamic";
 
 const TOP = 20;
 const RECIPIENTS_EACH = 10;
-const THRESHOLDS = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ "data/disclosure-thresholds.json", "utf8")) as {
+// Imported, not read from disk at runtime: only data/tracker.db is shipped with the server.
+const THRESHOLDS = thresholds as {
   source_url: string;
   thresholds: Record<string, number>;
 };

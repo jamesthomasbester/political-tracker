@@ -2,7 +2,7 @@
  * Rankings of who receives and who gives political donations, from the
  * donations declared in AEC annual returns (see scripts/ingest-donations.ts).
  */
-import fs from "node:fs";
+import elections from "../../data/elections.json";
 import { getDb, hasTable } from "./db";
 import { donorKey, type ReceiptCategory, type RecipientType } from "./donations";
 
@@ -234,7 +234,8 @@ export const keyFromSlug = (slug: string) => slug.replace(/-/g, " ");
 
 // ---------- Dated gifts (donors' own returns) ----------
 
-const ELECTIONS = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ "data/elections.json", "utf8")) as { name: string; date: string }[];
+// Imported, not read from disk at runtime: only data/tracker.db is shipped with the server.
+const ELECTIONS: { name: string; date: string }[] = elections;
 
 /** Federal elections whose polling day falls in a financial year ("2024-25" runs 1 July 2024 to 30 June 2025). */
 export function electionsInYear(fy: string) {
