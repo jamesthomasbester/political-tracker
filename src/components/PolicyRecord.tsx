@@ -111,7 +111,11 @@ export function PolicyRecord({ items, showFilters = true }: { items: RecordItem[
           </label>
           <label className="flex flex-col gap-1 text-sm">
             <span className="text-ink-2">Topic (draft grouping)</span>
-            <select value={topic} onChange={(e) => (setTopic(e.target.value), reset())} className="min-h-10 rounded-md border border-line bg-page px-2">
+            <select
+              value={topic}
+              onChange={(e) => (setTopic(e.target.value), reset())}
+              className="min-h-10 rounded-md border border-line bg-page px-2"
+            >
               <option value="">All topics</option>
               {topics.map(([t, n]) => (
                 <option key={t} value={t}>
@@ -123,7 +127,11 @@ export function PolicyRecord({ items, showFilters = true }: { items: RecordItem[
           {hasVotes && (
             <label className="flex flex-col gap-1 text-sm">
               <span className="text-ink-2">Votes counted from</span>
-              <select value={period} onChange={(e) => (setPeriod(e.target.value), reset())} className="min-h-10 rounded-md border border-line bg-page px-2">
+              <select
+                value={period}
+                onChange={(e) => (setPeriod(e.target.value), reset())}
+                className="min-h-10 rounded-md border border-line bg-page px-2"
+              >
                 <option value="all">All years available</option>
                 {PARLIAMENTS.map((p) => (
                   <option key={p.key} value={p.key}>
@@ -172,7 +180,7 @@ export function PolicyRecord({ items, showFilters = true }: { items: RecordItem[
             key={item.policy_id}
             item={item}
             votes={item.periodVotes}
-            periodLabel={period === "all" ? null : PARLIAMENTS.find((p) => p.key === period)?.label ?? null}
+            periodLabel={period === "all" ? null : (PARLIAMENTS.find((p) => p.key === period)?.label ?? null)}
             expanded={open === item.policy_id}
             onToggle={() => setOpen(open === item.policy_id ? null : item.policy_id)}
           />
@@ -181,7 +189,10 @@ export function PolicyRecord({ items, showFilters = true }: { items: RecordItem[
 
       {rows.length === 0 && <p className="mt-4 text-ink-2">No policies match these filters.</p>}
       {rows.length > limit && (
-        <button onClick={() => setLimit(limit + 24)} className="mt-4 min-h-11 rounded-md border border-line px-4 text-sm hover:border-ink-2">
+        <button
+          onClick={() => setLimit(limit + 24)}
+          className="mt-4 min-h-11 rounded-md border border-line px-4 text-sm hover:border-ink-2"
+        >
           Show more ({rows.length - limit} remaining)
         </button>
       )}
@@ -233,15 +244,28 @@ function PolicyRow({
             ) : (
               <strong>{item.agreement.toFixed(0)}%</strong>
             )}
-            {votes && <span aria-hidden className="ml-2 text-ink-2">{expanded ? "▴" : "▾"}</span>}
+            {votes && (
+              // An SVG chevron rather than ▾/▴, which aren't in the web font and need a system fallback font.
+              <svg
+                aria-hidden
+                viewBox="0 0 12 12"
+                className={`ml-2 inline-block size-3 text-ink-2 transition-transform ${expanded ? "rotate-180" : ""}`}
+              >
+                <path
+                  d="M2.5 4.5 6 8l3.5-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            )}
           </span>
         </span>
 
         {(share !== null || !votes) && (
-          <span
-            className={`mt-2 flex h-1.5 gap-[2px] ${limited ? "opacity-60" : ""}`}
-            aria-hidden
-          >
+          <span className={`mt-2 flex h-1.5 gap-[2px] ${limited ? "opacity-60" : ""}`} aria-hidden>
             {(share ?? item.agreement) > 0 && (
               <span className="h-full rounded-l-sm" style={{ width: `${share ?? item.agreement}%`, background: "var(--inline)" }} />
             )}
@@ -264,11 +288,7 @@ function PolicyRow({
           <span className="tabular">
             {item.note ??
               (votes
-                ? [
-                    counted && `${against} against`,
-                    missed > 0 && `${missed} not recorded voting`,
-                    limited && "limited evidence",
-                  ]
+                ? [counted && `${against} against`, missed > 0 && `${missed} not recorded voting`, limited && "limited evidence"]
                     .filter(Boolean)
                     .join(" · ")
                 : "")}
@@ -279,10 +299,13 @@ function PolicyRow({
       {expanded && votes && (
         <div id={panelId} className="mb-5 space-y-3">
           <p className="text-sm text-ink-2">
-            {cast.length} {cast.length === 1 ? "vote" : "votes"} counted{periodLabel ? ` in the ${periodLabel}` : ""}: {withPolicy} in line with
-            the policy, {against} against{missed ? `, and ${missed} divisions held during their terms where they aren't recorded voting (absent, paired or on leave; the record doesn't say which)` : ""}. The score (
-            {item.agreement.toFixed(0)}%) is They Vote For You&apos;s weighted measure across all years, so it can differ from these
-            counts.{" "}
+            {cast.length} {cast.length === 1 ? "vote" : "votes"} counted{periodLabel ? ` in the ${periodLabel}` : ""}: {withPolicy} in line
+            with the policy, {against} against
+            {missed
+              ? `, and ${missed} divisions held during their terms where they aren't recorded voting (absent, paired or on leave; the record doesn't say which)`
+              : ""}
+            . The score ({item.agreement.toFixed(0)}%) is They Vote For You&apos;s weighted measure across all years, so it can differ from
+            these counts.{" "}
             <Link href={`/policies/${item.policy_id}`} className="link">
               About this policy
             </Link>
@@ -299,7 +322,11 @@ function PolicyRow({
                       {title}
                     </Link>
                     <span className="block text-xs text-ink-2">
-                      {[stage, kind?.label, `Policy position: ${v.policy_vote.startsWith("aye") ? "Aye" : "No"}${v.policy_vote.endsWith("3") ? " (strong)" : ""}`]
+                      {[
+                        stage,
+                        kind?.label,
+                        `Policy position: ${v.policy_vote.startsWith("aye") ? "Aye" : "No"}${v.policy_vote.endsWith("3") ? " (strong)" : ""}`,
+                      ]
                         .filter(Boolean)
                         .join(" · ")}
                     </span>
@@ -309,7 +336,11 @@ function PolicyRow({
                       <span className="text-ink-2">Not recorded voting</span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="inline-block size-2.5 rounded-sm" style={{ background: inLine(v) ? "var(--inline)" : "var(--offline)" }} aria-hidden />
+                        <span
+                          className="inline-block size-2.5 rounded-sm"
+                          style={{ background: inLine(v) ? "var(--inline)" : "var(--offline)" }}
+                          aria-hidden
+                        />
                         Voted {v.vote === "aye" ? "Aye" : "No"} · {inLine(v) ? "in line" : "against"}
                       </span>
                     )}

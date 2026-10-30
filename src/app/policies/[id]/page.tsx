@@ -24,8 +24,7 @@ export default async function PolicyPage({
 
   // Count members in each of They Vote For You's categories, per party. Members TVFY
   // says have "not enough votes" are counted separately, outside the bars.
-  const band = (m: (typeof members)[number]) =>
-    m.category ? (TVFY_CATEGORIES[m.category]?.band ?? null) : bandIndex(m.agreement);
+  const band = (m: (typeof members)[number]) => (m.category ? (TVFY_CATEGORIES[m.category]?.band ?? null) : bandIndex(m.agreement));
   const byParty = new Map<string, number[]>();
   const notEnough = new Map<string, number>();
   for (const m of members) {
@@ -38,21 +37,26 @@ export default async function PolicyPage({
     counts[b]++;
     byParty.set(m.party, counts);
   }
-  for (const p of notEnough.keys()) if (!byParty.has(p)) byParty.set(p, BANDS.map(() => 0));
+  for (const p of notEnough.keys())
+    if (!byParty.has(p))
+      byParty.set(
+        p,
+        BANDS.map(() => 0),
+      );
   const parties = [...byParty.entries()].sort((x, y) => sum(y[1]) - sum(x[1]));
 
   return (
     <div className="space-y-8">
       <header>
-        <Eyebrow parts={[{ label: "Policies", href: "/policies" }, { label: `Federal Parliament${policy.provisional ? " · provisional policy" : ""}` }]} />
+        <Eyebrow
+          parts={[
+            { label: "Policies", href: "/policies" },
+            { label: `Federal Parliament${policy.provisional ? " · provisional policy" : ""}` },
+          ]}
+        />
         <h1 className="mt-3 serif text-[2rem] leading-tight font-semibold sm:text-5xl">{capitalise(policy.name)}</h1>
-        <p className="mt-2 max-w-3xl text-ink-2">
-          People who support this policy believe that {policy.description.replace(/\.$/, "")}.
-        </p>
-        <a
-          href={`https://theyvoteforyou.org.au/policies/${policy.id}`}
-          className="mt-2 inline-block text-sm link"
-        >
+        <p className="mt-2 max-w-3xl text-ink-2">People who support this policy believe that {policy.description.replace(/\.$/, "")}.</p>
+        <a href={`https://theyvoteforyou.org.au/policies/${policy.id}`} className="mt-2 inline-block text-sm link">
           View on They Vote For You →
         </a>
       </header>
@@ -66,10 +70,10 @@ export default async function PolicyPage({
           />
         </div>
         <p className="mt-2 mb-3 text-sm text-ink-2">
-          Each bar is 100% of a party&apos;s current members in the {houseLabel(house)} whom They Vote For You places in one of
-          its seven agreement groups for this policy (its own categories, shown as published). Bars show percentages of
-          members, not vote totals; the number beside each bar is how many members that is. Members They Vote For You says
-          haven&apos;t cast enough votes on the policy are counted separately, not in the bars.
+          Each bar is 100% of a party&apos;s current members in the {houseLabel(house)} whom They Vote For You places in one of its seven
+          agreement groups for this policy (its own categories, shown as published). Bars show percentages of members, not vote totals; the
+          number beside each bar is how many members that is. Members They Vote For You says haven&apos;t cast enough votes on the policy
+          are counted separately, not in the bars.
         </p>
         <BandLegend />
 
@@ -104,7 +108,9 @@ export default async function PolicyPage({
                 <tr className="border-b border-line">
                   <th className="py-1.5 pr-3 font-normal">Party</th>
                   {BANDS.map((b) => (
-                    <th key={b.key} className="py-1.5 pr-3 text-right font-normal">{b.label}</th>
+                    <th key={b.key} className="py-1.5 pr-3 text-right font-normal">
+                      {b.label}
+                    </th>
                   ))}
                   <th className="py-1.5 pr-3 text-right font-normal">Not enough votes</th>
                   <th className="py-1.5 text-right font-normal">Members in bar</th>
@@ -113,9 +119,13 @@ export default async function PolicyPage({
               <tbody>
                 {parties.map(([name, counts]) => (
                   <tr key={name} className="border-b border-line">
-                    <td className="py-1.5 pr-3"><PartyBadge name={name} /></td>
+                    <td className="py-1.5 pr-3">
+                      <PartyBadge name={name} />
+                    </td>
                     {counts.map((n, i) => (
-                      <td key={i} className="py-1.5 pr-3 text-right">{n}</td>
+                      <td key={i} className="py-1.5 pr-3 text-right">
+                        {n}
+                      </td>
                     ))}
                     <td className="py-1.5 pr-3 text-right">{notEnough.get(name) ?? 0}</td>
                     <td className="py-1.5 text-right font-semibold">{sum(counts)}</td>
@@ -145,7 +155,9 @@ export default async function PolicyPage({
                     </Link>{" "}
                     <span className="text-muted">({m.electorate})</span>
                   </td>
-                  <td className="py-1 pr-4"><PartyBadge name={m.party} /></td>
+                  <td className="py-1 pr-4">
+                    <PartyBadge name={m.party} />
+                  </td>
                   <td className="py-1 pr-4 text-ink-2">{positionLabel(m.category, m.agreement)}</td>
                   <td className="py-1 text-right tabular">{m.agreement.toFixed(0)}%</td>
                 </tr>
@@ -160,7 +172,26 @@ export default async function PolicyPage({
         <p className="mt-1 text-sm text-ink-2">
           The policy position on each vote. Strong votes count more towards a member&apos;s agreement score.
         </p>
-        <div className="mt-3 overflow-x-auto">
+        {/* Phones get one row per vote (date, chamber and position above the title); wider screens a table. */}
+        <ul className="mt-3 divide-y divide-line border-y border-line text-sm sm:hidden">
+          {divisions.map((d) => (
+            <li key={d.id} className="py-2.5">
+              <div className="flex justify-between gap-3 text-ink-2">
+                <span className="tabular">
+                  {formatDate(d.date)} · {d.house === "senate" ? "Senate" : "House"}
+                </span>
+                <span className="text-ink">
+                  Policy: {d.policy_vote.startsWith("aye") ? "Aye" : "No"}
+                  {d.policy_vote.endsWith("3") && <span className="text-muted"> (strong)</span>}
+                </span>
+              </div>
+              <Link href={`/divisions/${d.id}`} className="mt-0.5 block hover:underline">
+                {d.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3 hidden overflow-x-auto sm:block">
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-muted">
               <tr className="border-b border-line">
@@ -176,7 +207,9 @@ export default async function PolicyPage({
                   <td className="py-2 pr-4 whitespace-nowrap text-ink-2 tabular">{formatDate(d.date)}</td>
                   <td className="py-2 pr-4 whitespace-nowrap text-ink-2">{d.house === "senate" ? "Senate" : "House"}</td>
                   <td className="py-2 pr-4">
-                    <Link href={`/divisions/${d.id}`} className="hover:underline">{d.name}</Link>
+                    <Link href={`/divisions/${d.id}`} className="hover:underline">
+                      {d.name}
+                    </Link>
                   </td>
                   <td className="py-2 whitespace-nowrap">
                     {d.policy_vote.startsWith("aye") ? "Aye" : "No"}

@@ -4,32 +4,40 @@ import { capitalise } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-export default async function PoliciesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q } = await searchParams;
+/** Shown before "Show all": the full list is over a hundred cards, a very long scroll on a phone. */
+const FIRST = 24;
+
+export default async function PoliciesPage({ searchParams }: { searchParams: Promise<{ q?: string; all?: string }> }) {
+  const { q, all } = await searchParams;
   const policies = listPolicies(q?.trim() || undefined);
+  const shown = all || q?.trim() ? policies : policies.slice(0, FIRST);
 
   return (
     <div className="space-y-6">
       <header>
         <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">Policies</h1>
         <p className="mt-2 max-w-2xl text-ink-2">
-          A policy groups related parliamentary votes on one issue, so you can see where members stand without
-          reading every division. Policies are written and maintained by They Vote For You volunteers.
+          A policy groups related parliamentary votes on one issue, so you can see where members stand without reading every division.
+          Policies are written and maintained by They Vote For You volunteers.
         </p>
       </header>
 
       <form action="/policies" className="flex gap-2">
+        <label htmlFor="policy-q" className="sr-only">
+          Search policies
+        </label>
         <input
+          id="policy-q"
           name="q"
           defaultValue={q}
           placeholder="Search policies, e.g. climate, housing, gambling"
-          className="flex-1 rounded-md border border-line bg-surface px-3 py-2"
+          className="field min-h-11 min-w-0 flex-1"
         />
-        <button className="rounded-md bg-accent px-4 py-2 font-medium text-surface">Search</button>
+        <button className="btn-primary min-h-11 px-4">Search</button>
       </form>
 
       <ul className="grid gap-3 md:grid-cols-2">
-        {policies.map((p) => (
+        {shown.map((p) => (
           <li key={p.id}>
             <Link href={`/policies/${p.id}`} className="card block h-full p-4 hover:border-accent">
               <div className="font-medium">{capitalise(p.name)}</div>
@@ -41,6 +49,11 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
           </li>
         ))}
       </ul>
+      {shown.length < policies.length && (
+        <Link href="/policies?all=1" className="btn-secondary min-h-11 text-sm">
+          Show all {policies.length} policies
+        </Link>
+      )}
       {policies.length === 0 && <p className="text-ink-2">No policies match.</p>}
     </div>
   );

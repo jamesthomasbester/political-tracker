@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { Tooltip } from "@/components/Tooltip";
 import { SiteNav } from "@/components/SiteNav";
+import { HeaderSearch } from "@/components/HeaderSearch";
 import { THEME_INIT_SCRIPT, ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -32,27 +33,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <header className="border-b border-rule">
-          <div className={`${CONTAINER} flex flex-wrap items-center gap-x-6 gap-y-3 pt-4`}>
-            <Link href="/" className="flex shrink-0 items-center gap-3 py-1" aria-label="Political Tracker, home">
-              <span aria-hidden className="serif text-[2.6rem] leading-none font-bold tracking-[-0.12em] text-accent">
-                PT
-              </span>
-              <span className="serif text-2xl font-semibold tracking-tight">Political Tracker</span>
+          <div className={`${CONTAINER} flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-3 sm:gap-y-3 sm:pt-4`}>
+            <Link href="/" className="flex shrink-0 items-center gap-2.5 py-1 sm:gap-3" aria-label="Political Tracker, home">
+              {/* The PT monogram, drawn as a mask so it takes the accent colour in light and dark themes. */}
+              <span
+                aria-hidden
+                className="block size-9 shrink-0 bg-accent sm:size-11"
+                style={{ mask: "url(/brand/pt-mark.png) center / contain no-repeat", WebkitMask: "url(/brand/pt-mark.png) center / contain no-repeat" }}
+              />
+              <span className="serif text-xl font-semibold tracking-tight sm:text-2xl">Political Tracker</span>
             </Link>
             <div className="flex w-full flex-wrap items-center gap-x-5 gap-y-3 sm:ml-auto sm:w-auto">
-              <ThemeToggle />
-              <form action="/" role="search" className="order-first flex w-full min-w-0 sm:order-none sm:w-auto">
-                <label htmlFor="site-search" className="sr-only">
-                  Search by suburb, postcode, member or electorate
-                </label>
-                <input
-                  id="site-search"
-                  name="q"
-                  placeholder="Suburb, postcode or member"
-                  className="field min-h-10 w-full min-w-0 rounded-r-none sm:w-72"
-                />
-                <button className="btn-primary min-h-10 rounded-l-none px-3 text-sm">Search</button>
-              </form>
+              {/* On a phone the theme switch is in the footer, to keep the header short. */}
+              <ThemeToggle name="theme-header" className="hidden sm:flex" />
+              <HeaderSearch />
             </div>
             <nav aria-label="Main" className="w-full">
               <SiteNav />
@@ -67,13 +61,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="serif text-lg font-semibold text-ink">Political Tracker</p>
             <p className="max-w-3xl">
               An independent, non-partisan guide built from public records. Votes from{" "}
-              <a className="link" href="https://theyvoteforyou.org.au">They Vote For You</a> (OpenAustralia Foundation);
-              registers of interests from{" "}
-              <a className="link" href="https://anucybernetics.github.io/peculiar-interests/">Peculiar Interests</a> (CC BY 4.0);
-              federal results and donations from the Australian Electoral Commission; Victorian results from the VEC;
-              postcodes and suburbs from the ABS (CC BY 4.0).{" "}
-              <Link className="link" href="/about">About the data</Link>
+              <a className="link" href="https://theyvoteforyou.org.au">
+                They Vote For You
+              </a>{" "}
+              (OpenAustralia Foundation); registers of interests from{" "}
+              <a className="link" href="https://anucybernetics.github.io/peculiar-interests/">
+                Peculiar Interests
+              </a>{" "}
+              (CC BY 4.0); federal results and donations from the Australian Electoral Commission; Victorian results from the VEC; postcodes
+              and suburbs from the ABS (CC BY 4.0).{" "}
+              <Link className="link" href="/about">
+                About the data
+              </Link>
             </p>
+            <ThemeToggle name="theme-footer" className="sm:hidden" />
           </div>
         </footer>
         <Tooltip />

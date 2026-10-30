@@ -2,6 +2,7 @@ import Link from "next/link";
 import { listRecentDivisions } from "@/lib/queries";
 import { formatDate, houseLabel } from "@/lib/format";
 import { StackedBar } from "@/components/viz";
+import { SegmentedLinks } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -16,17 +17,11 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
         <p className="mt-2 max-w-2xl text-ink-2">
           A division is a formal recorded vote, where every member present is counted as Aye or No.
         </p>
-        <nav className="mt-3 flex gap-4 text-sm">
-          {(["representatives", "senate"] as const).map((h) => (
-            <Link
-              key={h}
-              href={`?house=${h}`}
-              className={h === house ? "font-medium" : "link"}
-              aria-current={h === house ? "page" : undefined}
-            >
-              {houseLabel(h)}
-            </Link>
-          ))}
+        <nav aria-label="Chamber" className="mt-4">
+          <SegmentedLinks
+            active={house}
+            options={(["representatives", "senate"] as const).map((h) => ({ key: h, label: houseLabel(h), href: `?house=${h}` }))}
+          />
         </nav>
       </header>
 
@@ -36,7 +31,10 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
           const no = d.no_votes ?? 0;
           return (
             <li key={d.id}>
-              <Link href={`/divisions/${d.id}`} className="card grid gap-3 p-4 hover:border-accent md:grid-cols-[1fr_220px] md:items-center">
+              <Link
+                href={`/divisions/${d.id}`}
+                className="card grid gap-3 p-4 hover:border-accent md:grid-cols-[1fr_220px] md:items-center"
+              >
                 <div>
                   <div className="text-xs text-muted tabular">{formatDate(d.date)}</div>
                   <div className="font-medium">{d.name}</div>
