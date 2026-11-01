@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -66,6 +67,7 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
 
   return (
     <div className="space-y-10">
+      <TrackOpen type="electorate" label={name} />
       <PageHeader
         size="display"
         crumbs={[{ label: "Elections", href: "/elections" }, { label: "Federal electorates" }, { label: name }]}

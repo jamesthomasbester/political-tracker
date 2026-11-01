@@ -1,3 +1,4 @@
+import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import { getDb } from "@/lib/db";
 import { interestCategoryCounts, recentAlterations } from "@/lib/queries";
@@ -37,6 +38,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-10">
+      {q && result?.page === 1 && <TrackSearch area="interests" term={q} results={result.total} />}
       <PageHeader
         crumbs={[{ label: "Interests" }]}
         kicker="Federal Parliament · 48th Parliament"

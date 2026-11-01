@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { donorGifts, donorHistory, electionsInYear, keyFromSlug } from "@/lib/donation-rankings";
@@ -116,6 +117,7 @@ export default async function DonorPage({ params }: { params: Promise<{ slug: st
 
   return (
     <div className="space-y-10">
+      <TrackOpen type="donor" label={names[0]} />
       <PageHeader
         crumbs={[{ label: "Donations", href: "/donations" }, { label: "Donors" }, { label: names[0] }]}
         kicker="Donor"

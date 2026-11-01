@@ -119,7 +119,7 @@ export function CandidateCard({ c, sitting, ranBefore }: { c: StateCandidate; si
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="serif text-xl font-semibold sm:text-2xl">{c.name}</h3>
           {c.website && (
-            <a href={c.website} className="link shrink-0 text-sm" rel="nofollow noopener">
+            <a href={c.website} className="link shrink-0 text-sm" rel="nofollow noopener" data-track="campaign-website" data-track-label={c.name}>
               Campaign website<span aria-hidden> ↗</span>
             </a>
           )}

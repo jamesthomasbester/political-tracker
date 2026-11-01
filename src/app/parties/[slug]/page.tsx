@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import { notFound } from "next/navigation";
 import { listMembers, partyNamesInParliament, partyPolicyPositions } from "@/lib/queries";
 import { hasPartyRecord, party, partySlug } from "@/lib/format";
@@ -24,6 +25,7 @@ export default async function PartyPage({ params }: { params: Promise<{ slug: st
 
   return (
     <div className="space-y-8">
+      <TrackOpen type="party" label={party(names[0]).short} />
       <header>
         <Eyebrow parts={[{ label: "Parties" }, { label: party(names[0]).short }]} />
         <h1 className="mt-3 serif text-[2rem] leading-tight font-semibold sm:text-5xl">{party(names[0]).short}</h1>

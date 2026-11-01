@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPolicy, getPolicyDivisions, getPolicyMembers } from "@/lib/queries";
@@ -47,6 +48,7 @@ export default async function PolicyPage({
 
   return (
     <div className="space-y-8">
+      <TrackOpen type="policy" label={policy.name} />
       <header>
         <Eyebrow
           parts={[

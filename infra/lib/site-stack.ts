@@ -39,7 +39,7 @@ export interface SiteStackProps extends StackProps {
  *   starts an Amplify build.
  * - Amplify app: builds the Next.js site from GitHub and serves it (SSR).
  * - After each deployment, a Lambda loads the busiest pages back into the cleared CDN cache.
- * - A CloudWatch dashboard, plus alarms and failure notices sent to an email address.
+ * - A CloudWatch dashboard, an uptime check, plus alarms and failure notices sent to an email address.
  *
  * Secrets are referenced by name; they are created by hand, never committed.
  */
@@ -186,11 +186,12 @@ export class SiteStack extends Stack {
       detail: { appId: [appId], branchName: [props.branch], jobStatus: [jobStatus] },
     });
 
+    const lambdaRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "../lambda");
     const warm = new lambda.Function(this, "WarmCache", {
       description: "Loads the busiest pages into the CDN cache after each deployment",
       runtime: lambda.Runtime.NODEJS_22_X,
       handler: "index.handler",
-      code: lambda.Code.fromAsset(path.join(path.dirname(fileURLToPath(import.meta.url)), "../lambda/warm")),
+      code: lambda.Code.fromAsset(path.join(lambdaRoot, "warm")),
       timeout: Duration.minutes(5),
       memorySize: 256,
       retryAttempts: 1,
@@ -238,9 +239,35 @@ export class SiteStack extends Stack {
       treatMissingData: missingIsFine,
     }).addAlarmAction(alarmAction);
 
-    const telemetryQuery = (title: string, queryLines: string[], view = cloudwatch.LogQueryVisualizationType.TABLE) =>
-      new cloudwatch.LogQueryWidget({ title, logGroupNames: [computeLogs], queryLines, view, width: 12, height: 6 });
-    const pathField = "parse @message /path=(?<page>\\S+)/";
+    // Checks every 5 minutes that the CDN and the server, with its database, both answer. Missing data means the check itself stopped.
+    const uptime = new lambda.Function(this, "UptimeCheck", {
+      description: "Checks every 5 minutes that the site answers",
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(path.join(lambdaRoot, "uptime")),
+      timeout: Duration.minutes(1),
+      memorySize: 128,
+      retryAttempts: 0,
+      environment: { SITE_URL: siteUrl },
+    });
+    new logs.LogRetention(this, "UptimeLogRetention", { logGroupName: uptime.logGroup.logGroupName, retention: logs.RetentionDays.ONE_MONTH });
+    new events.Rule(this, "UptimeSchedule", { schedule: events.Schedule.rate(Duration.minutes(5)), targets: [new targets.LambdaFunction(uptime, { retryAttempts: 0 })] });
+    new cloudwatch.Alarm(this, "SiteDown", {
+      alarmDescription: "The site failed its uptime check twice in a row, or the check stopped running",
+      metric: uptime.metricErrors({ period: Duration.minutes(5), statistic: "Sum" }),
+      threshold: 1,
+      evaluationPeriods: 2,
+      treatMissingData: cloudwatch.TreatMissingData.BREACHING,
+    }).addAlarmAction(alarmAction);
+
+    const panel = (title: string, queryLines: string[], width = 12, view = cloudwatch.LogQueryVisualizationType.TABLE) =>
+      new cloudwatch.LogQueryWidget({ title, logGroupNames: [computeLogs], queryLines, view, width, height: 6 });
+    const line = cloudwatch.LogQueryVisualizationType.LINE;
+    const field = (name: string, as = name) => `parse @message /${name}=(?<${as}>\\S+)/`;
+    // Names are logged with underscores for spaces, so they survive as one field.
+    const mostOpened = (title: string, kind: "open" | "click", type: string, width = 12) =>
+      panel(title, [`filter @message like /TELEMETRY kind=${kind} type=${type} /`, field("label"), 'fields replace(label, "_", " ") as name', "stats count(*) as times by name", "sort times desc", "limit 25"], width);
+
     const dashboard = new cloudwatch.Dashboard(this, "Dashboard", {
       dashboardName: "political-tracker",
       defaultInterval: Duration.days(7),
@@ -250,21 +277,46 @@ export class SiteStack extends Stack {
       new cloudwatch.GraphWidget({ title: "Time to first byte (seconds)", left: [metric("Latency", "p50"), metric("Latency", "p95")], width: 8 }),
       new cloudwatch.GraphWidget({ title: "Errors", left: [metric("4xxErrors", "Sum"), metric("5xxErrors", "Sum")], width: 8 }),
     );
+    // What people care about.
     dashboard.addWidgets(
-      telemetryQuery("Page views", ["filter @message like /TELEMETRY kind=view/", "stats count(*) as views by bin(1h)"], cloudwatch.LogQueryVisualizationType.LINE),
-      telemetryQuery("Top pages", ["filter @message like /TELEMETRY kind=view/", pathField, "stats count(*) as views by page", "sort views desc", "limit 25"]),
+      mostOpened("Most opened members", "open", "member", 8),
+      mostOpened("Most opened policies", "open", "policy", 8),
+      mostOpened("Most opened votes and bills", "open", "bill", 8),
     );
     dashboard.addWidgets(
-      telemetryQuery("Sites sending visitors", ["filter @message like /TELEMETRY kind=view .*ref=/", "parse @message /ref=(?<site>\\S+)/", "stats count(*) as views by site", "sort views desc", "limit 15"]),
-      telemetryQuery("Visitors by country", ["filter @message like /TELEMETRY kind=view .*country=/", "parse @message /country=(?<country>\\S+)/", "stats count(*) as views by country", "sort views desc", "limit 15"]),
+      mostOpened("Most opened campaign websites", "click", "campaign-website", 8),
+      mostOpened("Most opened state districts", "open", "district", 8),
+      panel("Other pages opened", ["filter @message like /TELEMETRY kind=open type=(party|electorate|donor) /", field("type"), field("label"), 'fields replace(label, "_", " ") as name', "stats count(*) as times by type, name", "sort times desc", "limit 25"], 8),
+    );
+    // What people look for.
+    dashboard.addWidgets(
+      panel("Top searches", ["filter @message like /TELEMETRY kind=search/", field("area"), field("term"), 'fields replace(term, "_", " ") as searched', "stats count(*) as times by area, searched", "sort times desc", "limit 25"]),
+      panel("Searches that found nothing", ["filter @message like /TELEMETRY kind=search/ and (@message like /results=0/ or @message like /term=no_match/)", field("area"), field("term"), 'fields replace(term, "_", " ") as searched', "stats count(*) as times by area, searched", "sort times desc", "limit 25"]),
+    );
+    // Who visits, and how they move around.
+    dashboard.addWidgets(
+      panel("Page views", ["filter @message like /TELEMETRY kind=view/", "stats count(*) as views by bin(1h)"], 8, line),
+      panel("Visits per day", ["filter @message like /TELEMETRY kind=view .*sid=/", field("sid"), "stats count_distinct(sid) as visits by bin(1d)"], 8, line),
+      panel("Pages per visit", ["filter @message like /TELEMETRY kind=view .*sid=/", field("sid"), "stats count(*) as pages by sid", "stats avg(pages) as average, pct(pages, 50) as median, max(pages) as most, count(*) as visits"], 8),
     );
     dashboard.addWidgets(
-      telemetryQuery("Page speed as visitors experience it (75th percentile; CLS has no unit, the rest are ms)", ["filter @message like /TELEMETRY kind=vital/", "parse @message /name=(?<metric>\\S+) value=(?<value>\\S+)/", "stats pct(value, 75) as p75, count(*) as readings by metric"]),
-      telemetryQuery("Slowest pages (largest contentful paint, ms)", ["filter @message like /TELEMETRY kind=vital/ and @message like /name=LCP/", pathField, "parse @message /value=(?<value>\\S+)/", "stats pct(value, 75) as p75, count(*) as readings by page", "filter readings >= 5", "sort p75 desc", "limit 15"]),
+      panel("Where people go next", ["filter @message like /TELEMETRY kind=view .*from=/", field("from", "came_from"), field("path", "went_to"), "stats count(*) as times by came_from, went_to", "sort times desc", "limit 25"]),
+      panel("First page of a visit", ["filter @message like /TELEMETRY kind=view/ and @message not like /from=/", field("path", "page"), "stats count(*) as visits by page", "sort visits desc", "limit 25"]),
     );
     dashboard.addWidgets(
-      telemetryQuery("Browser errors", ["filter @message like /TELEMETRY kind=error/", pathField, "parse @message /message=(?<error>\\S+)/", "stats count(*) as times by error, page", "sort times desc", "limit 20"]),
-      telemetryQuery("Server errors", ["filter @message like /(?i)error/ and @message not like /TELEMETRY/", "fields @timestamp, @message", "sort @timestamp desc", "limit 20"]),
+      panel("Sites sending visitors", ["filter @message like /TELEMETRY kind=view .*ref=/", field("ref", "site"), "stats count(*) as views by site", "sort views desc", "limit 15"], 8),
+      panel("Other sites people leave for", ["filter @message like /TELEMETRY kind=click type=outbound /", field("label", "site"), "stats count(*) as times by site", "sort times desc", "limit 15"], 8),
+      panel("Visitors by country", ["filter @message like /TELEMETRY kind=view .*country=/", field("country"), "stats count(*) as views by country", "sort views desc", "limit 15"], 8),
+    );
+    // How well it works.
+    dashboard.addWidgets(
+      panel("Page speed as visitors experience it (75th percentile; CLS has no unit, the rest are ms)", ["filter @message like /TELEMETRY kind=vital/", field("name", "metric"), field("value"), "stats pct(value, 75) as p75, count(*) as readings by metric"], 8),
+      panel("Slowest pages to appear (LCP, ms)", ["filter @message like /TELEMETRY kind=vital .*name=LCP /", field("path", "page"), field("value"), "stats pct(value, 75) as p75, count(*) as readings by page", "filter readings >= 5", "sort p75 desc", "limit 15"], 8),
+      panel("Slowest pages to respond (TTFB, ms)", ["filter @message like /TELEMETRY kind=vital .*name=TTFB /", field("path", "page"), field("value"), "stats pct(value, 75) as p75, count(*) as readings by page", "filter readings >= 5", "sort p75 desc", "limit 15"], 8),
+    );
+    dashboard.addWidgets(
+      panel("Browser errors", ["filter @message like /TELEMETRY kind=error/", field("path", "page"), field("message", "error"), "stats count(*) as times by error, page", "sort times desc", "limit 20"]),
+      panel("Server errors", ["filter @message like /(?i)error/ and @message not like /TELEMETRY/", "fields @timestamp, @message", "sort @timestamp desc", "limit 20"]),
     );
     return dashboard;
   }

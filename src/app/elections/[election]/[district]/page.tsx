@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { districtContests, getStateElection, listStateElections, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMembers } from "@/lib/state";
@@ -46,6 +47,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
 
   return (
     <div className="space-y-10">
+      <TrackOpen type="district" label={name} />
       <PageHeader
         size="display"
         crumbs={[{ label: "Elections", href: "/elections" }, { label: election.name, href: base }, { label: name }]}

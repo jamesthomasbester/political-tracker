@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDivision, getDivisionPolicies, getDivisionVotes } from "@/lib/queries";
@@ -37,6 +38,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ id: s
 
   return (
     <div className="space-y-8">
+      <TrackOpen type="bill" label={division.name} />
       <header className="space-y-3">
         <Eyebrow parts={[{ label: "Recent votes", href: `/divisions?house=${division.house}` }, { label: houseLabel(division.house) }]} />
         <p className="text-sm text-ink-2 tabular">

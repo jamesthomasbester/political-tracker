@@ -1,3 +1,4 @@
+import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import { listPolicies } from "@/lib/queries";
 import { capitalise } from "@/lib/format";
@@ -14,6 +15,7 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-6">
+      {q?.trim() && <TrackSearch area="policies" term={q.trim()} results={policies.length} />}
       <header>
         <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">Policies</h1>
         <p className="mt-2 max-w-2xl text-ink-2">

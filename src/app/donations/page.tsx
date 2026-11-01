@@ -1,3 +1,4 @@
+import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import thresholds from "../../../data/disclosure-thresholds.json";
 import {
@@ -73,6 +74,7 @@ export default async function DonationsPage({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-12">
+      {q && <TrackSearch area="donors" term={q} results={donors.length} />}
       <PageHeader
         crumbs={[{ label: "Donations" }]}
         kicker="Federal · AEC annual disclosure returns"

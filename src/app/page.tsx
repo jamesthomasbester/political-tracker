@@ -1,3 +1,4 @@
+import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import { findSuburbs, listMembers, listParties, type Person, type Suburb } from "@/lib/queries";
 import { PostcodeResult, SuburbResult } from "@/components/PostcodeResult";
@@ -41,8 +42,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     return `/${params.size ? `?${params}` : ""}#browse`;
   };
 
+  // Locations are only reported as the kind of search, and unmatched text could be a street address.
+  const searchedFor = postcode ? "postcode" : suburbs.length > 0 ? "suburb" : nameMatches.length > 0 ? q : "no_match";
+
   return (
     <div className="space-y-14">
+      {q && <TrackSearch area="home" term={searchedFor} />}
       <section aria-labelledby="find" className="max-w-4xl space-y-4">
         <p className="kicker">Federal Parliament · House of Representatives and Senate</p>
         <h1 id="find" className="serif text-[2.5rem] leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">

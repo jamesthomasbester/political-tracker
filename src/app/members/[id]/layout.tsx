@@ -1,3 +1,4 @@
+import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCareer, getPerson, getPhoto, personState } from "@/lib/queries";
@@ -21,6 +22,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
 
   return (
     <div className="space-y-8">
+      <TrackOpen type="member" label={`${person.first_name} ${person.last_name}`} />
       <header className="space-y-6">
         <Eyebrow
           parts={[

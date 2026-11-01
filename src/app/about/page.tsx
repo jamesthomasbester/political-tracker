@@ -264,10 +264,23 @@ export default function AboutPage() {
         <h2 className="text-xl font-semibold text-ink">Privacy</h2>
         <p>
           This site uses no cookies, accounts or advertising trackers. To see which pages people use and whether they load
-          quickly, your browser reports the page you opened, the name of the site that linked you here, your country, page
-          speed measurements and any script errors. These reports don&apos;t include an identifier for you, your IP address
-          or anything you search for, so they can&apos;t be used to follow one person&apos;s visits. They&apos;re kept for 90
-          days and aren&apos;t sent if your browser has Global Privacy Control or Do Not Track turned on.
+          quickly, your browser reports the pages you open, which outside links you follow, the name of the site that linked
+          you here, your country, page speed measurements and any script errors.
+        </p>
+        <p>
+          These reports carry a random visit ID that belongs to one browser tab and is deleted when the tab closes. It lets us
+          count visits and see how people move around the site, but it can&apos;t recognise you if you come back, and the
+          reports don&apos;t include your IP address.
+        </p>
+        <p>
+          Searches are reported separately, without the visit ID or your country, so they can&apos;t be connected to the rest
+          of your visit. In the main search, suburbs, postcodes and addresses aren&apos;t recorded, only that a search
+          happened. Member names there, and searches in the votes, policies, interests and donations boxes, are recorded as
+          typed, apart from anything that looks like a postcode, phone number or email address.
+        </p>
+        <p>
+          All of this is kept for 90 days and isn&apos;t sent if your browser has Global Privacy Control or Do Not Track
+          turned on.
         </p>
         <p>
           The site is hosted on Amazon Web Services, which separately keeps standard request logs. Those include IP addresses

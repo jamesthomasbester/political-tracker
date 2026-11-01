@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatTelemetry, parseTelemetry } from "../src/lib/telemetry";
+import { cleanSearchTerm, formatTelemetry, parseTelemetry, shouldRecord } from "../src/lib/telemetry";
 
 test("page views keep the path and referring site, never the query string", () => {
   const event = parseTelemetry({ kind: "view", path: "/donations?q=3040#top", ref: "Google.com" });
@@ -54,4 +54,58 @@ test("a country that isn't a two-letter code is left out", () => {
   const event = parseTelemetry({ kind: "view", path: "/" })!;
   assert.equal(formatTelemetry(event, "AU x=1"), "TELEMETRY kind=view path=/");
   assert.equal(formatTelemetry(event, null), "TELEMETRY kind=view path=/");
+});
+
+test("opened pages are counted under a readable name that stays one field", () => {
+  const event = parseTelemetry({ kind: "open", type: "member", label: "Anika  Wells", path: "/members/1", sid: "abcdef1234567890" });
+  assert.equal(formatTelemetry(event!, "AU"), "TELEMETRY kind=open type=member label=Anika_Wells path=/members/1 sid=abcdef1234567890 country=AU");
+});
+
+test("a label can't forge a field or a line", () => {
+  const event = parseTelemetry({ kind: "click", type: "campaign-website", label: "Jo\nTELEMETRY kind=view path=/forged", path: "/" });
+  const line = formatTelemetry(event!);
+  assert.equal(line.split("\n").length, 1);
+  assert.equal((line.match(/kind=/g) ?? []).length, 1);
+  assert.equal((line.match(/path=/g) ?? []).length, 1);
+});
+
+test("only known types are counted", () => {
+  assert.equal(parseTelemetry({ kind: "open", type: "made-up", label: "x", path: "/" }), null);
+  assert.equal(parseTelemetry({ kind: "click", type: "made-up", label: "x", path: "/" }), null);
+  assert.equal(parseTelemetry({ kind: "open", type: "member", label: "   ", path: "/" }), null);
+});
+
+test("a visit ID has to look like one, and is dropped otherwise", () => {
+  assert.deepEqual(parseTelemetry({ kind: "view", path: "/", sid: "not a valid id!" }), { kind: "view", path: "/" });
+});
+
+test("a view can say which page came before it", () => {
+  const event = parseTelemetry({ kind: "view", path: "/policies/1?x=1", from: "/policies?q=housing" });
+  assert.equal(formatTelemetry(event!), "TELEMETRY kind=view path=/policies/1 from=/policies");
+});
+
+test("searches never carry a visit ID, page or country", () => {
+  const event = parseTelemetry({ kind: "search", area: "votes", term: "Online Safety", results: 20, sid: "abcdef1234567890", path: "/divisions" });
+  assert.deepEqual(event, { kind: "search", area: "votes", term: "online_safety", results: 20 });
+  assert.equal(formatTelemetry(event!, "AU"), "TELEMETRY kind=search area=votes term=online_safety results=20");
+});
+
+test("search terms that could locate or identify someone aren't kept", () => {
+  assert.equal(cleanSearchTerm("3040", "votes"), "postcode");
+  assert.equal(cleanSearchTerm("812", "home"), "postcode");
+  assert.equal(cleanSearchTerm("someone@example.com", "votes"), "redacted");
+  assert.equal(cleanSearchTerm("0412345678", "donors"), "redacted");
+  assert.equal(cleanSearchTerm("12 Smith St", "home"), "redacted");
+  assert.equal(cleanSearchTerm("Bill 2026", "votes"), "bill_2026");
+  assert.equal(cleanSearchTerm("   ", "votes"), null);
+});
+
+test("obvious bots and other sites' posts are dropped", () => {
+  const chrome = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+  const h = (init: Record<string, string>) => new Headers(init);
+  assert.equal(shouldRecord(h({ "user-agent": chrome, "sec-fetch-site": "same-origin" })), true);
+  assert.equal(shouldRecord(h({ "user-agent": chrome, "sec-fetch-site": "cross-site" })), false);
+  assert.equal(shouldRecord(h({ "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" })), false);
+  assert.equal(shouldRecord(h({ "user-agent": "curl/8.0" })), false);
+  assert.equal(shouldRecord(h({})), false);
 });

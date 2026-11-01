@@ -61,10 +61,11 @@ Add your email address when deploying, so it stays out of the repository, then c
 npx cdk deploy -c alertEmail=you@example.com
 ```
 
-- **Dashboard:** the `DashboardUrl` output. It shows traffic, time to first byte, errors, top pages, referring sites, countries, page speed measured in visitors' browsers, and browser and server errors.
-- **Emails:** a failed Amplify build, a failed ingest, sustained server errors, sustained slow responses, or a page failing to load right after a deployment.
-- **Visitor numbers:** the site's `/api/telemetry` route writes anonymous `TELEMETRY` lines to the Amplify compute logs (`/aws/amplify/<app id>`, kept 90 days). There are no cookies or visitor IDs, so it counts page views, not unique visitors. The privacy section of `/about` describes this, so update it if what's collected or how long it's kept changes.
-- **Not covered:** nothing checks the site from outside. If it stops receiving requests altogether, no alarm fires.
+- **Dashboard:** the `DashboardUrl` output. It shows traffic and errors; the most opened members, policies, votes, districts and campaign websites; searches, including ones that found nothing; visits, pages per visit and where people go next; referring sites and countries; page speed in visitors' browsers; and browser and server errors.
+- **Emails:** a failed Amplify build, a failed ingest, sustained server errors, sustained slow responses, the site failing its uptime check, or a page failing to load right after a deployment.
+- **Uptime:** the `UptimeCheck` Lambda loads `/` and `/api/health` (which reads the database) every 5 minutes. It runs in the same AWS region as the site, so a full outage of that region would stop the check and its alarm too.
+- **Visitor numbers:** the site's `/api/telemetry` route writes anonymous `TELEMETRY` lines to the Amplify compute logs (`/aws/amplify/<app id>`, kept 90 days). There are no cookies. A random visit ID lasts as long as a browser tab, so it counts visits, not returning people. Searches are logged without it, and locations are logged only as the kind of search. The privacy section of `/about` describes all this, so update it if what's collected or how long it's kept changes.
+- **Adding to the counts:** add `<TrackOpen type=... label=... />` to a page, or `data-track` and `data-track-label` to a link. New types also need adding to the allowed lists in `src/lib/telemetry.ts`, and a panel in `infra/lib/site-stack.ts`.
 
 ## Caching
 
