@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCareer, getPerson, getPolicyPositions, getPolicyVotes, getRecentVotes, type PolicyVote } from "@/lib/queries";
+import { getCareer, getPerson, getPolicyPositions, getPolicyVotes, getRecentVotes, officialProfileUrl, type PolicyVote } from "@/lib/queries";
 import { PARTICIPATION_DEFINITION, formatDate, pct, shortDate, splitDivisionName } from "@/lib/format";
 import topicData from "../../../../data/policy-topics.json";
 import { Callout, Card, Chip, RowList, StatStrip, WithAside } from "@/components/ui";
@@ -37,6 +37,7 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
   const canRebel = !/independent/i.test(person.party);
   const attended = person.votes_attended ?? 0;
   const withParty = attended - (person.rebellions ?? 0);
+  const profile = officialProfileUrl(person.id);
 
   return (
     <div className="space-y-6">
@@ -140,6 +141,18 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
           </Card>
         }
       />
+
+      {person.votes_possible !== null && profile && (
+        <Card title={`Contact ${person.first_name} ${person.last_name}`}>
+          <p className="text-ink-2">
+            Office addresses, phone numbers and the best way to get in touch are on their{" "}
+            <a className="link" href={profile}>
+              official Parliament of Australia profile<span aria-hidden> ↗</span>
+            </a>
+            .
+          </p>
+        </Card>
+      )}
 
       <Career {...getCareer(person.id)} />
     </div>

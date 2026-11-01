@@ -1,5 +1,6 @@
+import type { StateContact } from "./state-contacts";
 import "server-only";
-import { getDb } from "./db";
+import { getDb, hasTable } from "./db";
 import { latestByDistrict } from "./candidacy";
 
 export type KeyDate = { date: string; end?: string; label: string; detail: string };
@@ -79,6 +80,14 @@ export function stateDistricts(jurisdiction: string) {
 export function stateMembers(jurisdiction: string): Map<string, StateMember> {
   const rows = getDb().prepare("SELECT * FROM state_members WHERE jurisdiction = ?").all(jurisdiction) as StateMember[];
   return new Map(rows.map((m) => [m.district, m]));
+}
+
+export function stateMemberContact(jurisdiction: string, district: string): StateContact | null {
+  if (!hasTable("state_member_contacts")) return null;
+  const row = getDb().prepare("SELECT * FROM state_member_contacts WHERE jurisdiction = ? AND district = ?").get(jurisdiction, district) as
+    | (Omit<StateContact, "links"> & { links: string })
+    | undefined;
+  return row ? { ...row, links: JSON.parse(row.links) } : null;
 }
 
 function parseCandidate(r: Omit<StateCandidate, "sources" | "listed_by" | "reviewed" | "no_longer_listed"> & { sources: string; listed_by: string; reviewed: number; no_longer_listed: number }): StateCandidate {

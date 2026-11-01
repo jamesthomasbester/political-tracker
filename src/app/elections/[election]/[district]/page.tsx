@@ -1,7 +1,8 @@
 import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { districtContests, getStateElection, listStateElections, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMembers } from "@/lib/state";
+import { districtContests, getStateElection, listStateElections, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMemberContact, stateMembers } from "@/lib/state";
+import { telHref } from "@/lib/state-contacts";
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
 import { Kicker, PageHeader, RowList, WithAside } from "@/components/ui";
 import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
@@ -31,6 +32,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const name = district.district;
   const [last, ...earlier] = districtContests(j, name);
   const member = stateMembers(j).get(name);
+  const contact = member?.name ? stateMemberContact(j, name) : null;
   const candidates = stateCandidates(election.id, name).sort((a, b) => surnameKey(a.name).localeCompare(surnameKey(b.name)));
   const postcodes = stateDistrictPostcodes(j, name);
   const tcp = last?.two_candidate_preferred ?? [];
@@ -119,6 +121,43 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                 </p>
               )}
             </section>
+            {contact && (
+              <section aria-labelledby="contact" className="border-t border-ink/80 pt-5">
+                <Kicker>Your state member</Kicker>
+                <h2 id="contact" className="serif mt-1 mb-4 text-2xl font-semibold sm:text-3xl">Contact {member!.name}</h2>
+                <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)]">
+                  <dt className="font-semibold">Electorate office</dt>
+                  <dd className="text-ink-2">{contact.address}</dd>
+                  {contact.postal && (
+                    <>
+                      <dt className="font-semibold">Postal address</dt>
+                      <dd className="text-ink-2">{contact.postal}</dd>
+                    </>
+                  )}
+                  <dt className="font-semibold">Phone</dt>
+                  <dd><a className="link" href={telHref(contact.phone)}>{contact.phone}</a></dd>
+                  <dt className="font-semibold">Email</dt>
+                  <dd className="min-w-0 break-words"><a className="link" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+                  {contact.links.length > 0 && (
+                    <>
+                      <dt className="font-semibold">Online</dt>
+                      <dd className="flex flex-wrap gap-x-4 gap-y-1">
+                        {contact.links.map((l) => (
+                          <a key={l.url} className="link" href={l.url} rel="nofollow noopener">
+                            {l.label}<span aria-hidden> ↗</span>
+                          </a>
+                        ))}
+                      </dd>
+                    </>
+                  )}
+                </dl>
+                <p className="mt-4 text-sm text-ink-2">
+                  Source:{" "}
+                  <a className="link" href="https://www.parliament.vic.gov.au/contacting-members/download-member-contacts/">Parliament of Victoria</a>
+                  {contact.updated && `, updated ${formatDate(contact.updated)}`}.
+                </p>
+              </section>
+            )}
             <section aria-labelledby="map" className="border-t border-ink/80 pt-5">
               <h2 id="map" className="serif mb-4 text-2xl font-semibold sm:text-3xl">Where {name} is</h2>
               <ElectorateMap

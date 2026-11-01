@@ -134,7 +134,8 @@ export default function AboutPage() {
           </a>
           , including by-elections since 2022. Where a winner passed 50% before every preference was counted, final-two
           figures come from the VEC&apos;s indicative full distributions. Sitting members come from the Parliament of
-          Victoria&apos;s Hansard. Announced candidates are tracked by the{" "}
+          Victoria&apos;s Hansard, and their office contact details from its{" "}
+          <a className="link" href="https://www.parliament.vic.gov.au/contacting-members/download-member-contacts/">member contact lists</a>. Announced candidates are tracked by the{" "}
           <a className="link" href="https://www.tallyroom.com.au/vic2026">Tally Room</a> until the VEC&apos;s official
           list is published.
         </p>

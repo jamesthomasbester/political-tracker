@@ -93,6 +93,13 @@ export type Photo = {
   license_url: string | null;
 };
 
+/** The member's official profile on aph.gov.au, which lists their office addresses, phone numbers and how best to contact them. */
+export function officialProfileUrl(personId: number): string | null {
+  if (!hasTable("person_aph_ids")) return null;
+  const row = getDb().prepare("SELECT aph_id FROM person_aph_ids WHERE person_id = ?").get(personId) as { aph_id: string } | undefined;
+  return row ? `https://www.aph.gov.au/Senators_and_Members/Parliamentarian?MPID=${encodeURIComponent(row.aph_id)}` : null;
+}
+
 export function getPhoto(personId: number): Photo | undefined {
   return getDb().prepare("SELECT * FROM person_photos WHERE person_id = ?").get(personId) as Photo | undefined;
 }

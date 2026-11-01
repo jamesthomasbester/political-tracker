@@ -9,8 +9,11 @@ import { pathToFileURL } from "node:url";
 import type Database from "better-sqlite3";
 import { openWritableDb, setMeta } from "../src/lib/db";
 import { csvRecords } from "../src/lib/csv";
+import { isSameMember, parseContact } from "../src/lib/state-contacts";
 
 const DIR = "data/vic";
+/** Made by scripts/vic/build-contacts.ts from the Parliament of Victoria's contact list. */
+const CONTACTS = `${DIR}/member-contacts.csv`;
 const J = "vic";
 const read = (f: string) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8"));
 
@@ -86,6 +89,22 @@ export function ingestVic(db: Database.Database) {
     );
     for (const m of members.members) insertMember.run(J, m.district, m.name, m.party, m.note, members.source_url, members.as_of);
     for (const v of members.vacancies) insertMember.run(J, v.district, null, null, v.note, v.source_url, v.since);
+
+    db.prepare("DELETE FROM state_member_contacts WHERE jurisdiction = ?").run(J);
+    if (fs.existsSync(CONTACTS)) {
+      const names = new Map<string, string>(members.members.map((m: { district: string; name: string }) => [m.district, m.name]));
+      const insertContact = db.prepare(
+        "INSERT INTO state_member_contacts (jurisdiction, district, address, postal, phone, email, links, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      );
+      for (const row of csvRecords(fs.readFileSync(CONTACTS, "utf8"))) {
+        if (!isSameMember(names.get(row.Electorate) ?? null, row.LastName)) {
+          console.warn(`Victoria: skipped contact for ${row.PreferredName} ${row.LastName} (${row.Electorate}): not the sitting member on file`);
+          continue;
+        }
+        const c = parseContact(row);
+        insertContact.run(J, row.Electorate, c.address, c.postal, c.phone, c.email, JSON.stringify(c.links), c.updated);
+      }
+    }
 
     const insertCandidate = db.prepare(`
       INSERT INTO state_candidates (election_id, district, name, party, status, website, bio, sources, reviewed, listed_by, no_longer_listed)

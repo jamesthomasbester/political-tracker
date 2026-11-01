@@ -9,6 +9,7 @@ data/*.db
 data/*.db-*
 data/cache/
 data/abs/
+data/contact/
 data/*.log
 public/photos/
 data/publish/

@@ -335,6 +335,19 @@ CREATE TABLE IF NOT EXISTS state_contests (
   PRIMARY KEY (jurisdiction, district, contest)
 );
 
+-- Published electorate office details for sitting state members.
+CREATE TABLE IF NOT EXISTS state_member_contacts (
+  jurisdiction TEXT NOT NULL,
+  district     TEXT NOT NULL,
+  address      TEXT NOT NULL,
+  postal       TEXT,
+  phone        TEXT NOT NULL,
+  email        TEXT NOT NULL,
+  links        TEXT NOT NULL,             -- JSON array of { label, url }
+  updated      TEXT,
+  PRIMARY KEY (jurisdiction, district)
+);
+
 CREATE TABLE IF NOT EXISTS state_members (
   jurisdiction TEXT NOT NULL,
   district     TEXT NOT NULL,
