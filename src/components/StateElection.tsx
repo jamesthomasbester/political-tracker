@@ -153,9 +153,7 @@ export function CandidateCard({ c, sitting, ranBefore }: { c: StateCandidate; si
               </ul>
             </details>
           </>
-        ) : (
-          <p className="text-ink-2">No profile written yet.</p>
-        )}
+        ) : null}
       </div>
     </article>
   );

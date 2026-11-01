@@ -1,3 +1,5 @@
+import { clip, pageMeta } from "@/lib/seo";
+import { divisionOutcome } from "@/lib/division-outcome";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCareer, getPerson, getPolicyPositions, getPolicyVotes, getRecentVotes, officialProfileUrl, type PolicyVote } from "@/lib/queries";
@@ -10,6 +12,18 @@ import { Career } from "@/components/Career";
 /** At about 1 MB of build output per member these would pass Amplify's size limit, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const person = getPerson(Number((await params).id));
+  if (!person) return {};
+  const name = `${person.first_name} ${person.last_name}`;
+  const role = person.house === "senate" ? `Senator for ${person.electorate}` : `Member for ${person.electorate}`;
+  return pageMeta({
+    title: `${name} voting record | ${role}`,
+    description: clip(`How ${name}, ${role}, has voted in Federal Parliament: policy positions, recent divisions and votes against their party, with a link to every source.`),
+    path: `/members/${person.id}`,
+  });
 }
 
 export default async function VotingRecordPage({ params }: { params: Promise<{ id: string }> }) {
@@ -123,7 +137,7 @@ export default async function VotingRecordPage({ params }: { params: Promise<{ i
                         {title}
                       </Link>
                       <p className="mt-0.5 text-sm text-ink-2">
-                        {[stage, passed ? "Passed" : "Not passed", v.others > 0 && `+${v.others} other ${v.others === 1 ? "vote" : "votes"} that day`]
+                        {[stage, divisionOutcome(v).label, v.others > 0 && `+${v.others} other ${v.others === 1 ? "vote" : "votes"} that day`]
                           .filter(Boolean)
                           .join(" · ")}
                       </p>

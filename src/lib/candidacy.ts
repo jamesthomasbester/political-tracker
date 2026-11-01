@@ -20,6 +20,18 @@ export function incumbentStatus(sitting: string | null, candidates: { name: stri
   return candidates.some((c) => c.status === "nominated") ? { status: "not-nominated" } : { status: "not-announced" };
 }
 
+/**
+ * Federal candidates before the AEC's list: only people with a source count, and that includes the
+ * sitting member, who is otherwise reported separately. Someone who withdraws is taken out of
+ * data/candidates.csv, so they drop out of the count.
+ */
+export function federalCandidacy(sittingId: number | null, announced: { person_id: number | null }[]): { count: number; sittingUnconfirmed: boolean } {
+  return {
+    count: announced.length,
+    sittingUnconfirmed: sittingId !== null && !announced.some((a) => a.person_id === sittingId),
+  };
+}
+
 /** Most recent contest per district: a later by-election replaces the general election for that district only. */
 export function latestByDistrict<T extends { district: string; date: string }>(contests: T[]): Map<string, T> {
   const out = new Map<string, T>();

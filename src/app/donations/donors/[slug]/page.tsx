@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { donorGifts, donorHistory, electionsInYear, keyFromSlug } from "@/lib/donation-rankings";
 import { RECIPIENT_TYPES, entityLabel, fyLabel } from "@/lib/donations";
 import { formatDate, money } from "@/lib/format";
-import { Callout, PageHeader, StatStrip } from "@/components/ui";
+import { Callout, PageHeader, ReportCorrection, StatStrip } from "@/components/ui";
 import { PartyBadge } from "@/components/viz";
+import { clip, pageMeta } from "@/lib/seo";
 
 /** Too many to prerender within Amplify's size limit, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
@@ -14,6 +15,39 @@ export function generateStaticParams() {
 
 const RUN_UP = 90;
 const OPEN_YEARS = 5;
+
+type GiftRow = ReturnType<typeof donorGifts>[number];
+
+/** The latest gift with a date on it, which is what a donor page leads with. */
+const latestDatedGift = (gifts: GiftRow[]) =>
+  gifts.filter((g) => g.date).reduce<GiftRow | null>((latest, g) => (!latest || g.date! > latest.date! ? g : latest), null);
+
+/** The record in a sentence or two: what was declared, and the latest dated gift with its recipient. */
+function donorLead(total: number, recipientCount: number, gifts: GiftRow[]): string {
+  const parts: string[] = [];
+  if (recipientCount > 0) {
+    parts.push(`Recipients have declared ${money(total, true)} from this donor, to ${recipientCount} ${recipientCount === 1 ? "recipient" : "recipients"}, in their annual returns to the AEC.`);
+  }
+  const latest = latestDatedGift(gifts);
+  if (latest) parts.push(`The latest dated gift in the donor's own returns is ${money(latest.value)} to ${latest.recipient} on ${formatDate(latest.date!)}.`);
+  return parts.join(" ");
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const key = keyFromSlug(decodeURIComponent(slug));
+  const { rows, names } = donorHistory(key);
+  const gifts = donorGifts(key);
+  if (rows.length === 0 && gifts.length === 0) return {};
+  const name = names[0] ?? gifts[0].donor;
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  const lead = donorLead(total, new Set(rows.map((r) => r.recipient)).size, gifts);
+  return pageMeta({
+    title: `${name} political donations in Australia`,
+    description: clip(`${name}: ${lead}`),
+    path: `/donations/donors/${slug}`,
+  });
+}
 
 /**
  * One donor, all years: what recipients declared receiving from them, and beside it the dated
@@ -133,22 +167,10 @@ export default async function DonorPage({ params }: { params: Promise<{ slug: st
         }
       />
 
-      {summary && (
-        <section aria-label="About this donor" className="max-w-3xl">
-          <p className="text-lg leading-relaxed">{summary.extract}</p>
-          <p className="mt-2 text-xs text-ink-2">
-            From the Wikipedia article{" "}
-            <a className="link" href={summary.url}>
-              &ldquo;{summary.title}&rdquo;
-            </a>
-            , available under{" "}
-            <a className="link" href="https://creativecommons.org/licenses/by-sa/4.0/">
-              CC BY-SA 4.0
-            </a>
-            . Matched to this donor by hand.
-          </p>
-        </section>
-      )}
+      <p className="max-w-3xl text-lg leading-relaxed">
+        {donorLead(total, recipients.size, gifts)} Source:{" "}
+        <a className="link" href="https://transparency.aec.gov.au">AEC Transparency Register</a>.
+      </p>
 
       <StatStrip
         items={[
@@ -171,6 +193,24 @@ export default async function DonorPage({ params }: { params: Promise<{ slug: st
           },
         ]}
       />
+
+      {summary && (
+        <section aria-labelledby="about-donor" className="max-w-3xl">
+          <h2 id="about-donor" className="font-semibold">About this donor</h2>
+          <p className="mt-1 text-ink-2">{summary.extract}</p>
+          <p className="mt-2 text-xs text-ink-2">
+            From the Wikipedia article{" "}
+            <a className="link" href={summary.url}>
+              &ldquo;{summary.title}&rdquo;
+            </a>
+            , available under{" "}
+            <a className="link" href="https://creativecommons.org/licenses/by-sa/4.0/">
+              CC BY-SA 4.0
+            </a>
+            . Matched to this donor by hand.
+          </p>
+        </section>
+      )}
 
       <div className="space-y-8">
         {years.slice(0, OPEN_YEARS).map(renderYear)}
@@ -198,6 +238,7 @@ export default async function DonorPage({ params }: { params: Promise<{ slug: st
           .
         </p>
       </Callout>
+      <ReportCorrection record={`Donor: ${names[0]}`} path={`/donations/donors/${slug}`} />
     </div>
   );
 }

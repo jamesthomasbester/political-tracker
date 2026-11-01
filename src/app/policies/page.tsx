@@ -1,3 +1,4 @@
+import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import { listPolicies } from "@/lib/queries";
@@ -7,6 +8,16 @@ export const dynamic = "force-dynamic";
 
 /** Shown before "Show all": the full list is over a hundred cards, a very long scroll on a phone. */
 const FIRST = 24;
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; all?: string }> }) {
+  const sp = await searchParams;
+  return pageMeta({
+    title: sp.all ? "All policies: how Australian MPs vote" : "Policies: how Australian MPs vote",
+    description: "Related parliamentary votes grouped by issue, so you can see where members of Federal Parliament stand on climate, housing, gambling and more.",
+    path: sp.all && !sp.q?.trim() ? "/policies?all=1" : "/policies",
+    noindex: isOpenEndedSearch(sp.q),
+  });
+}
 
 export default async function PoliciesPage({ searchParams }: { searchParams: Promise<{ q?: string; all?: string }> }) {
   const { q, all } = await searchParams;

@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import { TrackOpen } from "@/components/Telemetry";
 import { notFound } from "next/navigation";
 import { listMembers, partyNamesInParliament, partyPolicyPositions } from "@/lib/queries";
-import { hasPartyRecord, party, partySlug } from "@/lib/format";
+import { hasPartyRecord, party, partySlug, partyName } from "@/lib/format";
 import { MemberLink, PartyBadge } from "@/components/viz";
 import { PolicyRecord } from "@/components/PolicyRecord";
 import { Card, Eyebrow, StatStrip } from "@/components/ui";
@@ -10,6 +11,18 @@ import { Card, Eyebrow, StatStrip } from "@/components/ui";
 export function generateStaticParams() {
   const slugs = partyNamesInParliament().filter(hasPartyRecord).map(partySlug);
   return [...new Set(slugs)].map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const names = partyNamesInParliament().filter((n) => hasPartyRecord(n) && partySlug(n) === slug);
+  if (names.length === 0) return {};
+  const name = partyName(names[0]);
+  return pageMeta({
+    title: `${name} voting record`,
+    description: `How ${name} members of Federal Parliament vote on each policy, on average, with the current MPs and senators for the party.`,
+    path: `/parties/${slug}`,
+  });
 }
 
 export default async function PartyPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -12,10 +12,21 @@ import {
 } from "@/lib/format";
 import { PartyBadge, StackedBar, partyColor } from "@/components/viz";
 import { SegmentedLinks } from "@/components/ui";
+import { FEATURED_ELECTION, isOpenEndedSearch, pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 type Search = { q?: string; house?: string; party?: string };
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
+  const { q } = await searchParams;
+  return pageMeta({
+    title: "Find your Australian MP and see how they vote",
+    description: "Enter your suburb or postcode to find your federal MP and senators, then see how they vote, what they've declared and who has donated to them.",
+    path: "/",
+    noindex: isOpenEndedSearch(q),
+  });
+}
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
@@ -71,6 +82,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           />
           <button className="btn-primary min-h-13 px-6 text-lg">Search</button>
         </form>
+        <p className="flex flex-wrap gap-x-6 gap-y-1 pt-1">
+          <Link href={FEATURED_ELECTION.href} className="link">{FEATURED_ELECTION.homeLabel} →</Link>
+          <Link href="/donations" className="link">Explore political donations →</Link>
+        </p>
       </section>
 
       {postcode && <PostcodeResult postcode={postcode} />}
@@ -215,7 +230,7 @@ function MemberRows({ members, caption }: { members: Person[]; caption?: string 
           return (
             <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-2.5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_auto]">
               <Link href={`/members/${m.id}`} className="font-medium link">
-                {m.first_name} {m.last_name}
+                {`${m.first_name} ${m.last_name}`}
               </Link>
               <span className="col-start-1 row-start-2 text-sm text-ink-2 sm:col-start-2 sm:row-start-1">
                 {m.house === "senate" ? `Senator for ${m.electorate}` : `Member for ${m.electorate}`}

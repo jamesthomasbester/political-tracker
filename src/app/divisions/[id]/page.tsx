@@ -4,13 +4,27 @@ import { notFound } from "next/navigation";
 import { getDivision, getDivisionPolicies, getDivisionVotes } from "@/lib/queries";
 import { capitalise, divisionKind, formatDate, houseLabel, partyName, splitDivisionName } from "@/lib/format";
 import { DataTable, PartyBadge, partyColor } from "@/components/viz";
-import { Callout, Card, Chip, Eyebrow } from "@/components/ui";
+import { Callout, Card, Chip, Eyebrow, ReportCorrection } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { VoteLists } from "@/components/VoteLists";
+import { divisionOutcome } from "@/lib/division-outcome";
+import { clip, pageMeta } from "@/lib/seo";
 
 /** Too many to prerender within Amplify's size limit, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const division = getDivision(Number((await params).id));
+  if (!division) return {};
+  const { title } = splitDivisionName(division.name);
+  const outcome = divisionOutcome(division);
+  return pageMeta({
+    title: `${title}: ${outcome.full}`,
+    description: clip(`${outcome.full} in the ${houseLabel(division.house)} on ${formatDate(division.date)}. See how each member voted. Official title: ${division.name}`),
+    path: `/divisions/${division.id}`,
+  });
 }
 
 export default async function DivisionPage({ params }: { params: Promise<{ id: string }> }) {
@@ -25,9 +39,10 @@ export default async function DivisionPage({ params }: { params: Promise<{ id: s
   const ayeCount = division.aye_votes ?? aye.length;
   const noCount = division.no_votes ?? no.length;
   const notRecorded = division.possible_turnout !== null ? Math.max(division.possible_turnout - ayeCount - noCount, 0) : null;
-  const passed = ayeCount > noCount;
+  const outcome = divisionOutcome(division);
   const { title, stage } = splitDivisionName(division.name);
-  const kind = divisionKind(division.name);
+  // The title doesn't always say it's an amendment vote; the question put in the chamber does.
+  const kind = divisionKind(division.name) ?? (outcome.kind === "amendment" ? { label: "Amendment", detail: "A vote on changing the text of a bill or motion, not on passing it." } : null);
   const tvfyUrl = `https://theyvoteforyou.org.au/divisions/${division.house}/${division.date}/${division.number}`;
 
   // Parties in a fixed order (largest first) so the Aye and No bars line up; one shared scale.
@@ -63,8 +78,13 @@ export default async function DivisionPage({ params }: { params: Promise<{ id: s
 
       <section aria-labelledby="outcome" className="border-t border-ink/80 pt-5">
         <h2 id="outcome" className="serif text-2xl font-semibold sm:text-[1.75rem]">
-          {passed ? "Passed" : "Not passed"}
+          {outcome.label}
         </h2>
+        {outcome.kind === "unclear" && ayeCount !== noCount && (
+          <p className="mt-1 max-w-3xl text-sm text-ink-2">
+            This says only which side won the vote, because what Aye and No meant here depends on the exact question put in the chamber.
+          </p>
+        )}
         <dl className="mt-4 grid grid-cols-3 gap-4 sm:max-w-lg">
           {[
             ["Aye", ayeCount],
@@ -96,8 +116,10 @@ export default async function DivisionPage({ params }: { params: Promise<{ id: s
         ) : (
           <>
             <p>
-              No plain-English summary has been written for this division yet. The official title above is the most
-              reliable description of the question.
+              No plain-English summary has been written for this division yet.{" "}
+              {outcome.kind === "unclear"
+                ? "The official title above is the most reliable description of the question."
+                : "The result above is read from the question recorded in the chamber, shown below."}
             </p>
             {division.summary?.trim() && (
               <details className="mt-4 text-sm">
@@ -199,6 +221,8 @@ export default async function DivisionPage({ params }: { params: Promise<{ id: s
           </Callout>
         )}
       </Card>
+
+      <ReportCorrection record={`Division ${division.id}: ${division.name}`} path={`/divisions/${division.id}`} />
     </div>
   );
 }

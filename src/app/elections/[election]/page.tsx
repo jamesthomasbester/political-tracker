@@ -1,3 +1,4 @@
+import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStateElection, latestContests, stateCandidates, stateDistricts, stateMembers, statePostcodeDistricts } from "@/lib/state";
@@ -10,6 +11,18 @@ import { marginLabel } from "@/components/ElectionResult";
 export const dynamic = "force-dynamic";
 
 type Search = { region?: string; sort?: string; postcode?: string };
+
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ election: string }>; searchParams: Promise<Search> }) {
+  const election = getStateElection((await params).election);
+  if (!election) return {};
+  const { postcode } = await searchParams;
+  return pageMeta({
+    title: `${election.name}: candidates in every district`,
+    description: `A guide to the ${election.name}: candidates, sitting members, previous results and a map for each of the ${stateDistricts(election.jurisdiction).length} districts.`,
+    path: `/elections/${election.id}`,
+    noindex: isOpenEndedSearch(postcode),
+  });
+}
 
 export default async function StateElectionPage({ params, searchParams }: { params: Promise<{ election: string }>; searchParams: Promise<Search> }) {
   const { election: id } = await params;

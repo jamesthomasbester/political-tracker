@@ -1,3 +1,4 @@
+import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import { getDb } from "@/lib/db";
@@ -18,6 +19,16 @@ const KINDS: Record<InterestKind, string> = {
 };
 
 type Search = { q?: string; category?: string; kind?: string; page?: string };
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams;
+  return pageMeta({
+    title: "Register of interests: search what MPs declare",
+    description: "Search what Australian federal MPs and senators have declared on their registers of interests: shareholdings, property, gifts, travel and more.",
+    path: "/interests",
+    noindex: isOpenEndedSearch(sp.q),
+  });
+}
 
 export default async function InterestsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
@@ -108,7 +119,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
                 <li key={`${h.kind}-${h.id}`} className="grid gap-x-6 gap-y-1 py-3 md:grid-cols-[14rem_minmax(0,1fr)_11rem]">
                   <div>
                     <Link href={`/members/${h.person_id}/interests`} className="link font-semibold">
-                      {h.first_name} {h.last_name}
+                      {`${h.first_name} ${h.last_name}`}
                     </Link>
                     <div className="mt-0.5 text-sm">
                       <PartyBadge name={h.party} />
@@ -195,7 +206,7 @@ export default async function InterestsPage({ searchParams }: { searchParams: Pr
                       {a.date ? formatDate(a.date) : "Undated"} · {a.kind === "deletion" ? "Removed" : categoryLabel(a.category)}
                     </p>
                     <Link href={`/members/${a.person_id}/interests#changes`} className="link mt-1 block font-semibold">
-                      {a.first_name} {a.last_name}
+                      {`${a.first_name} ${a.last_name}`}
                     </Link>
                     <p className="mt-0.5 line-clamp-3 text-sm text-ink-2">{a.details}</p>
                   </li>

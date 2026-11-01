@@ -2,7 +2,9 @@ import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import { getDb } from "@/lib/db";
 import { searchDivisions } from "@/lib/division-search";
-import { listRecentDivisions } from "@/lib/queries";
+import { divisionCountsByYear, listRecentDivisions } from "@/lib/queries";
+import { divisionOutcome } from "@/lib/division-outcome";
+import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import { formatDate, houseLabel } from "@/lib/format";
 import { StackedBar } from "@/components/viz";
 import { SegmentedLinks } from "@/components/ui";
@@ -13,7 +15,36 @@ const SHOWN = 100;
 
 type House = "representatives" | "senate";
 
-export default async function DivisionsPage({ searchParams }: { searchParams: Promise<{ house?: string; q?: string | string[] }> }) {
+type Search = { house?: string; q?: string | string[]; page?: string };
+
+const listHref = (house: House, page = 1) => {
+  const params = new URLSearchParams();
+  if (house === "senate") params.set("house", "senate");
+  if (page > 1) params.set("page", String(page));
+  return `/divisions${params.size ? `?${params}` : ""}`;
+};
+
+const pageNumber = (raw: string | undefined) => {
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 1 ? n : 1;
+};
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams;
+  const house: House = sp.house === "senate" ? "senate" : "representatives";
+  const searching = isOpenEndedSearch(sp.q);
+  const page = searching ? 1 : pageNumber(sp.page);
+  const total = divisionCountsByYear(house).reduce((sum, y) => sum + y.n, 0);
+  const chamber = houseLabel(house);
+  return pageMeta({
+    title: `Recent votes in the ${chamber}${page > 1 ? `, page ${page}` : ""}`,
+    description: `Every recorded vote (division) in the ${chamber}, newest first: the question decided, the count and how each member voted.`,
+    path: listHref(house, page),
+    noindex: searching || (page - 1) * SHOWN >= total,
+  });
+}
+
+export default async function DivisionsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const house: House = sp.house === "senate" ? "senate" : "representatives";
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
@@ -23,13 +54,24 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
   const search = q ? searchDivisions(getDb(), house, q, SHOWN) : null;
   // A bill usually goes through both chambers, so a search also says what the other one holds.
   const inOtherHouse = q ? searchDivisions(getDb(), otherHouse, q, 0).total : 0;
-  const divisions = search ? search.rows : listRecentDivisions(house, SHOWN);
+  const page = pageNumber(sp.page);
+  const divisions = search ? search.rows : listRecentDivisions(house, SHOWN, (page - 1) * SHOWN);
+  const years = divisionCountsByYear(house);
+  const total = years.reduce((sum, y) => sum + y.n, 0);
+  const lastPage = Math.max(Math.ceil(total / SHOWN), 1);
+  // The page each year starts on, so older votes can be reached in a click.
+  let newer = 0;
+  const yearLinks = years.map((y) => {
+    const link = { year: y.year, page: Math.floor(newer / SHOWN) + 1 };
+    newer += y.n;
+    return link;
+  });
 
   return (
     <div className="space-y-6">
       {search && <TrackSearch area="votes" term={q} results={search.total} />}
       <header>
-        <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">{q ? "Votes" : "Recent votes"}</h1>
+        <h1 className="serif text-[2rem] leading-tight font-semibold sm:text-5xl">{q ? "Votes" : page > 1 ? "Earlier votes" : "Recent votes"}</h1>
         <p className="mt-2 max-w-2xl text-ink-2">
           A division is a formal recorded vote, where every member present is counted as Aye or No.
         </p>
@@ -79,6 +121,7 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
         {divisions.map((d) => {
           const aye = d.aye_votes ?? 0;
           const no = d.no_votes ?? 0;
+          const outcome = divisionOutcome(d);
           return (
             <li key={d.id}>
               <Link
@@ -88,11 +131,11 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
                 <div>
                   <div className="text-xs text-muted tabular">{formatDate(d.date)}</div>
                   <div className="font-medium">{d.name}</div>
+                  <div className="mt-0.5 text-sm text-ink-2">{outcome.label}</div>
                 </div>
                 <div>
                   <div className="mb-1 flex justify-between text-xs text-ink-2 tabular">
                     <span>Aye {aye}</span>
-                    <span>{aye > no ? "Passed" : "Not passed"}</span>
                     <span>No {no}</span>
                   </div>
                   <StackedBar
@@ -108,7 +151,22 @@ export default async function DivisionsPage({ searchParams }: { searchParams: Pr
           );
         })}
       </ul>
-      {!q && divisions.length === 0 && <p className="text-ink-2">No divisions loaded yet. Run the ingest script.</p>}
+      {!q && divisions.length === 0 && <p className="text-ink-2">No votes on this page.</p>}
+      {!q && lastPage > 1 && (
+        <nav aria-label="Earlier votes" className="space-y-3 border-t border-rule pt-4">
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {page > 1 && <Link className="link" rel="prev" href={listHref(house, page - 1)}>← Newer votes</Link>}
+            <span className="text-sm text-ink-2 tabular">Page {page} of {lastPage}</span>
+            {page < lastPage && <Link className="link" rel="next" href={listHref(house, page + 1)}>Older votes →</Link>}
+          </p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+            <span className="text-ink-2">Jump to:</span>
+            {yearLinks.map((y) => (
+              <Link key={y.year} className="link tabular" href={listHref(house, y.page)}>{y.year}</Link>
+            ))}
+          </p>
+        </nav>
+      )}
     </div>
   );
 }

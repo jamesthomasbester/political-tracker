@@ -238,7 +238,7 @@ export function ParticipationStrips({ rows, caption }: { rows: Row[]; caption: s
                   data-tip={`${m.first_name} ${m.last_name}\nVoted in ${m.voted} of ${plural(m.possible, "division")} (${Math.round(share(m))}%)`}
                 >
                   <span className="sr-only">
-                    {m.first_name} {m.last_name}: {Math.round(share(m))}%
+                    {`${m.first_name} ${m.last_name}`}: {Math.round(share(m))}%
                   </span>
                 </span>
               ))}
@@ -268,7 +268,7 @@ export function ParticipationStrips({ rows, caption }: { rows: Row[]; caption: s
               .map((m) => (
                 <tr key={m.id} className="border-b border-line">
                   <td className="py-1">
-                    {m.first_name} {m.last_name}
+                    {`${m.first_name} ${m.last_name}`}
                   </td>
                   <td className="py-1">{party(m.party).short}</td>
                   <td className="py-1 text-right">

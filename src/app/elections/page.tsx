@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getAnnouncedCandidates, latestElection, seatMargins } from "@/lib/queries";
 import { formatDate, party, formatMargin } from "@/lib/format";
@@ -9,6 +10,12 @@ import { listStateElections, stateCandidates } from "@/lib/state";
 export const dynamic = "force-dynamic";
 
 const SHOWN = 15;
+
+export const metadata = pageMeta({
+  title: "Australian elections: candidates and results",
+  description: "The 2026 Victorian state election guide and federal electorates: candidates, past results and the margin in every seat.",
+  path: "/elections",
+});
 
 export default function ElectionsPage() {
   const past = latestElection("final");
@@ -51,7 +58,7 @@ export default function ElectionsPage() {
               <Kicker>Upcoming · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</Kicker>
               <p className="serif mt-1 text-2xl font-semibold group-hover:underline">{e.name} →</p>
               <p className="mt-1 text-ink-2">
-                {e.house}: {stateCandidates(e.id).length} candidates announced so far, with previous results and profiles for every district.
+                {e.house}: {stateCandidates(e.id).length} candidates listed so far, with previous results for every district and profiles as they're written.
               </p>
             </Link>
           ))}

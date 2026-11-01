@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { compareVotes, comparePolicies, getDisagreements, getPerson, getPolicyVotes, listMembers, sharedVoteRange, type Person } from "@/lib/queries";
@@ -10,6 +11,16 @@ import { MemberPicker } from "@/components/MemberPicker";
 import { comparePolicyVotes } from "@/lib/compare";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ a?: string; b?: string }> }) {
+  const sp = await searchParams;
+  return pageMeta({
+    title: "Compare how two Australian MPs vote",
+    description: "Pick any two current members of Federal Parliament and see where their recorded votes and policy positions agree and differ.",
+    path: "/compare",
+    noindex: !!(sp.a && sp.b),
+  });
+}
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ a?: string; b?: string }> }) {
   const sp = await searchParams;

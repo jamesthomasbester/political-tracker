@@ -1,3 +1,4 @@
+import { clip, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAnnouncedCandidates, getElectionCandidates, getPerson, getPersonElectionResult, latestElection } from "@/lib/queries";
@@ -9,6 +10,18 @@ import { PartyBadge } from "@/components/viz";
 /** At about 1 MB of build output per member these would pass Amplify's size limit, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const person = getPerson(Number((await params).id));
+  if (!person) return {};
+  const name = `${person.first_name} ${person.last_name}`;
+  const role = person.house === "senate" ? `Senator for ${person.electorate}` : `Member for ${person.electorate}`;
+  return pageMeta({
+    title: `${name} election result`,
+    description: clip(`How ${name}, ${role}, fared at the last federal election: first preferences, the result after preferences and the margin. Source: the AEC.`),
+    path: `/members/${person.id}/election`,
+  });
 }
 
 export default async function MemberElectionPage({ params }: { params: Promise<{ id: string }> }) {
@@ -78,7 +91,7 @@ export default async function MemberElectionPage({ params }: { params: Promise<{
                 ))}
               </RowList>
             ) : (
-              <p className="text-sm text-ink-2">No other candidates announced yet.</p>
+              <p className="text-sm text-ink-2">No candidates announced yet.</p>
             )}
             <Link href={electoratePage} className="mt-4 inline-block text-sm link">
               Candidates and postcodes for {me.electorate} →

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { donationYears } from "@/lib/donation-rankings";
 import { fyLabel } from "@/lib/donations";
@@ -20,6 +21,12 @@ import { AgreementGrid, ParticipationStrips, SeatDots, participationRows, withSh
 
 const HOUSES: House[] = ["representatives", "senate"];
 const chamber = (h: House) => (h === "senate" ? "Senate" : "House of Representatives");
+
+export const metadata = pageMeta({
+  title: "Australian Parliament statistics",
+  description: "Who sits in Federal Parliament and how they vote: charts with table alternatives on parties, participation, rebellions, tenure and political donations.",
+  path: "/statistics",
+});
 
 export default function StatisticsPage() {
   const since = formatDate(LATEST_ELECTION.date);

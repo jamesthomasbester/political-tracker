@@ -1,3 +1,5 @@
+import { ReportCorrection } from "@/components/ui";
+import { clip, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getInterestStatement, getPerson, type Interest } from "@/lib/queries";
@@ -8,6 +10,18 @@ import { HolderTag, INTERESTS_CREDIT } from "@/components/interests";
 export const dynamic = "force-dynamic";
 
 const HOLDERS = ["self", "spouse", "dependent", "unspecified"] as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const person = getPerson(Number((await params).id));
+  if (!person) return {};
+  const name = `${person.first_name} ${person.last_name}`;
+  const role = person.house === "senate" ? `Senator for ${person.electorate}` : `Member for ${person.electorate}`;
+  return pageMeta({
+    title: `${name}’s register of interests`,
+    description: clip(`What ${name}, ${role}, has declared on the Register of Members’ Interests: the original statement and later changes, by category.`),
+    path: `/members/${person.id}/interests`,
+  });
+}
 
 export default async function MemberInterestsPage({
   params,
@@ -190,6 +204,7 @@ export default async function MemberInterestsPage({
           </>
         }
       />
+      <ReportCorrection record={`Register of interests: ${person.first_name} ${person.last_name}`} path={`/members/${person.id}/interests`} />
     </div>
   );
 }

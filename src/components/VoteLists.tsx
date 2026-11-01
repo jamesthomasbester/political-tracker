@@ -46,7 +46,7 @@ export function VoteLists({ ayes, noes }: { ayes: Voter[]; noes: Voter[] }) {
                   {shown.map((v) => (
                     <li key={v.id} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2 text-sm">
                       <Link href={`/members/${v.id}`} className="link">
-                        {v.first_name} {v.last_name}
+                        {`${v.first_name} ${v.last_name}`}
                       </Link>
                       <span className="flex items-center gap-2 text-ink-2">
                         {v.electorate} · <PartyBadge name={v.party} />

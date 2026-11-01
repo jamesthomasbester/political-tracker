@@ -1,3 +1,4 @@
+import { clip, pageMeta } from "@/lib/seo";
 import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,18 @@ import { BANDS, BandLegend, DataTable, PartyBadge, StackedBar, bandIndex } from 
 import { Eyebrow, SegmentedLinks } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ house?: string }> }) {
+  const { id } = await params;
+  const policy = getPolicy(Number(id));
+  if (!policy) return {};
+  const senate = (await searchParams).house === "senate";
+  return pageMeta({
+    title: `${capitalise(policy.name)}${senate ? ": senators" : ""} | How MPs vote`,
+    description: clip(`How ${senate ? "senators" : "members of the House of Representatives"} have voted on this policy: ${capitalise(policy.description)}`),
+    path: `/policies/${policy.id}${senate ? "?house=senate" : ""}`,
+  });
+}
 
 export default async function PolicyPage({
   params,
@@ -153,7 +166,7 @@ export default async function PolicyPage({
                 <tr key={m.id} className="border-b border-line">
                   <td className="py-1 pr-4">
                     <Link href={`/members/${m.id}`} className="hover:underline">
-                      {m.first_name} {m.last_name}
+                      {`${m.first_name} ${m.last_name}`}
                     </Link>{" "}
                     <span className="text-muted">({m.electorate})</span>
                   </td>

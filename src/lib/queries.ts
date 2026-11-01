@@ -1,4 +1,5 @@
 import "server-only";
+import { slugify } from "./format";
 import { getDb, hasTable } from "./db";
 import { chamberService, withinService, type Span, type Term } from "./eligibility";
 import { partyLine, type PartyLine } from "./party-line";
@@ -278,13 +279,24 @@ export function getDivisionPolicies(id: number) {
     .all(id) as { id: number; name: string; vote: string }[];
 }
 
-export function listRecentDivisions(house: string, limit = 50): Division[] {
+export function listRecentDivisions(house: string, limit = 50, offset = 0): Division[] {
   return getDb()
     .prepare(
       `SELECT * FROM divisions WHERE house = ? AND EXISTS (SELECT 1 FROM votes v WHERE v.division_id = divisions.id)
-       ORDER BY date DESC, number DESC LIMIT ?`,
+       ORDER BY date DESC, number DESC LIMIT ? OFFSET ?`,
     )
-    .all(house, limit) as Division[];
+    .all(house, limit, offset) as Division[];
+}
+
+/** How many listed divisions a chamber has in each calendar year, newest first. */
+export function divisionCountsByYear(house: string): { year: string; n: number }[] {
+  return getDb()
+    .prepare(
+      `SELECT substr(date, 1, 4) AS year, COUNT(*) AS n FROM divisions
+       WHERE house = ? AND EXISTS (SELECT 1 FROM votes v WHERE v.division_id = divisions.id)
+       GROUP BY year ORDER BY year DESC`,
+    )
+    .all(house) as { year: string; n: number }[];
 }
 
 export type PostcodeMatch = { electorate: string; state: string; share: number; member: Person | undefined };
@@ -502,6 +514,13 @@ export function seatMargins(electionId: number): SeatMargin[] {
 
 export function electorateExists(name: string): boolean {
   return !!getDb().prepare("SELECT 1 FROM postcode_electorates WHERE electorate = ? LIMIT 1").get(name);
+}
+
+/** The stored spelling of an electorate from another case or a slug ("kooyong" -> "Kooyong"). */
+export function canonicalElectorateName(name: string): string | undefined {
+  const wanted = slugify(name);
+  const rows = getDb().prepare("SELECT DISTINCT electorate FROM postcode_electorates").all() as { electorate: string }[];
+  return rows.find((r) => slugify(r.electorate) === wanted)?.electorate;
 }
 
 export function electoratePostcodes(name: string) {

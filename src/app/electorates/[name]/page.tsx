@@ -1,7 +1,8 @@
 import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
+  canonicalElectorateName,
   electorateExists,
   electoratePostcodes,
   getAnnouncedCandidates,
@@ -10,19 +11,39 @@ import {
   memberForElectorate,
 } from "@/lib/queries";
 import { formatDate, party, partyName, formatMargin, slugify } from "@/lib/format";
-import { Callout, Card, Kicker, PageHeader, StatStrip, WithAside } from "@/components/ui";
+import { Callout, Card, Kicker, PageHeader, ReportCorrection, StatStrip, WithAside } from "@/components/ui";
 import { CandidateList } from "@/components/CandidateList";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
 import { ElectorateMap } from "@/components/ElectorateMap";
+import { federalCandidacy } from "@/lib/candidacy";
+import { pageMeta } from "@/lib/seo";
 
 /** Left out of the build to stay within Amplify's size limit: each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ name: string }> }) {
+  const name = decodeURIComponent((await params).name);
+  if (!electorateExists(name)) return {};
+  const past = latestElection("final");
+  const member = memberForElectorate(name);
+  const year = past?.date?.slice(0, 4);
+  return pageMeta({
+    title: `${name} federal electorate | MP${year ? ` and ${year} election results` : ""}`,
+    description: `${name} in the House of Representatives: ${member ? `current member ${member.first_name} ${member.last_name}, ` : ""}${year ? `the ${year} result and margin, ` : ""}candidates for the next election, postcodes and a map.`,
+    path: `/electorates/${encodeURIComponent(name)}`,
+  });
+}
+
 export default async function ElectoratePage({ params }: { params: Promise<{ name: string }> }) {
   const name = decodeURIComponent((await params).name);
-  if (!electorateExists(name)) notFound();
+  if (!electorateExists(name)) {
+    // Old or hand-typed links in another case or spelling ("/electorates/kooyong").
+    const canonical = canonicalElectorateName(name);
+    if (canonical) permanentRedirect(`/electorates/${encodeURIComponent(canonical)}`);
+    notFound();
+  }
 
   const member = memberForElectorate(name);
   const postcodes = electoratePostcodes(name);
@@ -35,6 +56,8 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
   const margin = two.length === 2 ? two[0].tcp_pct! - 50 : null;
   const state = results[0]?.state;
 
+  const { count: announcedCount, sittingUnconfirmed } = federalCandidacy(member?.id ?? null, announced);
+  // Before the official list, a sitting member only counts as a candidate once a source says so.
   const candidates =
     nominated.length > 0
       ? nominated.map((c) => ({
@@ -45,25 +68,19 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
           sitting: !!c.sitting,
           status: "Nominated (AEC list)",
         }))
-      : [
-          ...(member
-            ? [{ key: "sitting", name: `${member.first_name} ${member.last_name}`, party: member.party, person_id: member.id, sitting: true, note: "Sitting member, not yet confirmed as recontesting" }]
-            : []),
-          ...announced
-            .filter((a) => a.person_id !== member?.id)
-            .map((a) => ({
-              key: a.name,
-              name: a.name,
-              party: a.party,
-              person_id: a.person_id,
-              status: "Announced, not yet nominated",
-              note: (
-                <>
-                  Announced{a.announced ? ` ${formatDate(a.announced)}` : ""} · <a href={a.source_url} className="link">source</a>
-                </>
-              ),
-            })),
-        ];
+      : announced.map((a) => ({
+          key: a.name,
+          name: a.name,
+          party: a.party,
+          person_id: a.person_id,
+          sitting: a.person_id === member?.id,
+          status: "Announced, not yet nominated",
+          note: (
+            <>
+              Announced{a.announced ? ` ${formatDate(a.announced)}` : ""} · <a href={a.source_url} className="link">source</a>
+            </>
+          ),
+        }));
 
   return (
     <div className="space-y-10">
@@ -80,7 +97,7 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
               {member ? (
                 <>
                   <Link href={`/members/${member.id}`} className="link">
-                    {member.first_name} {member.last_name}
+                    {`${member.first_name} ${member.last_name}`}
                   </Link>
                   , {partyName(member.party)}
                 </>
@@ -102,9 +119,9 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
             },
             { label: "Margin after preferences", value: formatMargin(margin!), note: `A ${marginLabel(margin!)} seat` },
             {
-              label: "Candidates next election",
-              value: nominated.length > 0 ? String(nominated.length) : String(candidates.length),
-              note: nominated.length > 0 ? "Official AEC list" : "Announced so far, including the sitting member",
+              label: nominated.length > 0 ? "Candidates next election" : "Announced candidates, next election",
+              value: String(nominated.length > 0 ? nominated.length : announcedCount),
+              note: nominated.length > 0 ? "Official AEC list" : announcedCount === 0 ? "None with a source so far" : "With a source, before the official list",
             },
           ]}
         />
@@ -121,9 +138,19 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
                   : "Candidates publicly announced or preselected so far."
               }
             >
-              <CandidateList items={candidates} />
-              {nominated.length === 0 && announced.length === 0 && (
-                <p className="mt-4 text-sm text-ink-2">No other candidates have been recorded for {name} yet.</p>
+              {candidates.length > 0 ? (
+                <CandidateList items={candidates} />
+              ) : (
+                <p className="text-ink-2">No candidates have been announced for {name} yet.</p>
+              )}
+              {nominated.length === 0 && sittingUnconfirmed && member && (
+                <div className="mt-5 border-t border-rule pt-4">
+                  <h3 className="font-semibold">Sitting member</h3>
+                  <p className="mt-1 text-sm text-ink-2">
+                    <Link href={`/members/${member.id}`} className="link">{`${member.first_name} ${member.last_name}`}</Link>{" "}
+                    ({partyName(member.party)}) holds the seat, but no source yet confirms they&apos;ll recontest it, so they aren&apos;t counted above.
+                  </p>
+                </div>
               )}
             </Card>
             <Card title={`Where ${name} is`}>
@@ -155,6 +182,7 @@ export default async function ElectoratePage({ params }: { params: Promise<{ nam
               The AEC publishes the official candidate list once nominations close, a few weeks before polling day.
               Candidates without a voting record link to their party&apos;s record instead.
             </Callout>
+            <ReportCorrection record={`${name} federal electorate`} path={`/electorates/${encodeURIComponent(name)}`} />
           </>
         }
       />

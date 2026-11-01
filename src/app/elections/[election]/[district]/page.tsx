@@ -1,10 +1,11 @@
 import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { districtContests, getStateElection, listStateElections, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMemberContact, stateMembers } from "@/lib/state";
 import { telHref } from "@/lib/state-contacts";
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
-import { Kicker, PageHeader, RowList, WithAside } from "@/components/ui";
+import { Kicker, PageHeader, ReportCorrection, RowList, WithAside } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
 import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
 import { incumbentStatus } from "@/lib/candidacy";
 import { marginLabel } from "@/components/ElectionResult";
@@ -21,13 +22,36 @@ const surnameKey = (name: string) => {
   return `${parts[parts.length - 1]} ${parts.slice(0, -1).join(" ")}`.toLowerCase();
 };
 
+export async function generateMetadata({ params }: { params: Promise<{ election: string; district: string }> }) {
+  const { election: electionId, district: slug } = await params;
+  const election = getStateElection(electionId);
+  const district = election && stateDistricts(election.jurisdiction).find((d) => slugify(d.district) === slug);
+  if (!election || !district) return {};
+  const name = district.district;
+  const lastYear = districtContests(election.jurisdiction, name)[0]?.date.slice(0, 4);
+  const compare = lastYear ? ` and compare the ${lastYear} result` : "";
+  const upcoming = election.date >= new Date().toISOString().slice(0, 10);
+  return pageMeta({
+    title: `${name} district candidates | ${election.name}`,
+    description: upcoming
+      ? `See who is running in ${name} at the ${election.name}, check nomination status${compare}.`
+      : `The candidates in ${name} at the ${election.name}${lastYear ? `, with the ${lastYear} result for comparison` : ""}.`,
+    path: `/elections/${election.id}/${slugify(name)}`,
+  });
+}
+
 export default async function DistrictPage({ params }: { params: Promise<{ election: string; district: string }> }) {
   const { election: electionId, district: slug } = await params;
   const election = getStateElection(electionId);
   if (!election) notFound();
   const j = election.jurisdiction;
   const district = stateDistricts(j).find((d) => slugify(d.district) === slug);
-  if (!district) notFound();
+  if (!district) {
+    // Hand-typed links in another case or with spaces ("/elections/vic-2026/Melbourne").
+    const alias = stateDistricts(j).find((d) => slugify(d.district) === slugify(decodeURIComponent(slug)));
+    if (alias) permanentRedirect(`/elections/${election.id}/${slugify(alias.district)}`);
+    notFound();
+  }
 
   const name = district.district;
   const [last, ...earlier] = districtContests(j, name);
@@ -46,6 +70,9 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const sitting = member?.name ? nameKey(member.name) : null;
   const incumbent = incumbentStatus(member?.name ?? null, candidates);
   const isByElection = last && last.contest !== "2022 state election";
+  const official = candidates.some((c) => c.status === "nominated");
+  const withProfile = candidates.filter((c) => c.bio).length;
+  const listedBy = candidates[0]?.listed_by;
 
   return (
     <div className="space-y-10">
@@ -98,8 +125,21 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                 <p className="mt-2 max-w-3xl text-ink-2">
                   {candidates.length === 0
                     ? "No candidates have been announced yet."
-                    : `${candidates.length} candidates have been announced or preselected for ${name}, listed by surname. The VEC draws ballot order and publishes the official list after nominations close at 12 noon on 9 November.`}
+                    : official
+                      ? `${candidates.length} candidates on the VEC's official list for ${name}, listed by surname.`
+                      : `${candidates.length} candidates have been announced or preselected for ${name}, listed by surname. The VEC draws ballot order and publishes the official list after nominations close at 12 noon on 9 November.`}
                 </p>
+                {listedBy && (
+                  <p className="mt-2 max-w-3xl text-sm text-ink-2">
+                    Candidate list: <a className="link" href={listedBy.url}>{listedBy.label}</a>
+                    {listedBy.accessed && `, checked ${formatDate(listedBy.accessed)}`}.{" "}
+                    {withProfile === candidates.length
+                      ? "Each candidate has a profile, written by this site from the sources listed with it."
+                      : withProfile === 0
+                        ? "We haven't written profiles for this district yet; we add them only from sources we can list."
+                        : `${withProfile} of ${candidates.length} candidates have a profile so far, written by this site from the sources listed with it.`}
+                  </p>
+                )}
               </div>
               <div className="mt-2 divide-y divide-rule">
                 {candidates.map((c) => {
@@ -113,13 +153,6 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                   return <CandidateCard key={c.name} c={c} sitting={k === sitting} ranBefore={k === sitting ? null : ranBefore} />;
                 })}
               </div>
-              {candidates[0] && (
-                <p className="mt-4 border-t border-rule pt-3 text-sm text-ink-2">
-                  Candidate list: <a className="link" href={candidates[0].listed_by.url}>{candidates[0].listed_by.label}</a>
-                  {candidates[0].listed_by.accessed && `, checked ${formatDate(candidates[0].listed_by.accessed)}`}. Profiles are written by
-                  this site from the sources listed with each one.
-                </p>
-              )}
             </section>
             {contact && (
               <section aria-labelledby="contact" className="border-t border-ink/80 pt-5">
@@ -252,6 +285,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
             <Link href={base} className="link block text-sm">
               ← All districts in the {election.name}
             </Link>
+            <ReportCorrection record={`${name}, ${election.name}`} path={`${base}/${slug}`} />
           </>
         }
       />

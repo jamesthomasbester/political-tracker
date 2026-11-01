@@ -1,3 +1,5 @@
+import { ReportCorrection } from "@/components/ui";
+import { clip, pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   getCandidateReturns,
@@ -20,6 +22,18 @@ export const dynamic = "force-dynamic";
 const TOP = 15;
 
 type Search = { recipient?: string; return?: string; fy?: string; view?: string };
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const person = getPerson(Number((await params).id));
+  if (!person) return {};
+  const name = `${person.first_name} ${person.last_name}`;
+  const role = person.house === "senate" ? `Senator for ${person.electorate}` : `Member for ${person.electorate}`;
+  return pageMeta({
+    title: `${name} political donations`,
+    description: clip(`Donations and returns for ${name}, ${role}: their campaign return, annual returns and party branch, kept separate. Source: the AEC.`),
+    path: `/members/${person.id}/donations`,
+  });
+}
 
 export default async function DonationsPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
   const { id } = await params;
@@ -73,6 +87,7 @@ export default async function DonationsPage({ params, searchParams }: { params: 
           <p>Disclosed amounts may not represent all money received. A donation doesn&apos;t show that a donor influenced a vote or decision.</p>
         </div>
       </details>
+      <ReportCorrection record={`Donations: ${person.first_name} ${person.last_name}`} path={`/members/${person.id}/donations`} />
     </div>
   );
 }

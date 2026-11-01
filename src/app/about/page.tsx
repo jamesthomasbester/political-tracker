@@ -1,5 +1,17 @@
+import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { getMeta } from "@/lib/queries";
+import { formatDate } from "@/lib/format";
+import correctionLog from "../../../data/corrections.json";
 import { SOURCES, freshness } from "@/lib/freshness";
+
+const corrections = correctionLog as { date: string; page: string; summary: string }[];
+
+export const metadata = pageMeta({
+  title: "About the data and methods",
+  description: "Where the data on this site comes from, how each figure is calculated, what we record about visits, and how to report a correction.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   const meta = getMeta();
@@ -289,12 +301,25 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-ink">Contact</h2>
+      <section id="corrections" className="scroll-mt-4 space-y-2">
+        <h2 className="text-xl font-semibold text-ink">Contact and corrections</h2>
         <p>
           If you have any questions, or you&apos;ve spotted something that looks wrong, please email{" "}
-          <a className="link" href="mailto:support@political-tracker.com">support@political-tracker.com</a>.
+          <a className="link" href="mailto:support@political-tracker.com">support@political-tracker.com</a>. Vote, election and
+          disclosure pages have a &ldquo;Report a correction&rdquo; link that fills in which record you&apos;re looking at.
         </p>
+        <p>Corrections to something this site got wrong, as opposed to routine data updates, are listed here.</p>
+        {corrections.length > 0 ? (
+          <ul className="list-disc space-y-1 pl-5">
+            {corrections.map((c) => (
+              <li key={`${c.date}-${c.page}`}>
+                {formatDate(c.date)}, <Link className="link" href={c.page}>{c.page}</Link>: {c.summary}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-ink-2">None logged since this list began on 2 November 2026.</p>
+        )}
       </section>
     </article>
   );

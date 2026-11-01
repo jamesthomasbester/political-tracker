@@ -123,6 +123,16 @@ The AEC only publishes the official candidate list after nominations close. Unti
 Candidates who are, or were, MPs link to their own voting record. A name only matches when it's in the same
 state, so a namesake elsewhere isn't linked. Other candidates link to their party's average record.
 
+## Search and sharing
+
+Every public page sets its title, description, canonical address and share preview with `pageMeta()` (`src/lib/seo.ts`), from the same records the page shows. `src/app/sitemap.ts` lists the preferred address of each useful record, rebuilt from the database at every deployment; `www` redirects to the bare domain in `next.config.ts`.
+
+Filtered and sorted views point their canonical at the unfiltered page, and open-ended searches (`/?q=`, `/divisions?q=`) are `noindex`. Donors appear in the sitemap only above $100,000 all-time, so private individuals who gave small amounts aren't pushed into search results; their pages still exist.
+
+After a deployment, run `npm run check:seo`. It fetches one page per template and fails on a shared title, a wrong canonical, a missing record answering 200, a sitemap URL that redirects, or a `www` link that doesn't redirect with its path and query. Give it a URL to check a local server: `npm run check:seo -- http://localhost:3000`.
+
+Vote results come from `divisionOutcome()` (`src/lib/division-outcome.ts`), which reads the question recorded in the chamber, because Aye winning doesn't always mean a bill passed. If the question can't be read, it reports only which side had the majority. Substantive corrections are logged in `data/corrections.json` and listed on the About page.
+
 ## Data sources and licence
 
 - Voting data: [They Vote For You](https://theyvoteforyou.org.au) (OpenAustralia Foundation), built from

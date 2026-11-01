@@ -36,7 +36,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
           <div className="min-w-0 flex-1 space-y-2">
             <Kicker>Federal Parliament · {houseLabel(person.house)}</Kicker>
             <h1 className="serif text-[2.25rem] leading-tight font-semibold sm:text-5xl">
-              {person.first_name} {person.last_name}
+              {`${person.first_name} ${person.last_name}`}
             </h1>
             <p className="text-lg text-ink-2">
               {[role, partyName(person.party), person.house === "representatives" ? state : null].filter(Boolean).join(" · ")}

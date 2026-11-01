@@ -1,3 +1,4 @@
+import { correctionHref } from "@/lib/seo";
 import Link from "next/link";
 
 /** Breadcrumb trail: plain links separated by chevrons; the last item is the current page. */
@@ -263,5 +264,14 @@ export function Initials({ name, size = 64, edge }: { name: string; size?: numbe
     >
       {letters}
     </span>
+  );
+}
+
+/** A prefilled email for reporting a mistake in this record. */
+export function ReportCorrection({ record, path }: { record: string; path: string }) {
+  return (
+    <p className="text-sm text-ink-2">
+      Spotted a mistake? <a className="link" href={correctionHref(record, path)}>Report a correction</a>.
+    </p>
   );
 }

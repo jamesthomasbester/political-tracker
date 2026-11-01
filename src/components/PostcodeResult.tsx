@@ -114,7 +114,7 @@ function MemberSummary({ person }: { person: Person }) {
   return (
     <div className="mt-3">
       <Link href={`/members/${person.id}`} className="text-lg font-semibold hover:underline">
-        {person.first_name} {person.last_name}
+        {`${person.first_name} ${person.last_name}`}
       </Link>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
         <PartyBadge name={person.party} full />
@@ -155,7 +155,7 @@ function Senators({ state }: { state: string }) {
               style={{ borderLeft: `4px solid ${partyColor(s.party)}` }}
             >
               <span className="font-medium">
-                {s.first_name} {s.last_name}
+                {`${s.first_name} ${s.last_name}`}
               </span>
               <PartyBadge name={s.party} />
             </Link>

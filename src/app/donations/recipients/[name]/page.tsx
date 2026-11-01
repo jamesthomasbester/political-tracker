@@ -1,3 +1,5 @@
+import { pageMeta } from "@/lib/seo";
+import { ReportCorrection } from "@/components/ui";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { donorSlug, entityFinances, isPartyMoney, recipientHistory } from "@/lib/donation-rankings";
@@ -13,6 +15,17 @@ export const dynamic = "force-dynamic";
 const YEAR_LINKS = 6;
 
 /** Declared donations to one recipient (party branch, associated entity, third party or MP), by year. */
+export async function generateMetadata({ params }: { params: Promise<{ name: string }> }) {
+  const name = decodeURIComponent((await params).name);
+  const { type, years } = recipientHistory(name);
+  if (!type || years.length === 0) return {};
+  return pageMeta({
+    title: `Donations to ${name}`,
+    description: `Who donated to ${name}, by financial year, as declared in its returns to the AEC. Latest year: ${fyLabel(years[0].fy)}.`,
+    path: `/donations/recipients/${encodeURIComponent(name)}`,
+  });
+}
+
 export default async function RecipientPage({ params, searchParams }: { params: Promise<{ name: string }>; searchParams: Promise<{ year?: string }> }) {
   const name = decodeURIComponent((await params).name);
   const { year } = await searchParams;
@@ -130,6 +143,7 @@ export default async function RecipientPage({ params, searchParams }: { params: 
           <a className="link" href="https://transparency.aec.gov.au">AEC Transparency Register</a>.
         </p>
       </Callout>
+      <ReportCorrection record={`Recipient: ${name}`} path={base} />
     </div>
   );
 }

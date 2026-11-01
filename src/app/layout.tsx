@@ -6,14 +6,19 @@ import { Tooltip } from "@/components/Tooltip";
 import { SiteNav } from "@/components/SiteNav";
 import { HeaderSearch } from "@/components/HeaderSearch";
 import { THEME_INIT_SCRIPT, ThemeToggle } from "@/components/ThemeToggle";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap", axes: ["opsz"] });
 const sans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans", display: "swap" });
 
+const DESCRIPTION = "Independent, source-linked guide to how Australian members of parliament vote, what they declare and who funds them.";
+
+/** The fallback for pages without their own; every public page sets its title with pageMeta(). */
 export const metadata: Metadata = {
-  title: "Political Tracker",
-  description: "Independent, source-linked guide to how Australian members of parliament vote, what they declare and who funds them.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
 };
 
 /** Shared page width and gutters. */

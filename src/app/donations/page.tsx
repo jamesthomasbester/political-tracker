@@ -1,3 +1,4 @@
+import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import { TrackSearch } from "@/components/Telemetry";
 import Link from "next/link";
 import thresholds from "../../../data/disclosure-thresholds.json";
@@ -32,6 +33,16 @@ const THRESHOLDS = thresholds as {
 };
 
 type Search = { year?: string; party?: string; q?: string };
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }) {
+  const sp = await searchParams;
+  return pageMeta({
+    title: "Australian political donations: who gives and who gets",
+    description: "Who donates to Australian political parties and candidates, ranked by year, from returns published on the AEC Transparency Register.",
+    path: "/donations",
+    noindex: isOpenEndedSearch(sp.q),
+  });
+}
 
 export default async function DonationsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
