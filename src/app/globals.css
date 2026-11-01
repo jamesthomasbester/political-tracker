@@ -48,10 +48,10 @@
   /* Parties (identity only; never recoloured to match the brand) */
   --party-labor: #e34948;
   --party-liberal: #2a78d6;
-  --party-greens: #008300;
-  --party-nationals: #eda100;
-  --party-onenation: #e87ba4;
-  --party-independent: #6250d6;
+  --party-greens: #4e8321;
+  --party-nationals: #008566;
+  --party-onenation: #ee7117;
+  --party-independent: #1cbfe3;
   --party-other: #898781;
 
   /* Income by source (donations pages). Hues no party uses; validated with the dataviz

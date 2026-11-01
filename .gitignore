@@ -4,6 +4,7 @@ next-env.d.ts
 *.tsbuildinfo
 .env
 .env.local
+.idea
 data/*.db
 data/*.db-*
 data/cache/
