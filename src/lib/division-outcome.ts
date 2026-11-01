@@ -21,8 +21,8 @@ export type DivisionOutcome = {
  */
 function lastQuestion(text: string): { question: string; before: string } | null {
   if (/text truncated/i.test(text)) return null;
-  // The text of an amendment follows the question and can contain anything, so it's cut off first.
-  const flat = text.split(/\n\s*(?:_|\(1\)|At the end of)/)[0].replace(/\s+/g, " ");
+  // The whole text, because debate and further questions often follow the text of an earlier amendment.
+  const flat = text.replace(/\s+/g, " ");
   // "that" is sometimes left out: "The question is the amendment moved by ... be agreed to."
   const last = [...flat.matchAll(/question (?:now |before the \w+ )?is (?:that )?([^.]*?)(?:\.|$)/gi)].at(-1);
   if (!last) return null;

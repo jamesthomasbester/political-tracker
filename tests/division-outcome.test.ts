@@ -17,6 +17,12 @@ test("the question voted on is the last one put, not an earlier one that was set
   assert.equal(divisionOutcome(raw(summary, 40, 96)).label, "Lindsay amendment defeated");
 });
 
+test("a question put after the text of an earlier amendment is the one voted on", () => {
+  const summary =
+    "The question now is that the amendments circulated by the member for Mackellar be agreed to.\n\n_Member for Mackellar's circulated amendments—_\n\n(1) Schedule 2, item 8\n\nDebate continued.\n\nMilton Dick\n\nThe question is the amendment moved by the honourable member for Kooyong be agreed to.\n";
+  assert.equal(divisionOutcome(raw(summary, 8, 101)).full, "Kooyong amendment defeated, 8–101");
+});
+
 test("a question settled without a division, with no later question, gives no label from it", () => {
   assert.equal(divisionOutcome(raw("The question is that the bill be read a second time.\n\nQuestion agreed to.\n\nDebate continued.", 40, 96)).kind, "unclear");
 });
@@ -57,6 +63,6 @@ test("a tie is reported as a tie, and missing counts don't crash", () => {
 });
 
 test("the Domestic Gas Reservation Bill vote the audit flagged", () => {
-  const o = divisionOutcome(raw("Milton Dick\n\nThe question is the amendment moved by the honourable member for Mackellar be agreed to.\n", 8, 101, "Bills — Domestic Gas Reservation Bill 2026; Consideration in Detail"));
+  const o = divisionOutcome(raw("The question now is the amendments circulated by the honourable member for Mackellar be agreed to.\n\nMember for Mackellar's circulated amendments—\n\n(1) Schedule 1\n\nMilton Dick\n\nThe question is the amendment moved by the honourable member for Mackellar be agreed to.\n", 8, 101, "Bills — Domestic Gas Reservation Bill 2026; Consideration in Detail"));
   assert.equal(o.full, "Mackellar amendment defeated, 8–101");
 });

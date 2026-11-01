@@ -125,7 +125,15 @@ async function main() {
   check([301, 308].includes(alias.status) && alias.location === "/electorates/Kooyong", `/electorates/kooyong: got ${alias.status} to ${alias.location}`);
   const deep = "/elections/vic-2026/melbourne?utm_source=check&x=1";
   const www = local ? await get(base + deep, WWW) : await get(`https://${WWW}${deep}`);
-  check([301, 308].includes(www.status) && www.location === SITE + deep, `www${deep}: got ${www.status} to ${www.location}, expected a permanent redirect to ${SITE}${deep}`);
+  // The CDN may reorder query parameters, which is harmless, so they're compared sorted.
+  const sameUrl = (a: string | null, b: string) => {
+    if (!a) return false;
+    const [x, y] = [new URL(a), new URL(b)];
+    x.searchParams.sort();
+    y.searchParams.sort();
+    return x.href === y.href;
+  };
+  check([301, 308].includes(www.status) && sameUrl(www.location, SITE + deep), `www${deep}: got ${www.status} to ${www.location}, expected a permanent redirect to ${SITE}${deep}`);
 
   // Crawl files.
   const robots = await get(`${base}/robots.txt`);
