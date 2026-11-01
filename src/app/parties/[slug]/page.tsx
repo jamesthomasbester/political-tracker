@@ -5,7 +5,11 @@ import { MemberLink, PartyBadge } from "@/components/viz";
 import { PolicyRecord } from "@/components/PolicyRecord";
 import { Card, Eyebrow, StatStrip } from "@/components/ui";
 
-export const dynamic = "force-dynamic";
+/** Every party with a record is prerendered at each nightly build. */
+export function generateStaticParams() {
+  const slugs = partyNamesInParliament().filter(hasPartyRecord).map(partySlug);
+  return [...new Set(slugs)].map((slug) => ({ slug }));
+}
 
 export default async function PartyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

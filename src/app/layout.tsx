@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Telemetry } from "@/components/Telemetry";
 import { Tooltip } from "@/components/Tooltip";
 import { SiteNav } from "@/components/SiteNav";
 import { HeaderSearch } from "@/components/HeaderSearch";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <Tooltip />
+        <Telemetry />
       </body>
     </html>
   );

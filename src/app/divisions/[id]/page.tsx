@@ -7,7 +7,10 @@ import { Callout, Card, Chip, Eyebrow } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { VoteLists } from "@/components/VoteLists";
 
-export const dynamic = "force-dynamic";
+/** Too many to prerender within Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+export function generateStaticParams() {
+  return [];
+}
 
 export default async function DivisionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

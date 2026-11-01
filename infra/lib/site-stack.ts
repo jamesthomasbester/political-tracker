@@ -1,12 +1,20 @@
 import { CfnOutput, Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from "aws-cdk-lib";
 import * as amplify from "aws-cdk-lib/aws-amplify";
+import * as cloudwatch from "aws-cdk-lib/aws-cloudwatch";
+import * as cwActions from "aws-cdk-lib/aws-cloudwatch-actions";
 import * as codebuild from "aws-cdk-lib/aws-codebuild";
 import * as events from "aws-cdk-lib/aws-events";
 import * as targets from "aws-cdk-lib/aws-events-targets";
 import * as iam from "aws-cdk-lib/aws-iam";
+import * as lambda from "aws-cdk-lib/aws-lambda";
+import * as logs from "aws-cdk-lib/aws-logs";
 import * as s3 from "aws-cdk-lib/aws-s3";
 import * as secretsmanager from "aws-cdk-lib/aws-secretsmanager";
+import * as sns from "aws-cdk-lib/aws-sns";
+import * as subscriptions from "aws-cdk-lib/aws-sns-subscriptions";
 import type { Construct } from "constructs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export interface SiteStackProps extends StackProps {
   /** https://github.com/OWNER/REPO */
@@ -20,6 +28,8 @@ export interface SiteStackProps extends StackProps {
    * DATA_BUCKET on the app by hand (see README).
    */
   existingApp?: { appId: string; roleArn: string };
+  /** Where alerts are emailed. Passed on the command line so it stays out of the repository. */
+  alertEmail?: string;
 }
 
 /**
@@ -28,6 +38,8 @@ export interface SiteStackProps extends StackProps {
  * - CodeBuild project, run nightly: refreshes the data, publishes it to S3, then
  *   starts an Amplify build.
  * - Amplify app: builds the Next.js site from GitHub and serves it (SSR).
+ * - After each deployment, a Lambda loads the busiest pages back into the cleared CDN cache.
+ * - A CloudWatch dashboard, plus alarms and failure notices sent to an email address.
  *
  * Secrets are referenced by name; they are created by hand, never committed.
  */
@@ -151,9 +163,110 @@ export class SiteStack extends Stack {
       targets: [new targets.CodeBuildProject(ingest)],
     });
 
+    const siteUrl = props.domain ? `https://${props.domain}` : `https://${props.branch}.${defaultDomain}`;
+    const dashboard = this.addMonitoring(appId, siteUrl, ingest, props);
+
+    new CfnOutput(this, "DashboardUrl", {
+      value: `https://${this.region}.console.aws.amazon.com/cloudwatch/home?region=${this.region}#dashboards:name=${dashboard.dashboardName}`,
+    });
     new CfnOutput(this, "DataBucket", { value: bucket.bucketName });
     new CfnOutput(this, "AmplifyAppId", { value: appId });
     new CfnOutput(this, "SiteUrl", { value: `https://${props.branch}.${defaultDomain}` });
+  }
+
+  /** Warms the CDN after each deployment, and watches the site, its builds and the ingest. */
+  private addMonitoring(appId: string, siteUrl: string, ingest: codebuild.Project, props: SiteStackProps) {
+    const alerts = new sns.Topic(this, "Alerts", { displayName: "Political Tracker alerts" });
+    if (props.alertEmail) alerts.addSubscription(new subscriptions.EmailSubscription(props.alertEmail));
+    const alarmAction = new cwActions.SnsAction(alerts);
+
+    const deployments = (jobStatus: string) => ({
+      source: ["aws.amplify"],
+      detailType: ["Amplify Deployment Status Change"],
+      detail: { appId: [appId], branchName: [props.branch], jobStatus: [jobStatus] },
+    });
+
+    const warm = new lambda.Function(this, "WarmCache", {
+      description: "Loads the busiest pages into the CDN cache after each deployment",
+      runtime: lambda.Runtime.NODEJS_22_X,
+      handler: "index.handler",
+      code: lambda.Code.fromAsset(path.join(path.dirname(fileURLToPath(import.meta.url)), "../lambda/warm")),
+      timeout: Duration.minutes(5),
+      memorySize: 256,
+      retryAttempts: 1,
+      environment: { SITE_URL: siteUrl },
+    });
+    new logs.LogRetention(this, "WarmLogRetention", { logGroupName: warm.logGroup.logGroupName, retention: logs.RetentionDays.ONE_MONTH });
+    new events.Rule(this, "WarmAfterDeploy", { eventPattern: deployments("SUCCEED"), targets: [new targets.LambdaFunction(warm)] });
+
+    // Amplify creates this group for the site's server logs, including its telemetry lines, and by default keeps them forever.
+    // The site's privacy note says 90 days, so keep this in step with it.
+    const computeLogs = `/aws/amplify/${appId}`;
+    new logs.LogRetention(this, "ComputeLogRetention", { logGroupName: computeLogs, retention: logs.RetentionDays.THREE_MONTHS });
+
+    new events.Rule(this, "DeployFailed", {
+      eventPattern: deployments("FAILED"),
+      targets: [new targets.SnsTopic(alerts, { message: events.RuleTargetInput.fromText(`The Amplify build for ${siteUrl} failed. The site is still serving the previous deployment.`) })],
+    });
+    ingest.onBuildFailed("IngestFailed", {
+      target: new targets.SnsTopic(alerts, { message: events.RuleTargetInput.fromText("The nightly ingest failed. The site keeps its previous data.") }),
+    });
+
+    const metric = (metricName: string, statistic: string) =>
+      new cloudwatch.Metric({ namespace: "AWS/AmplifyHosting", metricName, dimensionsMap: { App: appId }, statistic, period: Duration.minutes(5) });
+    const missingIsFine = cloudwatch.TreatMissingData.NOT_BREACHING;
+
+    new cloudwatch.Alarm(this, "ServerErrors", {
+      alarmDescription: "The site returned at least 5 server errors in each of two consecutive 5-minute periods",
+      metric: metric("5xxErrors", "Sum"),
+      threshold: 5,
+      evaluationPeriods: 2,
+      treatMissingData: missingIsFine,
+    }).addAlarmAction(alarmAction);
+    new cloudwatch.Alarm(this, "SlowResponses", {
+      alarmDescription: "p95 time to first byte stayed above 3 seconds for 15 minutes",
+      metric: metric("Latency", "p95"),
+      threshold: 3,
+      evaluationPeriods: 3,
+      treatMissingData: missingIsFine,
+    }).addAlarmAction(alarmAction);
+    new cloudwatch.Alarm(this, "WarmFailed", {
+      alarmDescription: "A page couldn't be loaded straight after a deployment",
+      metric: warm.metricErrors({ period: Duration.minutes(5), statistic: "Sum" }),
+      threshold: 1,
+      evaluationPeriods: 1,
+      treatMissingData: missingIsFine,
+    }).addAlarmAction(alarmAction);
+
+    const telemetryQuery = (title: string, queryLines: string[], view = cloudwatch.LogQueryVisualizationType.TABLE) =>
+      new cloudwatch.LogQueryWidget({ title, logGroupNames: [computeLogs], queryLines, view, width: 12, height: 6 });
+    const pathField = "parse @message /path=(?<page>\\S+)/";
+    const dashboard = new cloudwatch.Dashboard(this, "Dashboard", {
+      dashboardName: "political-tracker",
+      defaultInterval: Duration.days(7),
+    });
+    dashboard.addWidgets(
+      new cloudwatch.GraphWidget({ title: "Requests", left: [metric("Requests", "Sum")], width: 8 }),
+      new cloudwatch.GraphWidget({ title: "Time to first byte (seconds)", left: [metric("Latency", "p50"), metric("Latency", "p95")], width: 8 }),
+      new cloudwatch.GraphWidget({ title: "Errors", left: [metric("4xxErrors", "Sum"), metric("5xxErrors", "Sum")], width: 8 }),
+    );
+    dashboard.addWidgets(
+      telemetryQuery("Page views", ["filter @message like /TELEMETRY kind=view/", "stats count(*) as views by bin(1h)"], cloudwatch.LogQueryVisualizationType.LINE),
+      telemetryQuery("Top pages", ["filter @message like /TELEMETRY kind=view/", pathField, "stats count(*) as views by page", "sort views desc", "limit 25"]),
+    );
+    dashboard.addWidgets(
+      telemetryQuery("Sites sending visitors", ["filter @message like /TELEMETRY kind=view .*ref=/", "parse @message /ref=(?<site>\\S+)/", "stats count(*) as views by site", "sort views desc", "limit 15"]),
+      telemetryQuery("Visitors by country", ["filter @message like /TELEMETRY kind=view .*country=/", "parse @message /country=(?<country>\\S+)/", "stats count(*) as views by country", "sort views desc", "limit 15"]),
+    );
+    dashboard.addWidgets(
+      telemetryQuery("Page speed as visitors experience it (75th percentile; CLS has no unit, the rest are ms)", ["filter @message like /TELEMETRY kind=vital/", "parse @message /name=(?<metric>\\S+) value=(?<value>\\S+)/", "stats pct(value, 75) as p75, count(*) as readings by metric"]),
+      telemetryQuery("Slowest pages (largest contentful paint, ms)", ["filter @message like /TELEMETRY kind=vital/ and @message like /name=LCP/", pathField, "parse @message /value=(?<value>\\S+)/", "stats pct(value, 75) as p75, count(*) as readings by page", "filter readings >= 5", "sort p75 desc", "limit 15"]),
+    );
+    dashboard.addWidgets(
+      telemetryQuery("Browser errors", ["filter @message like /TELEMETRY kind=error/", pathField, "parse @message /message=(?<error>\\S+)/", "stats count(*) as times by error, page", "sort times desc", "limit 20"]),
+      telemetryQuery("Server errors", ["filter @message like /(?i)error/ and @message not like /TELEMETRY/", "fields @timestamp, @message", "sort @timestamp desc", "limit 20"]),
+    );
+    return dashboard;
   }
 
   /** Amplify issues the certificate and adds the DNS records to the Route 53 zone. */

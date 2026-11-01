@@ -1,0 +1,54 @@
+# Lets Amplify's CDN cache pages that take query parameters or depend on today's date.
+# Their data only changes in the nightly build, and each deployment clears the CDN cache;
+# the 24-hour limit covers nights when the ingest fails and no deployment happens.
+# Browsers don't keep a copy (max-age=0), and Amplify only applies these to 200 responses.
+# Prerendered pages aren't listed: Next.js already sends them a long s-maxage.
+customHeaders:
+  - pattern: /
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /compare
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /divisions
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /donations
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /donations/recipients/*
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /elections
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /elections/*
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /interests
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /members/*/donations
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /members/*/interests
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /policies
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400
+  - pattern: /policies/*
+    headers:
+      - key: Cache-Control
+        value: public, max-age=0, s-maxage=86400

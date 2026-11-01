@@ -53,6 +53,29 @@ npx cdk deploy -c repository=https://github.com/OWNER/REPO -c domain=example.com
 
 Amplify issues the HTTPS certificate and adds the DNS records for the apex and `www`. Verification can take up to an hour after the registrar's name servers point at Route 53.
 
+## Monitoring
+
+Add your email address when deploying, so it stays out of the repository, then confirm the subscription email from AWS:
+
+```sh
+npx cdk deploy -c alertEmail=you@example.com
+```
+
+- **Dashboard:** the `DashboardUrl` output. It shows traffic, time to first byte, errors, top pages, referring sites, countries, page speed measured in visitors' browsers, and browser and server errors.
+- **Emails:** a failed Amplify build, a failed ingest, sustained server errors, sustained slow responses, or a page failing to load right after a deployment.
+- **Visitor numbers:** the site's `/api/telemetry` route writes anonymous `TELEMETRY` lines to the Amplify compute logs (`/aws/amplify/<app id>`, kept 90 days). There are no cookies or visitor IDs, so it counts page views, not unique visitors. The privacy section of `/about` describes this, so update it if what's collected or how long it's kept changes.
+- **Not covered:** nothing checks the site from outside. If it stops receiving requests altogether, no alarm fires.
+
+## Caching
+
+Pages reach visitors in one of three ways, and each deployment clears the CDN:
+
+- **Prerendered in the build:** `/statistics`, `/about`, party pages and state election districts.
+- **Rendered on first visit, then cached until the next deployment:** members, electorates, divisions and donors. They're left out of the build because Amplify limits SSR build output to 220 MB. That total already includes the database, so check the size before prerendering more.
+- **Rendered by the server, with the CDN holding the result for up to 24 hours:** pages that take query parameters or depend on today's date, listed in `customHttp.yml`. When adding such a page, add it there too.
+
+After each deployment, the `WarmCache` Lambda loads the busiest pages. Its log shows each page's status, time and CDN result.
+
 ## Running the ingest by hand
 
 AWS console → CodeBuild → `political-tracker-ingest` → Start build. Logs are in CloudWatch.

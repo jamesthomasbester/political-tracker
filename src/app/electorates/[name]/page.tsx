@@ -14,7 +14,10 @@ import { CandidateList } from "@/components/CandidateList";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
 import { ElectorateMap } from "@/components/ElectorateMap";
 
-export const dynamic = "force-dynamic";
+/** Left out of the build to stay within Amplify's size limit: each renders on first visit and is then cached until the next build. */
+export function generateStaticParams() {
+  return [];
+}
 
 export default async function ElectoratePage({ params }: { params: Promise<{ name: string }> }) {
   const name = decodeURIComponent((await params).name);

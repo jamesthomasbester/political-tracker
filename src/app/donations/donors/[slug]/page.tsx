@@ -6,7 +6,10 @@ import { formatDate, money } from "@/lib/format";
 import { Callout, PageHeader, StatStrip } from "@/components/ui";
 import { PartyBadge } from "@/components/viz";
 
-export const dynamic = "force-dynamic";
+/** Too many to prerender within Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+export function generateStaticParams() {
+  return [];
+}
 
 const RUN_UP = 90;
 const OPEN_YEARS = 5;

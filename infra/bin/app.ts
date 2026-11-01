@@ -14,6 +14,7 @@ new SiteStack(app, "PoliticalTracker", {
   repository,
   branch: ctx("branch") ?? "main",
   domain: ctx("domain"),
+  alertEmail: ctx("alertEmail"),
   existingApp: ctx("amplifyAppId") ? { appId: ctx("amplifyAppId")!, roleArn: ctx("amplifyRoleArn") ?? "" } : undefined,
   description: "Political Tracker: Amplify-hosted Next.js site with a nightly data ingest",
 });

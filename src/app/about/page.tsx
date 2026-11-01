@@ -1,8 +1,6 @@
 import { getMeta } from "@/lib/queries";
 import { SOURCES, freshness } from "@/lib/freshness";
 
-export const dynamic = "force-dynamic";
-
 export default function AboutPage() {
   const meta = getMeta();
   const fmt = (iso: string | null | undefined) =>
@@ -259,6 +257,29 @@ export default function AboutPage() {
         <p>
           A vote counts as against their party when a member votes differently from most of their party&apos;s members
           in the same division. In the Australian Parliament this is rare, because most members vote with their party.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-ink">Privacy</h2>
+        <p>
+          This site uses no cookies, accounts or advertising trackers. To see which pages people use and whether they load
+          quickly, your browser reports the page you opened, the name of the site that linked you here, your country, page
+          speed measurements and any script errors. These reports don&apos;t include an identifier for you, your IP address
+          or anything you search for, so they can&apos;t be used to follow one person&apos;s visits. They&apos;re kept for 90
+          days and aren&apos;t sent if your browser has Global Privacy Control or Do Not Track turned on.
+        </p>
+        <p>
+          The site is hosted on Amazon Web Services, which separately keeps standard request logs. Those include IP addresses
+          and the full address of each page requested.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold text-ink">Contact</h2>
+        <p>
+          If you have any questions, or you&apos;ve spotted something that looks wrong, please email{" "}
+          <a className="link" href="mailto:support@political-tracker.com">support@political-tracker.com</a>.
         </p>
       </section>
     </article>

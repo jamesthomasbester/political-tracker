@@ -7,7 +7,10 @@ import { Callout, Card, Chip, RowList, StatStrip, WithAside } from "@/components
 import { PolicyRecord } from "@/components/PolicyRecord";
 import { Career } from "@/components/Career";
 
-export const dynamic = "force-dynamic";
+/** At about 1 MB of build output per member these would pass Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+export function generateStaticParams() {
+  return [];
+}
 
 export default async function VotingRecordPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

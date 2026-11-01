@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { districtContests, getStateElection, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMembers } from "@/lib/state";
+import { districtContests, getStateElection, listStateElections, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMembers } from "@/lib/state";
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
 import { Kicker, PageHeader, RowList, WithAside } from "@/components/ui";
 import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
@@ -8,7 +8,10 @@ import { incumbentStatus } from "@/lib/candidacy";
 import { marginLabel } from "@/components/ElectionResult";
 import { ElectorateMap } from "@/components/ElectorateMap";
 
-export const dynamic = "force-dynamic";
+/** Every district of every state election is prerendered at each nightly build. */
+export function generateStaticParams() {
+  return listStateElections().flatMap((e) => stateDistricts(e.jurisdiction).map((d) => ({ election: e.id, district: slugify(d.district) })));
+}
 
 /** Sort key: surname (last word), then given names. */
 const surnameKey = (name: string) => {

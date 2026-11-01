@@ -18,8 +18,6 @@ import { BarList, Callout, PageHeader, StatStrip } from "@/components/ui";
 import { PartyBadge } from "@/components/viz";
 import { AgreementGrid, ParticipationStrips, SeatDots, participationRows, withShare } from "@/components/StatCharts";
 
-export const dynamic = "force-dynamic";
-
 const HOUSES: House[] = ["representatives", "senate"];
 const chamber = (h: House) => (h === "senate" ? "Senate" : "House of Representatives");
 

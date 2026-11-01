@@ -6,7 +6,10 @@ import { Callout, Card, RowList, StatStrip, WithAside } from "@/components/ui";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
 import { PartyBadge } from "@/components/viz";
 
-export const dynamic = "force-dynamic";
+/** At about 1 MB of build output per member these would pass Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+export function generateStaticParams() {
+  return [];
+}
 
 export default async function MemberElectionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
