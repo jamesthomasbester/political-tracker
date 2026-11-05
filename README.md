@@ -95,7 +95,7 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | --- | --- | --- |
 | `results.json` | VEC 2022 district results, plus by-elections since then; final-two counts from the VEC's indicative distributions | `npx tsx scripts/vic/fetch-results.ts` then `uv run scripts/vic/fill_tcp.py` (only when there's a new by-election) |
 | `members.json` | Current members, from the Hansard members list (corrected edition, 15 Oct 2026) | Edit by hand when a seat changes |
-| `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles | `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts` |
+| `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles; after nominations close, the VEC's official list with ballot positions | Before: `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts`. After: `npx tsx scripts/vic/import-nominations.ts` (below) |
 | `election.json` | Key dates from the VEC | Edit by hand |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
 
@@ -104,8 +104,22 @@ and each lists its sources. New profiles are saved with `"reviewed": false` and 
 not yet reviewed" until a person checks them against the sources and sets `"reviewed": true`. No photos are
 used, because candidate photos are copyrighted; the cards show initials instead.
 
-**After nominations close** (12 noon, 9 November 2026), the VEC publishes the official list. Import it,
-set `status` to `"nominated"`, and add ballot positions.
+**After nominations close** (12 noon, 9 November 2026), the VEC draws ballot positions and publishes the
+official list. Save it as a CSV (one row per candidate: district, ballot position, name, party; the usual
+header spellings are recognised) and import it:
+
+```bash
+npx tsx scripts/vic/import-nominations.ts vec-candidates.csv --source <VEC page for the list> --dry-run
+npx tsx scripts/vic/import-nominations.ts vec-candidates.csv --source <VEC page for the list>
+npm run ingest:vic
+```
+
+The import refuses a list with an unknown district, a gap in ballot positions or a district left out
+(`--partial` allows the last). Announced candidates are matched by name within their district and keep
+their profiles; where the names differ ("Tim" announced, "Timothy" on the ballot) the dry run lists the
+match so you can check it. Anyone announced who didn't nominate is flagged `no_longer_listed`, not deleted.
+Pages then list candidates in ballot paper order, and `fetch-candidates.ts` stops running, so Tally Room
+names can't come back in.
 
 ## Candidates for the next federal election
 

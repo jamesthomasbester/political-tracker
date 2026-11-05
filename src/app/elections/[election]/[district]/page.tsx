@@ -57,7 +57,12 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const [last, ...earlier] = districtContests(j, name);
   const member = stateMembers(j).get(name);
   const contact = member?.name ? stateMemberContact(j, name) : null;
-  const candidates = stateCandidates(election.id, name).sort((a, b) => surnameKey(a.name).localeCompare(surnameKey(b.name)));
+  const listed = stateCandidates(election.id, name);
+  const official = listed.some((c) => c.status === "nominated");
+  // Ballot paper order once the VEC has drawn it; until then by surname, so no order is implied.
+  const candidates = official
+    ? listed.sort((a, b) => (a.ballot_position ?? Infinity) - (b.ballot_position ?? Infinity))
+    : listed.sort((a, b) => surnameKey(a.name).localeCompare(surnameKey(b.name)));
   const postcodes = stateDistrictPostcodes(j, name);
   const tcp = last?.two_candidate_preferred ?? [];
   const margin = tcp.length === 2 ? tcp[0].pct - 50 : null;
@@ -70,7 +75,6 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const sitting = member?.name ? nameKey(member.name) : null;
   const incumbent = incumbentStatus(member?.name ?? null, candidates);
   const isByElection = last && last.contest !== "2022 state election";
-  const official = candidates.some((c) => c.status === "nominated");
   const withProfile = candidates.filter((c) => c.bio).length;
   const listedBy = candidates[0]?.listed_by;
 
@@ -126,7 +130,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                   {candidates.length === 0
                     ? "No candidates have been announced yet."
                     : official
-                      ? `${candidates.length} candidates on the VEC's official list for ${name}, listed by surname.`
+                      ? `${candidates.length} candidates on the VEC's official list for ${name}, in ballot paper order.`
                       : `${candidates.length} candidates have been announced or preselected for ${name}, listed by surname. The VEC draws ballot order and publishes the official list after nominations close at 12 noon on 9 November.`}
                 </p>
                 {listedBy && (

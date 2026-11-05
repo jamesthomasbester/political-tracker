@@ -30,6 +30,8 @@ export type StateCandidate = {
   name: string;
   party: string;
   status: "announced" | "nominated";
+  /** From the VEC's ballot draw; null until the official list is imported. */
+  ballot_position: number | null;
   website: string | null;
   bio: string | null;
   sources: Source[];
@@ -90,8 +92,29 @@ export function stateMemberContact(jurisdiction: string, district: string): Stat
   return row ? { ...row, links: JSON.parse(row.links) } : null;
 }
 
-function parseCandidate(r: Omit<StateCandidate, "sources" | "listed_by" | "reviewed" | "no_longer_listed"> & { sources: string; listed_by: string; reviewed: number; no_longer_listed: number }): StateCandidate {
-  return { ...r, sources: JSON.parse(r.sources), listed_by: JSON.parse(r.listed_by), reviewed: !!r.reviewed, no_longer_listed: !!r.no_longer_listed };
+function parseCandidate(
+  r: Omit<StateCandidate, "sources" | "listed_by" | "reviewed" | "no_longer_listed" | "ballot_position"> & {
+    sources: string;
+    listed_by: string;
+    reviewed: number;
+    no_longer_listed: number;
+    ballot_position?: number | null; // absent from databases built before the column was added
+  },
+): StateCandidate {
+  return {
+    ...r,
+    ballot_position: r.ballot_position ?? null,
+    sources: JSON.parse(r.sources),
+    listed_by: JSON.parse(r.listed_by),
+    reviewed: !!r.reviewed,
+    no_longer_listed: !!r.no_longer_listed,
+  };
+}
+
+/** Whether the official list is in: every district has nominated candidates. */
+export function officialListStatus(candidates: StateCandidate[], districtCount: number): "none" | "partial" | "complete" {
+  const districts = new Set(candidates.filter((c) => c.status === "nominated").map((c) => c.district));
+  return districts.size === 0 ? "none" : districts.size >= districtCount ? "complete" : "partial";
 }
 
 export function stateCandidates(electionId: string, district?: string): StateCandidate[] {
@@ -99,7 +122,7 @@ export function stateCandidates(electionId: string, district?: string): StateCan
     getDb()
       .prepare(
         `SELECT * FROM state_candidates WHERE election_id = @id AND (@district IS NULL OR district = @district) AND no_longer_listed = 0
-         ORDER BY district, name`,
+         ORDER BY district, ballot_position IS NULL, ballot_position, name`,
       )
       .all({ id: electionId, district: district ?? null }) as Parameters<typeof parseCandidate>[0][]
   ).map(parseCandidate);

@@ -1,7 +1,7 @@
 import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStateElection, latestContests, stateCandidates, stateDistricts, stateMembers, statePostcodeDistricts } from "@/lib/state";
+import { getStateElection, latestContests, officialListStatus, stateCandidates, stateDistricts, stateMembers, statePostcodeDistricts } from "@/lib/state";
 import { formatDate, party, residentShare, slugify, formatMargin } from "@/lib/format";
 import { BarList, Callout, Card, PageHeader, SegmentedLinks, StatStrip, WithAside } from "@/components/ui";
 import { KeyDates } from "@/components/StateElection";
@@ -36,6 +36,7 @@ export default async function StateElectionPage({ params, searchParams }: { para
   const contests = latestContests(j);
   const members = stateMembers(j);
   const candidates = stateCandidates(election.id);
+  const official = officialListStatus(candidates, districts.length);
   const today = new Date().toISOString().slice(0, 10);
 
   const regions = [...new Set(districts.map((d) => d.region).filter(Boolean))].sort() as string[];
@@ -129,7 +130,13 @@ export default async function StateElectionPage({ params, searchParams }: { para
 
       <StatStrip
         items={[
-          { label: "Candidates announced", value: String(candidates.length), note: `Across ${countBy.size} districts · official list after 9 Nov` },
+          official === "complete"
+            ? { label: "Candidates nominated", value: String(candidates.length), note: `In all ${districts.length} districts · VEC official list` }
+            : {
+                label: "Candidates announced",
+                value: String(candidates.length),
+                note: `Across ${countBy.size} districts · ${official === "partial" ? "official list loading" : "official list after 9 Nov"}`,
+              },
           { label: "Marginal seats", value: String(marginal), note: "Won by under 6 points at the last contest" },
           { label: "Changed since 2022", value: String(changedSince), note: "By-elections or a supplementary election" },
         ]}
@@ -182,7 +189,10 @@ export default async function StateElectionPage({ params, searchParams }: { para
         }
         aside={
           <>
-            <Card title={<span className="text-lg">Who&apos;s running</span>} subtitle="Districts each party has announced a candidate in so far.">
+            <Card
+              title={<span className="text-lg">Who&apos;s running</span>}
+              subtitle={official === "complete" ? "Districts each party is contesting, from the VEC's official list." : "Districts each party has announced a candidate in so far."}
+            >
               <BarList
                 max={districts.length}
                 items={partyRows.slice(0, 10).map(([p, n]) => ({
@@ -195,9 +205,22 @@ export default async function StateElectionPage({ params, searchParams }: { para
               />
             </Card>
             <Callout>
-              Candidates are those publicly announced or preselected, tracked by the{" "}
-              <a className="link" href="https://www.tallyroom.com.au/vic2026">Tally Room</a>. The VEC&apos;s official list
-              replaces this after nominations close at 12 noon on 9 November. Results are from the{" "}
+              {official === "complete" ? (
+                <>
+                  Candidates are from the VEC&apos;s{" "}
+                  <a className="link" href={election.info.official_candidates_source}>official list</a>, in ballot paper order on each
+                  district&apos;s page.
+                </>
+              ) : (
+                <>
+                  Candidates are those publicly announced or preselected, tracked by the{" "}
+                  <a className="link" href="https://www.tallyroom.com.au/vic2026">Tally Room</a>.{" "}
+                  {official === "partial"
+                    ? "Districts are switching to the VEC's official list as it's loaded."
+                    : "The VEC's official list replaces this after nominations close at 12 noon on 9 November."}
+                </>
+              )}{" "}
+              Results are from the{" "}
               <a className="link" href="https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results">VEC</a>.
             </Callout>
           </>

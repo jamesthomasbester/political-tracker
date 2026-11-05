@@ -5,7 +5,7 @@ import { formatDate, party, formatMargin } from "@/lib/format";
 import { DataTable, PartyBadge, partyColor } from "@/components/viz";
 import { marginLabel } from "@/components/ElectionResult";
 import { BarList, Card, Kicker, PageHeader, StatStrip } from "@/components/ui";
-import { listStateElections, stateCandidates } from "@/lib/state";
+import { listStateElections, officialListStatus, stateCandidates, stateDistricts } from "@/lib/state";
 
 export const dynamic = "force-dynamic";
 
@@ -53,15 +53,20 @@ export default function ElectionsPage() {
         </div>
         {listStateElections()
           .filter((e) => e.date >= new Date().toISOString().slice(0, 10))
-          .map((e) => (
-            <Link key={e.id} href={`/elections/${e.id}`} className="group block rounded-md bg-surface-2 p-5 hover:bg-accent-soft">
-              <Kicker>Upcoming · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</Kicker>
-              <p className="serif mt-1 text-2xl font-semibold group-hover:underline">{e.name} →</p>
-              <p className="mt-1 text-ink-2">
-                {e.house}: {stateCandidates(e.id).length} candidates listed so far, with previous results for every district and profiles as they're written.
-              </p>
-            </Link>
-          ))}
+          .map((e) => {
+            const candidates = stateCandidates(e.id);
+            const official = officialListStatus(candidates, stateDistricts(e.jurisdiction).length) === "complete";
+            return (
+              <Link key={e.id} href={`/elections/${e.id}`} className="group block rounded-md bg-surface-2 p-5 hover:bg-accent-soft">
+                <Kicker>Upcoming · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</Kicker>
+                <p className="serif mt-1 text-2xl font-semibold group-hover:underline">{e.name} →</p>
+                <p className="mt-1 text-ink-2">
+                  {e.house}: {candidates.length} {official ? "candidates on the VEC's official list" : "candidates listed so far"}, with previous
+                  results for every district and profiles as they&apos;re written.
+                </p>
+              </Link>
+            );
+          })}
       </section>
 
       <section aria-labelledby="federal" className="space-y-6">

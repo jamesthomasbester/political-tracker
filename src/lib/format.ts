@@ -143,11 +143,15 @@ export function partyAbbr(name: string): string {
 export function displayName(raw: string): string {
   const [surname, given] = raw.split(",").map((s) => s.trim());
   if (!given) return raw;
-  const title = surname
+  return `${given} ${titleCase(surname)}`;
+}
+
+/** "McLELLAND-HOWE" -> "McLelland-Howe", "O'BRIEN" -> "O'Brien". */
+export function titleCase(s: string): string {
+  return s
     .toLowerCase()
     .replace(/(^|[\s'’-])(\p{L})/gu, (_, sep, ch) => sep + ch.toUpperCase())
     .replace(/\bMc(\p{L})/gu, (_, ch) => "Mc" + ch.toUpperCase());
-  return `${given} ${title}`;
 }
 
 /** Loose name key for matching the same person across sources ("Danny Pearson" ~ "PEARSON, Danny"). */

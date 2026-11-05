@@ -116,6 +116,10 @@ export function CandidateCard({ c, sitting, ranBefore }: { c: StateCandidate; si
     <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 py-5 sm:gap-x-5">
       <Initials name={c.name} size={64} edge={partyColor(c.party)} />
       <div className="min-w-0 space-y-1.5">
+        {/* Written out, never a numbered box: a number in a box reads like a how-to-vote preference. */}
+        {c.ballot_position != null && (
+          <p className="text-xs font-semibold tracking-wider text-ink-2 uppercase tabular">Ballot position {c.ballot_position}</p>
+        )}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="serif text-xl font-semibold sm:text-2xl">{c.name}</h3>
           {c.website && (

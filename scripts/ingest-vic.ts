@@ -36,6 +36,7 @@ export function ingestVic(db: Database.Database) {
     name: string;
     party: string;
     status: string;
+    ballot_position?: number | null;
     website: string | null;
     bio: string | null;
     sources: unknown[];
@@ -107,10 +108,10 @@ export function ingestVic(db: Database.Database) {
     }
 
     const insertCandidate = db.prepare(`
-      INSERT INTO state_candidates (election_id, district, name, party, status, website, bio, sources, reviewed, listed_by, no_longer_listed)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      INSERT INTO state_candidates (election_id, district, name, party, status, ballot_position, website, bio, sources, reviewed, listed_by, no_longer_listed)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const c of candidates) {
-      insertCandidate.run(election.id, c.district, c.name, c.party, c.status, c.website, c.bio, JSON.stringify(c.sources), c.reviewed ? 1 : 0, JSON.stringify(c.listed_by), c.no_longer_listed ? 1 : 0);
+      insertCandidate.run(election.id, c.district, c.name, c.party, c.status, c.ballot_position ?? null, c.website, c.bio, JSON.stringify(c.sources), c.reviewed ? 1 : 0, JSON.stringify(c.listed_by), c.no_longer_listed ? 1 : 0);
     }
   })();
 
