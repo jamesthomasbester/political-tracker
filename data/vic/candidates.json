@@ -4244,8 +4244,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/amy-barry-macaulay",
-  "bio": null,
-  "sources": [],
+  "bio": "A Gippsland local and community advocate, the daughter of farmers and business owners.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/amy-barry-macaulay"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4274,8 +4279,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.dannyobrienmp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Nationals member for Gippsland South, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Danny O'Brien MP",
+    "url": "https://www.dannyobrienmp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Gippsland South results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/gippsland-south-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4289,8 +4303,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/lachie-mcgennisken",
-  "bio": null,
-  "sources": [],
+  "bio": "A support worker and university student who grew up in the Latrobe Valley and on the Bass Coast.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/lachie-mcgennisken"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4304,8 +4323,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/p/Phillip-Schuhmann-independent-candidate-for-Gippsland-South-61594143065036/",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign has a Facebook page, linked above.",
+  "sources": [
+   {
+    "label": "Tally Room: Gippsland South 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/gippslandsouth2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4319,8 +4343,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/zave-evans",
-  "bio": null,
-  "sources": [],
+  "bio": "An environmentalist with a background in conservation, seasonal land management, community projects and frontline bushfire response.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/zave-evans"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4976,8 +5005,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/courtney-millett",
-  "bio": null,
-  "sources": [],
+  "bio": "A public school teacher, unionist and Craigieburn local.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/courtney-millett"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4991,8 +5025,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/eddie-dadisho",
-  "bio": null,
-  "sources": [],
+  "bio": "A Wallan local who volunteers at a local church and in charitable work.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/eddie-dadisho"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5006,8 +5045,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/payal-tiwari",
-  "bio": null,
-  "sources": [],
+  "bio": "An engineer, technology adviser, family violence advocate and union member.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/payal-tiwari"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5021,8 +5065,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.rosspence.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Kalkallo, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Ros Spence MP",
+    "url": "https://www.rosspence.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Kalkallo results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kalkallo-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5323,8 +5376,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/ella-george",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Lara, who held the seat at the 2022 election, and Parliamentary Secretary for Mental Health and Suicide Prevention. Worked in family violence policy reform in the Magistrates' Court before parliament.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/ella-george"
+   },
+   {
+    "label": "VEC: 2022 Lara results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lara-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5338,8 +5400,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/oliver-randall",
-  "bio": null,
-  "sources": [],
+  "bio": "A long-time Geelong resident and worker.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/oliver-randall"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5353,8 +5420,17 @@
   "party": "Socialist Alliance",
   "status": "announced",
   "website": "https://socialist-alliance.org/candidates/sarah-hathway-lara",
-  "bio": null,
-  "sources": [],
+  "bio": "A health union organiser involved in the Geelong Renewables Not Gas campaign. Also ran for Lara as an independent in 2022, winning 2.7% of first preferences.",
+  "sources": [
+   {
+    "label": "Socialist Alliance candidate profile",
+    "url": "https://socialist-alliance.org/candidates/sarah-hathway-lara"
+   },
+   {
+    "label": "VEC: 2022 Lara results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lara-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5368,8 +5444,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/stephen-spyros",
-  "bio": null,
-  "sources": [],
+  "bio": "A Victoria Police officer, born in Geelong and living in Lara, who joined as a Protective Services Officer in 2018 and became a sworn officer in 2021.",
+  "sources": [
+   {
+    "label": "Greek City Times: Greek Australians stand for One Nation in Victoria",
+    "url": "https://greekcitytimes.com/2026/10/09/greek-australian-one-nation-candidates-victoria/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5383,8 +5464,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/theresa-slater",
-  "bio": null,
-  "sources": [],
+  "bio": "A social worker who grew up in the area and now rents locally.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/theresa-slater"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5398,8 +5484,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/tim-beddoe",
-  "bio": null,
-  "sources": [],
+  "bio": "Started as a train driver and spent nearly two decades in management on large rail infrastructure projects.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/tim-beddoe"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10770,8 +10861,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/belinda-stojcevksi",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Lalor local who bought a first hairdressing business at 21 and went on to run two salons.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/belinda-stojcevksi"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10785,8 +10881,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.bronwynhalfpenny.org.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Thomastown since 2010.",
+  "sources": [
+   {
+    "label": "Bronwyn Halfpenny MP",
+    "url": "https://www.bronwynhalfpenny.org.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10800,8 +10901,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/gavin-trewella",
-  "bio": null,
-  "sources": [],
+  "bio": "Has spent most of a lifetime in Thomastown, and works casually for an environmental consultancy on construction projects.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/gavin-trewella"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10830,8 +10936,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/priya-reddy",
-  "bio": null,
-  "sources": [],
+  "bio": "A veterinary nurse, teaching student and renter who has lived in the Thomastown area almost all of a lifetime.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/priya-reddy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
