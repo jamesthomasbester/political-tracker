@@ -1969,8 +1969,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/jeff-shelley",
-  "bio": null,
-  "sources": [],
+  "bio": "A local who co-founded the children's reading program 123Read2me.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/jeff-shelley"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1999,8 +2004,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/reema-ababneh",
-  "bio": null,
-  "sources": [],
+  "bio": "A local resident.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/reema-ababneh"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2014,8 +2024,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/sonya-kilkenny",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Carrum, who held the seat at the 2022 election, and Attorney-General, Minister for Planning and Minister for Prevention of Family Violence. A commercial lawyer before entering parliament.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/sonya-kilkenny"
+   },
+   {
+    "label": "VEC: 2022 Carrum results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/carrum-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2029,8 +2048,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Carrum 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/carrum2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2044,8 +2068,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/zoe-pegrum",
-  "bio": null,
-  "sources": [],
+  "bio": "A Chelsea Heights local and hospitality worker.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/zoe-pegrum"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2766,8 +2795,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/maeve-riches",
-  "bio": null,
-  "sources": [],
+  "bio": "A renter, hospitality worker and student, and a member of the United Workers Union.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/maeve-riches"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2781,8 +2815,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/paul-byrnes",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in Eltham North and works as a Commonwealth lawyer; has a long involvement with Scouts Victoria.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/paul-byrnes"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2796,8 +2835,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/rachel-busbridge",
-  "bio": null,
-  "sources": [],
+  "bio": "A university lecturer in sociology and environmental advocate who has lived in Eltham since 2019.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/rachel-busbridge"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2811,8 +2855,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Eltham 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/eltham2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2826,8 +2875,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.vickiward.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Eltham since 2014, Minister for Public Transport since August 2026 and Minister for Creative Industries since April 2026. Has lived in the Eltham area since 1973.",
+  "sources": [
+   {
+    "label": "Vicki Ward MP",
+    "url": "https://www.vickiward.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5275,8 +5329,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/annette-death",
-  "bio": null,
-  "sources": [],
+  "bio": "Raised in central Victoria, and now lives in Riddells Creek; describes long involvement in community advocacy.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/annette-death"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5290,8 +5349,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/catherine-wilson",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher who has lived in the Macedon Ranges for 20 years, and a member of the Australian Education Union and the Socialists in Schools group.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/catherine-wilson"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5320,8 +5384,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.domformacedon.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in the electorate for more than 20 years; a councillor for six years, including a year as mayor, with a 30-year career in technology.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.domformacedon.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5335,8 +5404,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/kate-kendall",
-  "bio": null,
-  "sources": [],
+  "bio": "A former mayor of Macedon Ranges Shire who farms near Kyneton.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/kate-kendall"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5350,8 +5424,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/marley-mcrae-mcleod",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up and went to school in the Macedon area, and studied global and Australian politics. Was also the Greens candidate for Macedon in 2022, winning 12.5% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/marley-mcrae-mcleod"
+   },
+   {
+    "label": "VEC: 2022 Macedon results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/macedon-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5365,8 +5448,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.michael4macedon.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A former chief executive of a government superannuation fund, running as an independent.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.michael4macedon.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9544,8 +9632,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/bao-huynh",
-  "bio": null,
-  "sources": [],
+  "bio": "A social policy academic from Melbourne's west.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/bao-huynh"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9574,8 +9667,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/leanna-nguyen",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong St Albans local.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/leanna-nguyen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9589,8 +9687,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/luan-walker/",
-  "bio": null,
-  "sources": [],
+  "bio": "Born in Vietnam, and has worked in Melbourne's west with young people at risk of leaving school and with families.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/luan-walker/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9604,8 +9707,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.nataliesuleyman.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for St Albans, who held the seat at the 2022 election, and Minister for Trade, Tourism and Investment, for Small and Family Business, and for Veterans.",
+  "sources": [
+   {
+    "label": "Natalie Suleyman MP",
+    "url": "https://www.nataliesuleyman.com.au/"
+   },
+   {
+    "label": "VEC: 2022 St Albans results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/st-albans-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9619,8 +9731,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/robert-dunstan",
-  "bio": null,
-  "sources": [],
+  "bio": "A police officer of 30 years in Melbourne's west.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/robert-dunstan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
