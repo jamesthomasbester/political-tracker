@@ -944,8 +944,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/karli-mcrostie",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in Bentleigh for more than 30 years and raised two children there; has worked in the public service.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/karli-mcrostie"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -959,8 +964,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/liam-kruger",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Highett local who works in food service and is a union member.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/liam-kruger"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -974,8 +984,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://nickstaikos.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Bentleigh, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Nick Staikos MP",
+    "url": "https://nickstaikos.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Bentleigh results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bentleigh-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -989,8 +1008,13 @@
   "party": "Citizens Party",
   "status": "announced",
   "website": "https://vic.citizensparty.org.au/tony-vainoras",
-  "bio": null,
-  "sources": [],
+  "bio": "Recently retired, and running for the Citizens Party.",
+  "sources": [
+   {
+    "label": "Citizens Party candidate profile",
+    "url": "https://vic.citizensparty.org.au/tony-vainoras"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1004,8 +1028,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/tynan-putt",
-  "bio": null,
-  "sources": [],
+  "bio": "Raising a family in Bentleigh, where the family has lived for more than 70 years; has more than 15 years' private-sector experience.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/tynan-putt"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5275,8 +5304,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.vicliberal.org.au/team/amelia-hamer",
-  "bio": null,
-  "sources": [],
+  "bio": "A Malvern local who went to school and got a first job there, and has worked as a financial analyst.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://www.vicliberal.org.au/team/amelia-hamer"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5305,8 +5339,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Malvern 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/malvern2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5335,8 +5374,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/gavin-leonard",
-  "bio": null,
-  "sources": [],
+  "bio": "A Malvern East renter and parent of three who works across AV and technical support, funeral services and other jobs.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/gavin-leonard"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5350,8 +5394,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/georgia-katsikis",
-  "bio": null,
-  "sources": [],
+  "bio": "A disability advocate and researcher based in Malvern, who worked as a psychologist before a spinal injury.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/georgia-katsikis"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5365,8 +5414,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/peter-martin",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/peter-martin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5894,8 +5948,13 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/alyssa-wormald",
-  "bio": null,
-  "sources": [],
+  "bio": "Was the Animal Justice candidate for Bayswater in 2022, winning 2.0% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Bayswater results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bayswater-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5909,8 +5968,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/clare-fitzmaurice",
-  "bio": null,
-  "sources": [],
+  "bio": "A former physiotherapist and public policy professional raising a family in the Dandenong Ranges.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/clare-fitzmaurice"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5939,8 +6003,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.danielademartino.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Monbulk, who won the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Daniela De Martino MP",
+    "url": "https://www.danielademartino.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Monbulk results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/monbulk-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5954,8 +6027,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/dr-merran-blair",
-  "bio": null,
-  "sources": [],
+  "bio": "A health professional and university lecturer, born and raised in the Dandenong Ranges, who has lived in Monbulk for most of a lifetime.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/dr-merran-blair"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5969,8 +6047,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/noah-briggs",
-  "bio": null,
-  "sources": [],
+  "bio": "A local legal assistant who has volunteered at the Eastern Community Legal Centre.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/noah-briggs"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9134,8 +9217,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/andrew-govanstone",
-  "bio": null,
-  "sources": [],
+  "bio": "A Portland local who has worked in South West communities throughout a career.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/andrew-govanstone"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9149,8 +9237,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/hera-sheppard",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong resident of public housing in Warrnambool.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/hera-sheppard"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9179,8 +9272,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.romabritnell.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for South-West Coast, who held the seat at the 2022 election, and the Shadow Cabinet Secretary.",
+  "sources": [
+   {
+    "label": "Roma Britnell MP",
+    "url": "https://www.romabritnell.com.au/"
+   },
+   {
+    "label": "VEC: 2022 South-West Coast results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/south-west-coast-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9194,8 +9296,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/silver-rose",
-  "bio": null,
-  "sources": [],
+  "bio": "A youth worker, facilitator and student who lives in Warrnambool.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/silver-rose"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
