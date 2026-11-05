@@ -1935,8 +1935,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/chris-parr",
-  "bio": null,
-  "sources": [],
+  "bio": "A small businessman, born and raised in Bundoora, who is raising a family in Watsonia.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/chris-parr"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1950,8 +1955,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.colinbrooks.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Bundoora, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Colin Brooks MP",
+    "url": "https://www.colinbrooks.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Bundoora results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bundoora-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1965,8 +1979,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://melissamurphywebster.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://melissamurphywebster.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1979,9 +1998,14 @@
   "name": "Nina Laitala",
   "party": "Greens",
   "status": "announced",
-  "website": "http://greens.org.au/vic/person/nina-laitala",
-  "bio": null,
-  "sources": [],
+  "website": "https://greens.org.au/vic/person/nina-laitala",
+  "bio": "From a migrant family, with more than 20 years working with not-for-profit organisations and government; works nationally in governance and leadership training.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/nina-laitala"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1995,8 +2019,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/sagar-sanyal",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in Melbourne's outer north-east for many years, as a stay-at-home dad raising young children.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/sagar-sanyal"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4677,8 +4706,13 @@
   "party": "Labor",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Ivanhoe, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Ivanhoe results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ivanhoe-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4692,8 +4726,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/ben-milne",
-  "bio": null,
-  "sources": [],
+  "bio": "An Ivanhoe renter who works at a local supermarket and is a member of the Retail and Fast Food Workers Union.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/ben-milne"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4707,8 +4746,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.michellekennedyforivanhoe.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher and school leader who has also worked for a union, running as an independent.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.michellekennedyforivanhoe.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4722,8 +4766,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/nina-crawley",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher and human rights advocate who has lived, worked and raised a family in Ivanhoe.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/nina-crawley"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4737,8 +4786,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/oscar-lopez",
-  "bio": null,
-  "sources": [],
+  "bio": "A small business owner who arrived in Australia from Colombia at 17, more than 22 years ago.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/oscar-lopez"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6194,8 +6248,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/arthur-tsoutsoulis",
-  "bio": null,
-  "sources": [],
+  "bio": "Has more than 20 years' experience in traffic and transport engineering and civil project management.",
+  "sources": [
+   {
+    "label": "Greek City Times: Greek Australians stand for One Nation in Victoria",
+    "url": "https://greekcitytimes.com/2026/10/09/greek-australian-one-nation-candidates-victoria/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7064,8 +7123,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/candidates/narracan",
-  "bio": null,
-  "sources": [],
+  "bio": "A Gippsland children's book author and disability support worker. Was also the Greens candidate at the 2023 Narracan supplementary election, winning 11.1% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/alyssa-weaver"
+   },
+   {
+    "label": "VEC: 2023 Narracan supplementary election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/narracan-district-supplementary-election-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7109,8 +7177,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/jannette-langley",
-  "bio": null,
-  "sources": [],
+  "bio": "A Drouin local and public servant.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/jannette-langley"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7124,8 +7197,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/moss-page",
-  "bio": null,
-  "sources": [],
+  "bio": "An engineer born in Iran who studied and worked in Japan, China and New Zealand before settling in Australia 13 years ago.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/moss-page"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7139,8 +7217,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.waynefarnham.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Narracan since the January 2023 supplementary election.",
+  "sources": [
+   {
+    "label": "Wayne Farnham MP",
+    "url": "https://www.waynefarnham.com.au/"
+   },
+   {
+    "label": "VEC: 2023 Narracan supplementary election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/narracan-district-supplementary-election-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10286,8 +10373,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/andrewelsbury/",
-  "bio": null,
-  "sources": [],
+  "bio": "A former MP who left parliament twelve years ago, according to the West Party's profile.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/andrewelsbury/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10301,8 +10393,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.dylanwightmp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Tarneit, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Dylan Wight MP",
+    "url": "https://www.dylanwightmp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Tarneit results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/tarneit-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10331,8 +10432,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/leah-van-keulen",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong western suburbs resident who lives in Werribee and has taught in the west for nine years.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/leah-van-keulen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10346,8 +10452,13 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/maurita-rahn",
-  "bio": null,
-  "sources": [],
+  "bio": "Was also the Animal Justice candidate for Tarneit in 2022, winning 2.2% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Tarneit results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/tarneit-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10361,8 +10472,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/rifai-raheem",
-  "bio": null,
-  "sources": [],
+  "bio": "A community advocate with more than 30 years of volunteer work, who has lived in the Tarneit district for 17 years.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/rifai-raheem"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10376,8 +10492,13 @@
   "party": "The Republican",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Tarneit 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/tarneit2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10391,8 +10512,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/venkat-ram-upparlapalle",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in Australia for more than 20 years and raised a family here.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/venkat-ram-upparlapalle"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
