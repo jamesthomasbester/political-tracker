@@ -125,8 +125,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.joshi4ashwood.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A local dad, engineer and coach, running as a community independent.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.joshi4ashwood.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -140,8 +145,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jacob-van-der-eynden",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Mount Waverley resident, digital media designer and student, who has worked in local cafes and shops.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jacob-van-der-eynden"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -155,8 +165,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.mattfregon.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Ashwood, who held the seat at the 2022 election. Born and raised in Melbourne's eastern suburbs, and ran a small business on High Street Road before entering parliament.",
+  "sources": [
+   {
+    "label": "Matt Fregon MP",
+    "url": "https://www.mattfregon.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Ashwood results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ashwood-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -185,8 +204,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/theo-zographos",
-  "bio": null,
-  "sources": [],
+  "bio": "A Monash City councillor elected three times, born and raised in the area, who works as a corporate banker.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/theo-zographos"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -200,8 +224,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/tim-randall",
-  "bio": null,
-  "sources": [],
+  "bio": "An architect specialising in accessible housing, who grew up in Hobart and has lived in Melbourne's east for more than fifteen years.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/tim-randall"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6179,8 +6208,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/charles-tran",
-  "bio": null,
-  "sources": [],
+  "bio": "A secondary school teacher of 18 years, volunteer firefighter, Scout leader and Rotary member, and the son of Vietnamese refugees.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/charles-tran"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6209,8 +6243,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/connor-buchanan",
-  "bio": null,
-  "sources": [],
+  "bio": "A 27-year-old renter in Mulgrave who works as a maintenance fitter and is a member of the AMWU.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/connor-buchanan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6224,8 +6263,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://edenfoster.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Mulgrave since the November 2023 by-election, and a former Greater Dandenong councillor and mayor. Raised in the electorate.",
+  "sources": [
+   {
+    "label": "Eden Foster MP",
+    "url": "https://edenfoster.com.au/"
+   },
+   {
+    "label": "VEC: 2023 Mulgrave by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/mulgrave-district-by-election-results/results-by-district/mulgrave-district-by-election-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6239,8 +6287,17 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "A candidate of the same name ran for Mulgrave as an independent in 2022, winning 0.8% of first preferences. We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Mulgrave results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mulgrave-district-results"
+   },
+   {
+    "label": "Tally Room: Mulgrave 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/mulgrave2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6254,8 +6311,17 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://iancook.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Ran for Mulgrave as an independent in 2022, winning 18.0% of first preferences, and again at the 2023 by-election, with 18.8%.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Mulgrave results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mulgrave-district-results"
+   },
+   {
+    "label": "VEC: 2023 Mulgrave by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/mulgrave-district-by-election-results/results-by-district/mulgrave-district-by-election-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6269,8 +6335,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/paul-schofield",
-  "bio": null,
-  "sources": [],
+  "bio": "A self-described lifelong social democrat and environmentalist, who has lived in the UK, Australia and the USA.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/paul-schofield"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8974,8 +9045,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/adam-bremner",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher, unionist and dad who lives and works in Sunbury.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/adam-bremner"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9004,8 +9080,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://joshbull.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Sunbury, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Josh Bull MP",
+    "url": "https://joshbull.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Sunbury results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sunbury-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9019,8 +9104,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/lauren-granger-brown",
-  "bio": null,
-  "sources": [],
+  "bio": "Teaches English to migrant and refugee communities in Melbourne's west.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/lauren-granger-brown"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9034,8 +9124,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/simmone-cottom",
-  "bio": null,
-  "sources": [],
+  "bio": "Born in Sunbury and a long-term local, and also the Liberal candidate for Sunbury in 2022.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/simmone-cottom"
+   },
+   {
+    "label": "VEC: 2022 Sunbury results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sunbury-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
