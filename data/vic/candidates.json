@@ -1177,8 +1177,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/aaron-qin",
-  "bio": null,
-  "sources": [],
+  "bio": "A registered nurse of more than eight years and the founder of a community healthcare service.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/aaron-qin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1192,8 +1197,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "http://heena4boxhill.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://heena4boxhill.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1222,8 +1232,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://paulhamermp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Box Hill, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Paul Hamer MP",
+    "url": "https://paulhamermp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Box Hill results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/box-hill-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1252,8 +1271,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/sally-houguet",
-  "bio": null,
-  "sources": [],
+  "bio": "An engineer who has worked in design and local manufacturing.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/sally-houguet"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1267,8 +1291,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/saravina-afaj",
-  "bio": null,
-  "sources": [],
+  "bio": "A Box Hill local, and an aspiring librarian and teacher's aide.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/saravina-afaj"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2909,8 +2938,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/andy-raven",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Buninyong local.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/andy-raven"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2924,8 +2958,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/emma-muir",
-  "bio": null,
-  "sources": [],
+  "bio": "A fifth-generation local who runs a family farm at Myrniong and a small business, and founded the Moorabool and Central Highlands Power Alliance.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/emma-muir"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2939,8 +2978,13 @@
   "party": "Family First",
   "status": "announced",
   "website": "https://www.familyfirstparty.org.au/harkness_2026",
-  "bio": null,
-  "sources": [],
+  "bio": "Was Family First's candidate for Wendouree in 2022, winning 3.8% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Wendouree results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/wendouree-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2954,8 +2998,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.michaelasettle.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Eureka, elected for Buninyong in 2018 and for Eureka in 2022. Has worked in media, farming and at Ballarat Community Health.",
+  "sources": [
+   {
+    "label": "Michaela Settle MP",
+    "url": "https://www.michaelasettle.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Eureka results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eureka-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2984,8 +3037,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/sam-mccoll",
-  "bio": null,
-  "sources": [],
+  "bio": "A local renter, community volunteer and frontline worker. Was also the Greens candidate for Eureka in 2022, winning 10.8% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/sam-mccoll"
+   },
+   {
+    "label": "VEC: 2022 Eureka results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eureka-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2999,8 +3061,13 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/wendy-morrison",
-  "bio": null,
-  "sources": [],
+  "bio": "Was also the Animal Justice candidate for Eureka in 2022, winning 3.4% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Eureka results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eureka-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8149,8 +8216,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Richmond 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/richmond2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8164,8 +8236,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/charles-aponso",
-  "bio": null,
-  "sources": [],
+  "bio": "A university student who works in hospitality and lives in Melbourne's south-east.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/charles-aponso"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8179,8 +8256,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/chris-dite",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher who moved to the area in 2006 and began teaching at a local public high school; an organiser of the 2013–14 campaign against the East West Link.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/chris-dite"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8194,8 +8276,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://meyerforrichmond.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://meyerforrichmond.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8209,8 +8296,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/gabrielle-de-vietri",
-  "bio": null,
-  "sources": [],
+  "bio": "Greens member for Richmond since 2022 and the party's spokesperson for housing and renters, peace and disarmament, and the arts. A former mayor of Yarra.",
+  "sources": [
+   {
+    "label": "Greens profile",
+    "url": "https://greens.org.au/vic/person/gabrielle-de-vietri"
+   },
+   {
+    "label": "VEC: 2022 Richmond results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/richmond-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8239,8 +8335,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/sarah-mckenzie",
-  "bio": null,
-  "sources": [],
+  "bio": "A Yarra City councillor, raised in inner-city Melbourne.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/sarah-mckenzie"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8254,8 +8355,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/amy-mills",
-  "bio": null,
-  "sources": [],
+  "bio": "A disability support worker, qualified dietitian and renter.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/amy-mills"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8284,8 +8390,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jack-gardner",
-  "bio": null,
-  "sources": [],
+  "bio": "A bartender, student and local community activist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jack-gardner"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8314,8 +8425,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/nick-mcgowan",
-  "bio": null,
-  "sources": [],
+  "bio": "A Liberal member of the Legislative Council for North-Eastern Metropolitan Region since 2022, and Shadow Minister for Community Services and for Victim Support. Grew up in Ivanhoe and Eltham.",
+  "sources": [
+   {
+    "label": "Wikipedia: Nick McGowan",
+    "url": "https://en.wikipedia.org/wiki/Nick_McGowan"
+   },
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/nick-mcgowan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8329,8 +8449,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.prue4ringwood.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A Whitehorse City councillor for almost a decade, twice deputy mayor, who grew up in Heathmont and raised a family in Nunawading and Mitcham.",
+  "sources": [
+   {
+    "label": "Campaign website: About",
+    "url": "https://www.prue4ringwood.com.au/about"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8344,8 +8469,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/rachel-halse",
-  "bio": null,
-  "sources": [],
+  "bio": "A local emergency nurse.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/rachel-halse"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
