@@ -2293,8 +2293,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/annalise-mercer",
-  "bio": null,
-  "sources": [],
+  "bio": "A psychiatric nurse, business owner, former park ranger and emergency services volunteer.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/annalise-mercer"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2308,8 +2313,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/gino-tripodi",
-  "bio": null,
-  "sources": [],
+  "bio": "The son of Italian migrant greengrocers, who started a fresh produce transport business at 18 that still carries farmers' goods across Melbourne and eastern Victoria.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/gino-tripodi"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2323,8 +2333,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.paulinerichardsmp.org/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Cranbourne, who held the seat at the 2022 election, and Government Whip in the Legislative Assembly.",
+  "sources": [
+   {
+    "label": "Pauline Richards MP",
+    "url": "https://www.paulinerichardsmp.org/"
+   },
+   {
+    "label": "VEC: 2022 Cranbourne results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/cranbourne-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2338,8 +2357,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/reem-yunis",
-  "bio": null,
-  "sources": [],
+  "bio": "A high school teacher of 26 years.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/reem-yunis"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3517,8 +3541,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/andrew-cheeseman",
-  "bio": null,
-  "sources": [],
+  "bio": "Aged 44, and has lived near Frankston for most of a lifetime.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/andrew-cheeseman"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3532,8 +3561,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/bree-ambry",
-  "bio": null,
-  "sources": [],
+  "bio": "A healthcare operations manager and former nurse, who has been involved in local sport and lifesaving.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/bree-ambry"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3547,8 +3581,17 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://chrysten4fkn.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Ran for Frankston for the Liberal Democrats in 2022, winning 3.6% of first preferences; now running as an independent.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Frankston results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/frankston-district-results"
+   },
+   {
+    "label": "Campaign website",
+    "url": "https://chrysten4fkn.com/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3592,8 +3635,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/katie-goulas",
-  "bio": null,
-  "sources": [],
+  "bio": "A justice advocate, retail worker and Frankston local, studying a Master of Justice and Criminology.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/katie-goulas"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3607,8 +3655,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.pauledbrooke.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Frankston, who held the seat at the 2022 election, and Minister for Police, Emergency Services, Crime Prevention and Multicultural Affairs.",
+  "sources": [
+   {
+    "label": "Paul Edbrooke MP",
+    "url": "https://www.pauledbrooke.com/"
+   },
+   {
+    "label": "VEC: 2022 Frankston results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/frankston-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6817,8 +6874,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.belindawilson.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Narre Warren North, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Belinda Wilson MP",
+    "url": "https://www.belindawilson.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Narre Warren North results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/narre-warren-north-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6832,8 +6898,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/hayley-perry",
-  "bio": null,
-  "sources": [],
+  "bio": "A Narre Warren North local who runs a small business. Was the Greens candidate for Berwick in 2022, winning 9.7% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/hayley-perry"
+   },
+   {
+    "label": "VEC: 2022 Berwick results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/berwick-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6847,8 +6922,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Narre Warren North 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/nwnth2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6862,8 +6942,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/lachlan-mccracken",
-  "bio": null,
-  "sources": [],
+  "bio": "A father of two young children.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/lachlan-mccracken"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6892,8 +6977,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/shemane-nathanielsz",
-  "bio": null,
-  "sources": [],
+  "bio": "A long-time Casey resident and registered nurse of 25 years, including 12 years working in Endeavour Hills.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/shemane-nathanielsz"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9647,8 +9737,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/vandenbergforsydenham/",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign has a Facebook page, linked above.",
+  "sources": [
+   {
+    "label": "Tally Room: Sydenham 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/sydenham2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9662,8 +9757,13 @@
   "party": "West Party",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Sydenham 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/sydenham2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9677,8 +9777,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/joh-bauch",
-  "bio": null,
-  "sources": [],
+  "bio": "Ran for Kororoit as an independent in 2022, winning 2.4% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Kororoit results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kororoit-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9692,8 +9797,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/maggie-jane",
-  "bio": null,
-  "sources": [],
+  "bio": "A social worker and carer.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/maggie-jane"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9707,8 +9817,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/stranierikerr/",
-  "bio": null,
-  "sources": [],
+  "bio": "Was the Liberal candidate for St Albans in 2022, winning 25.4% of first preferences; now running as an independent.",
+  "sources": [
+   {
+    "label": "VEC: 2022 St Albans results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/st-albans-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9722,8 +9837,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://deangelis.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://deangelis.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9768,8 +9888,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/nathalie-moussi",
-  "bio": null,
-  "sources": [],
+  "bio": "Has run a small family business in Sydenham for 15 years.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/nathalie-moussi"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9783,8 +9908,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/shania-khan",
-  "bio": null,
-  "sources": [],
+  "bio": "A metropolitan train driver and member of the Rail, Tram and Bus Union, living in Melbourne's western suburbs.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/shania-khan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9798,8 +9928,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/uros-rasic",
-  "bio": null,
-  "sources": [],
+  "bio": "A Sydenham local whose parents migrated to Australia and settled in Melbourne's west.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/uros-rasic"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
