@@ -2769,8 +2769,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/catherine-darcy",
-  "bio": null,
-  "sources": [],
+  "bio": "A mental health worker and activist who has lived in Dandenong for 23 years and raised three children there.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/catherine-darcy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2784,8 +2789,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/gabrielle-williams",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Dandenong, who held the seat at the 2022 election, and Deputy Premier, Minister for Education, for Skills and Training, for First Peoples, and for Women and Gender Equality.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/gabrielle-williams"
+   },
+   {
+    "label": "VEC: 2022 Dandenong results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/dandenong-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2814,8 +2828,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jack-mcmahon",
-  "bio": null,
-  "sources": [],
+  "bio": "Born and raised in Dandenong.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jack-mcmahon"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2829,8 +2848,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Dandenong 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/dandenong2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2844,8 +2868,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/william-billings",
-  "bio": null,
-  "sources": [],
+  "bio": "A lawyer and business owner, and a father of five.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/william-billings"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5519,8 +5548,13 @@
   "party": "West Party",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Laverton 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/laverton2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5534,8 +5568,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/ghada-noune",
-  "bio": null,
-  "sources": [],
+  "bio": "Has worked for years in the financial industry.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/ghada-noune"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5564,8 +5603,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/lucy-nguyen",
-  "bio": null,
-  "sources": [],
+  "bio": "A Vietnamese Australian Greens councillor and community advocate who grew up in public housing.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/lucy-nguyen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5579,8 +5623,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/rufo-paredes",
-  "bio": null,
-  "sources": [],
+  "bio": "Ran for Laverton as an independent in 2022, winning 1.0% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Laverton results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/laverton-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5594,8 +5643,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.sarahconnollymp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Laverton, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Sarah Connolly MP",
+    "url": "https://www.sarahconnollymp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Laverton results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/laverton-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5624,8 +5682,13 @@
   "party": "The Republican",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Laverton 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/laverton2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5639,8 +5702,17 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/van-thanh-rudd",
-  "bio": null,
-  "sources": [],
+  "bio": "Was the Victorian Socialists candidate for St Albans in 2022, winning 6.6% of first preferences.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/van-thanh-rudd"
+   },
+   {
+    "label": "VEC: 2022 St Albans results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/st-albans-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8289,8 +8361,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ben-gilbert",
-  "bio": null,
-  "sources": [],
+  "bio": "The party's profile gives no biographical details, and we couldn't find any elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/ben-gilbert"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8304,8 +8381,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/bronwyn-murphy",
-  "bio": null,
-  "sources": [],
+  "bio": "A hospitality worker.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/bronwyn-murphy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8334,8 +8416,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/jennifer-smith",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/jennifer-smith"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8349,8 +8436,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "Ran for Ovens Valley for the Liberal Democrats (now the Libertarian Party) in 2022, winning 7.4% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Ovens Valley results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ovens-valley-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8364,8 +8456,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/p/Steve-Manning-4-Ovens-Valley-61592824994649/",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign has a Facebook page, linked above.",
+  "sources": [
+   {
+    "label": "Tally Room: Ovens Valley 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/ovensvalley2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8379,8 +8476,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.timmccurdy.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Nationals member for Ovens Valley, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Tim McCurdy MP",
+    "url": "https://www.timmccurdy.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Ovens Valley results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ovens-valley-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10956,8 +11062,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Warrandyte 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/warrandyte2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10971,8 +11082,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/john-stanley",
-  "bio": null,
-  "sources": [],
+  "bio": "A Warrandyte local, student and activist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/john-stanley"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11001,8 +11117,21 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.nicolewerner.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Warrandyte since the August 2023 by-election. Was the Liberal candidate for Box Hill in 2022.",
+  "sources": [
+   {
+    "label": "Nicole Werner MP",
+    "url": "https://www.nicolewerner.com.au/"
+   },
+   {
+    "label": "VEC: 2023 Warrandyte by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/warrandyte-district-by-election-results/results-by-district/warrandyte-district-results"
+   },
+   {
+    "label": "VEC: 2022 Box Hill results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/box-hill-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11016,8 +11145,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/rebecca-paterson",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in Warrandyte, and is a working mum of three.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/rebecca-paterson"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11031,8 +11165,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/vanessa-muradian",
-  "bio": null,
-  "sources": [],
+  "bio": "A Warrandyte local.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/vanessa-muradian"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
