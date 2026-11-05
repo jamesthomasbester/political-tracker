@@ -2481,8 +2481,13 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/chloe-bond",
-  "bio": null,
-  "sources": [],
+  "bio": "Was also the Animal Justice candidate for Eildon in 2022, winning 3.2% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Eildon results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eildon-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2496,8 +2501,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.cindymcleish.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Eildon, who held the seat at the 2022 election, and Shadow Minister for Women, for the Prevention of Family Violence, and for WorkSafe and the TAC.",
+  "sources": [
+   {
+    "label": "Cindy McLeish MP",
+    "url": "https://www.cindymcleish.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Eildon results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/eildon-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2511,8 +2525,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/dylan-little",
-  "bio": null,
-  "sources": [],
+  "bio": "An arborist and Australian Workers' Union member who grew up in Wesburn and has spent most of a lifetime in the Eildon area.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/dylan-little"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2526,8 +2545,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/kevin-gibson",
-  "bio": null,
-  "sources": [],
+  "bio": "A Millgrove local and mechanical engineer who spent 25 years in the automotive and manufacturing industry and managed Pallotti College; now drives the local school bus.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/kevin-gibson"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2541,8 +2565,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/talia-gulpilil",
-  "bio": null,
-  "sources": [],
+  "bio": "A First Nations organiser and local mum who has worked with the community for most of a career.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/talia-gulpilil"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2571,8 +2600,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://eildonforward.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://eildonforward.com/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3898,8 +3932,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/declan-mcginness",
-  "bio": null,
-  "sources": [],
+  "bio": "A Westmeadows local with a background in community services and retail leadership. Was the Greens candidate for Niddrie in 2022, winning 7.4% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/declan-mcginness"
+   },
+   {
+    "label": "VEC: 2022 Niddrie results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/niddrie-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3913,8 +3956,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.iwanwaltersmp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Greenvale, and its first MP after the seat was created in 2022.",
+  "sources": [
+   {
+    "label": "Iwan Walters MP",
+    "url": "https://www.iwanwaltersmp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Greenvale results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/greenvale-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3928,8 +3980,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/jim-overend",
-  "bio": null,
-  "sources": [],
+  "bio": "A Hume City councillor of six years, disability employment advocate and long-time Craigieburn resident.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/jim-overend"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3943,8 +4000,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/kirill-smelov",
-  "bio": null,
-  "sources": [],
+  "bio": "A local IT worker and union member.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/kirill-smelov"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3958,8 +4020,13 @@
   "party": "Citizens Party",
   "status": "announced",
   "website": "https://vic.citizensparty.org.au/mazen-john",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in the area for 34 years since arriving from Iraq with family during the First Gulf War, and is a long-time Citizens Party volunteer. Listed on the party's page as Mazen Yohanna.",
+  "sources": [
+   {
+    "label": "Citizens Party candidate profile",
+    "url": "https://vic.citizensparty.org.au/mazen-yohanna"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3973,8 +4040,13 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/rosanna-furina",
-  "bio": null,
-  "sources": [],
+  "bio": "Was also the Animal Justice candidate for Greenvale in 2022, winning 3.4% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Greenvale results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/greenvale-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6851,8 +6923,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.bencarroll.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Premier of Victoria and Labor member for Niddrie, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Victorian Labor: Our Plan",
+    "url": "https://www.viclabor.org.au/our-plan"
+   },
+   {
+    "label": "VEC: 2022 Niddrie results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/niddrie-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6866,8 +6947,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/brendan-laws",
-  "bio": null,
-  "sources": [],
+  "bio": "A public high school teacher and unionist, involved in the Socialists in Schools campaign.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/brendan-laws"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6881,8 +6967,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/brettpatrikeos/",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in Melbourne's inner west for more than a decade, with a background in senior and executive technology roles.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/brettpatrikeos/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6927,8 +7018,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/lana-nguyen",
-  "bio": null,
-  "sources": [],
+  "bio": "Works coordinating community-based events.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/lana-nguyen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6957,8 +7053,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/samantha-byrne",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong local who has been a councillor for ten years, two of them as mayor. Moonee Valley City Council's register lists Cr Samantha Byrne as a Liberal Party member since April 2026.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/samantha-byrne"
+   },
+   {
+    "label": "Moonee Valley City Council: councillors and party memberships",
+    "url": "https://mvcc.vic.gov.au/my-council/councillors/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8655,8 +8760,13 @@
   "party": "Family First",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "Was also Family First's candidate for Shepparton in 2022, winning 2.1% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Shepparton results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/shepparton-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8670,8 +8780,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/cayla-fin",
-  "bio": null,
-  "sources": [],
+  "bio": "A community advocate and TAFE professional who lives in Dookie.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/cayla-fin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8685,8 +8800,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/grace-verney",
-  "bio": null,
-  "sources": [],
+  "bio": "A university student and health sector worker who grew up in regional Victoria.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/grace-verney"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8700,8 +8820,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/karen-hocking",
-  "bio": null,
-  "sources": [],
+  "bio": "A nurse.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/karen-hocking"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8715,8 +8840,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/loucostaforshepparton/",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign has a Facebook page, linked above.",
+  "sources": [
+   {
+    "label": "Tally Room: Shepparton 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/shepparton2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8745,8 +8875,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.facebook.com/ShaneSali4GS/",
-  "bio": null,
-  "sources": [],
+  "bio": "Mayor of Greater Shepparton, on leave from council to campaign. Born and raised in Shepparton.",
+  "sources": [
+   {
+    "label": "The Shepparton Adviser: Sali endorsed",
+    "url": "https://www.sheppadviser.com.au/sali-endorsed-one-nation-candidate-named/"
+   },
+   {
+    "label": "The Nationals candidate profile",
+    "url": "https://vic.nationals.org.au/candidates-shane-sali/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
