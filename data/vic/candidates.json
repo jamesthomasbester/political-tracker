@@ -1696,8 +1696,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/adam-pulford",
-  "bio": null,
-  "sources": [],
+  "bio": "A Brunswick East renter who has been a councillor and mayor over the past five years.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/adam-pulford"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1711,8 +1716,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/gabe-steger",
-  "bio": null,
-  "sources": [],
+  "bio": "A Brunswick resident and former public servant.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/gabe-steger"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1741,8 +1751,13 @@
   "party": "Independent",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Brunswick 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/brunswick2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1756,8 +1771,17 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://melformerribek.vote/",
-  "bio": null,
-  "sources": [],
+  "bio": "Has stood three times for Merri-bek City Council as an independent, winning 15.6% of first preferences in Bulleke-bek Ward in 2024.",
+  "sources": [
+   {
+    "label": "Brunswick Voice: Independent joins state election contest",
+    "url": "https://brunswickvoice.com.au/independent-joins-state-election-contest-of-ideas/"
+   },
+   {
+    "label": "Campaign website",
+    "url": "https://melformerribek.vote/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1771,8 +1795,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/naomi-farmer",
-  "bio": null,
-  "sources": [],
+  "bio": "The party's profile gives no biographical details, and we couldn't find any elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/naomi-farmer"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7499,8 +7528,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/anthony-marsh",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Nepean since winning the May 2026 by-election. An engineer, Air Force veteran and entrepreneur.",
+  "sources": [
+   {
+    "label": "Liberal Victoria profile",
+    "url": "https://vicliberal.org.au/team/anthony-marsh"
+   },
+   {
+    "label": "VEC: 2026 Nepean by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/nepean-by-election-results/results-by-district/nepean-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7514,8 +7552,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/darren_hercus_nepean",
-  "bio": null,
-  "sources": [],
+  "bio": "Was One Nation's candidate at the May 2026 Nepean by-election, winning 24.5% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2026 Nepean by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/nepean-by-election-results/results-by-district/nepean-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7529,8 +7572,17 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.kimrobbins.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A Safety Beach resident and member of Independents for Mornington Peninsula, running as an independent without that group's endorsement.",
+  "sources": [
+   {
+    "label": "MP News: Kim Robbins enters the Nepean race",
+    "url": "https://www.mpnews.com.au/?p=59319"
+   },
+   {
+    "label": "Campaign website",
+    "url": "https://www.kimrobbins.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7559,8 +7611,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/seth-willcocks",
-  "bio": null,
-  "sources": [],
+  "bio": "A concreter who has lived and worked in Nepean all of a lifetime.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/seth-willcocks"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7574,8 +7631,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/sianan-healy",
-  "bio": null,
-  "sources": [],
+  "bio": "A non-profit leader in women's health and equitable health care. Was also the Greens candidate at the May 2026 Nepean by-election, winning 9.4% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/sianan-healy"
+   },
+   {
+    "label": "VEC: 2026 Nepean by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/nepean-by-election-results/results-by-district/nepean-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7589,8 +7655,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/surbhi-snowball",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/surbhi-snowball"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7900,8 +7971,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/hsiang-han-hsieh",
-  "bio": null,
-  "sources": [],
+  "bio": "A migrant and psychiatrist in the public mental health system who lives and works in the Oakleigh district. Was also the Greens candidate for Oakleigh in 2022, winning 16.6% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/hsiang-han-hsieh"
+   },
+   {
+    "label": "VEC: 2022 Oakleigh results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/oakleigh-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7915,8 +7995,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/martin-jung",
-  "bio": null,
-  "sources": [],
+  "bio": "Works in the family's small business.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/martin-jung"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7945,8 +8030,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/rowdy-bugter",
-  "bio": null,
-  "sources": [],
+  "bio": "A Murrumbeena renter who works as a carpenter in commercial construction and is a CFMEU member.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/rowdy-bugter"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7960,8 +8050,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/steve-dimopoulos",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Oakleigh, who held the seat at the 2022 election, and Minister for Sport, for WorkSafe and the TAC, and for Equality. Ran a local cafe and worked as a public servant before parliament.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/steve-dimopoulos"
+   },
+   {
+    "label": "VEC: 2022 Oakleigh results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/oakleigh-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10989,8 +11088,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ben-hocking",
-  "bio": null,
-  "sources": [],
+  "bio": "A long-time local who works in surveillance, as a union delegate, after working as a journalist.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/ben-hocking"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11019,8 +11123,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/gill-gannon/",
-  "bio": null,
-  "sources": [],
+  "bio": "A small business owner and president of the Newport Traders association, who has lived, worked and raised a family in the inner west.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/gill-gannon/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11034,8 +11143,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://melissahornemp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Williamstown, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Melissa Horne MP",
+    "url": "https://melissahornemp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Williamstown results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/williamstown-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11049,8 +11167,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/oskar-martin",
-  "bio": null,
-  "sources": [],
+  "bio": "An Aboriginal man from Bundjalung and Kamilaroi lands.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/oskar-martin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11064,8 +11187,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/paul-lindemann",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in Altona and has lived in Williamstown for most of an adult life, running a local business for more than 20 years.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/paul-lindemann"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11079,8 +11207,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://briffaindependent.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A former Hobsons Bay councillor and mayor, running as a community independent.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://briffaindependent.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
