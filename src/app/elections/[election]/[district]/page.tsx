@@ -6,7 +6,7 @@ import { telHref } from "@/lib/state-contacts";
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
 import { Kicker, PageHeader, ReportCorrection, RowList, WithAside } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
-import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
+import { CandidateCard, ResultTable, TcpBar, VotingHelp } from "@/components/StateElection";
 import { incumbentStatus } from "@/lib/candidacy";
 import { marginLabel } from "@/components/ElectionResult";
 import { ElectorateMap } from "@/components/ElectorateMap";
@@ -68,6 +68,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const margin = tcp.length === 2 ? tcp[0].pct - 50 : null;
   const base = `/elections/${election.id}`;
   const electionDay = new Date(election.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const upcoming = election.date >= new Date().toISOString().slice(0, 10);
 
   // Flags: the sitting member, or a person who ran here last time (matched by name, never by party).
   const lastNames = new Map((last?.first_preferences ?? []).map((r) => [nameKey(r.name), r]));
@@ -158,6 +159,9 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                 })}
               </div>
             </section>
+            {upcoming && election.info.voting && (
+              <VotingHelp district={name} region={district.region} keyDates={election.info.key_dates} voting={election.info.voting} />
+            )}
             {contact && (
               <section aria-labelledby="contact" className="border-t border-ink/80 pt-5">
                 <Kicker>Your state member</Kicker>

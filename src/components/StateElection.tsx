@@ -1,7 +1,8 @@
 import type { KeyDate, StateCandidate } from "@/lib/state";
-import { displayName, partyAbbr } from "@/lib/format";
+import { displayName, formatDate, partyAbbr } from "@/lib/format";
+import { districtUrl, type VotingInfo } from "@/lib/voting";
 import { partyColor } from "./viz";
-import { Chip, Initials } from "./ui";
+import { Chip, Initials, Kicker } from "./ui";
 
 export type ResultTableRow = {
   name: string;
@@ -187,5 +188,116 @@ export function KeyDates({ dates, today }: { dates: KeyDate[]; today: string }) 
         );
       })}
     </ol>
+  );
+}
+
+/**
+ * "How to vote in <district>": the two ballot papers, when and where to vote, how-to-vote cards
+ * and how to fill in each paper. Instructions and links come from election.json (VotingInfo) and
+ * are shown only once filled in; voting instructions are the VEC's own words, never ours.
+ */
+export function VotingHelp({
+  district,
+  region,
+  keyDates,
+  voting,
+}: {
+  district: string;
+  region: string | null;
+  keyDates: KeyDate[];
+  voting: VotingInfo;
+}) {
+  const early = keyDates.find((d) => /early voting/i.test(d.label));
+  const day = keyDates.find((d) => /election day/i.test(d.label));
+  const centres = districtUrl(voting.voting_centres_url, district);
+  const cards = districtUrl(voting.how_to_vote_cards_url, district);
+  const instructions = [
+    { house: "Lower house", text: voting.assembly_instructions },
+    { house: "Upper house", text: voting.council_instructions },
+  ].filter((i): i is { house: string; text: string } => !!i.text);
+  const h3 = "font-semibold";
+  return (
+    <section aria-labelledby="how-to-vote" className="border-t border-ink/80 pt-5">
+      <Kicker>Voting</Kicker>
+      <h2 id="how-to-vote" className="serif mt-1 mb-5 text-2xl font-semibold sm:text-3xl">How to vote in {district}</h2>
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <h3 className={h3}>Two ballot papers</h3>
+          <p className="text-ink-2">
+            <span className="text-ink">Lower house (Legislative Assembly):</span> you choose the member for {district}, from the candidates
+            above.
+          </p>
+          {region && (
+            <p className="text-ink-2">
+              <span className="text-ink">Upper house (Legislative Council):</span> you help elect the five members for the {region} Region.
+            </p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <h3 className={h3}>When and where</h3>
+          <ul className="space-y-1 text-ink-2">
+            {early && (
+              <li>
+                <span className="text-ink">Early voting:</span> {early.detail}
+              </li>
+            )}
+            {day && (
+              <li>
+                <span className="text-ink">Election day:</span> {day.detail}
+              </li>
+            )}
+          </ul>
+          <p className="flex flex-col gap-1 text-sm">
+            {centres && (
+              <a className="link" href={centres} data-track="outbound" data-track-label="vec-voting-centres">
+                Voting centres for {district} (VEC)<span aria-hidden> ↗</span>
+              </a>
+            )}
+            <a className="link" href={voting.voting_options_url} data-track="outbound" data-track-label="vec-voting-options">
+              Early, postal and election-day voting (VEC)<span aria-hidden> ↗</span>
+            </a>
+          </p>
+        </div>
+        <div className="space-y-2">
+          <h3 className={h3}>How-to-vote cards</h3>
+          <p className="text-ink-2">
+            Parties and candidates hand out cards showing the order they suggest. They&apos;re only suggestions: you can number the boxes in
+            any order you choose.{!cards && " The VEC publishes every registered card on its website."}
+          </p>
+          {cards && (
+            <p className="text-sm">
+              <a className="link" href={cards} data-track="outbound" data-track-label="vec-how-to-vote-cards">
+                Registered how-to-vote cards for {district} (VEC)<span aria-hidden> ↗</span>
+              </a>
+            </p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <h3 className={h3}>Filling in your ballot papers</h3>
+          {instructions.map((i) => (
+            <p key={i.house} className="text-ink-2">
+              <span className="text-ink">{i.house}:</span> {i.text}
+            </p>
+          ))}
+          {voting.notes.map((n) => (
+            <p key={n.text} className="text-ink-2">
+              {n.text}{" "}
+              <span className="text-xs">
+                (Source: <a className="link" href={n.source.url}>{n.source.label}</a>)
+              </span>
+            </p>
+          ))}
+          <p className="text-sm">
+            <a className="link" href={voting.ballot_guide_url} data-track="outbound" data-track-label="vec-ballot-guide">
+              The VEC&apos;s guide to filling in both ballot papers<span aria-hidden> ↗</span>
+            </a>
+          </p>
+        </div>
+      </div>
+      <p className="mt-5 text-xs text-ink-2">
+        {instructions.length > 0 ? "Instructions are quoted from the Victorian Electoral Commission" : "Links go to the Victorian Electoral Commission"}
+        {voting.checked ? `, checked ${formatDate(voting.checked)}.` : "."}
+      </p>
+    </section>
   );
 }

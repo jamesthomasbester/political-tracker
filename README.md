@@ -96,7 +96,7 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | `results.json` | VEC 2022 district results, plus by-elections since then; final-two counts from the VEC's indicative distributions | `npx tsx scripts/vic/fetch-results.ts` then `uv run scripts/vic/fill_tcp.py` (only when there's a new by-election) |
 | `members.json` | Current members, from the Hansard members list (corrected edition, 15 Oct 2026) | Edit by hand when a seat changes |
 | `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles; after nominations close, the VEC's official list with ballot positions | Before: `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts`. After: `npx tsx scripts/vic/import-nominations.ts` (below) |
-| `election.json` | Key dates from the VEC | Edit by hand |
+| `election.json` | Key dates from the VEC, and the "How to vote" section's links and instructions (`voting`) | Edit by hand (below) |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
 
 **Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,
@@ -120,6 +120,17 @@ their profiles; where the names differ ("Tim" announced, "Timothy" on the ballot
 match so you can check it. Anyone announced who didn't nominate is flagged `no_longer_listed`, not deleted.
 Pages then list candidates in ballot paper order, and `fetch-candidates.ts` stops running, so Tally Room
 names can't come back in.
+
+**How to vote.** Each district page has a "How to vote" section until election day, built from `voting` in
+`election.json`. A field left `null` isn't shown, so fill each in as the VEC publishes it:
+
+- `voting_centres_url` and `how_to_vote_cards_url`: the VEC's pages, with `{slug}` standing for the district
+  (e.g. `.../how-to-vote-cards/{slug}-district` becomes `.../albert-park-district`). Registered cards are
+  due from about 16 November.
+- `assembly_instructions` and `council_instructions`: copy the VEC's own words from `ballot_guide_url`,
+  never a paraphrase or an older guide (the upper house rules changed in 2026).
+- `checked`: the date you last checked all of it against the VEC. A test fails if there are instructions
+  without it.
 
 ## Candidates for the next federal election
 

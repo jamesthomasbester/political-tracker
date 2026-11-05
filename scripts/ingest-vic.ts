@@ -59,7 +59,12 @@ export function ingestVic(db: Database.Database) {
       election.name,
       election.house,
       election.date,
-      JSON.stringify({ key_dates: election.key_dates, key_dates_source: election.key_dates_source, official_candidates_source: election.official_candidates_source }),
+      JSON.stringify({
+        key_dates: election.key_dates,
+        key_dates_source: election.key_dates_source,
+        official_candidates_source: election.official_candidates_source,
+        voting: election.voting ?? null,
+      }),
     );
 
     const regions = new Map<string, string>();

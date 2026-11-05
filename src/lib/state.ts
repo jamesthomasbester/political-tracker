@@ -1,4 +1,5 @@
 import type { StateContact } from "./state-contacts";
+import type { VotingInfo } from "./voting";
 import "server-only";
 import { getDb, hasTable } from "./db";
 import { latestByDistrict } from "./candidacy";
@@ -10,7 +11,7 @@ export type StateElection = {
   name: string;
   house: string;
   date: string;
-  info: { key_dates: KeyDate[]; key_dates_source: string; official_candidates_source: string };
+  info: { key_dates: KeyDate[]; key_dates_source: string; official_candidates_source: string; voting?: VotingInfo | null };
 };
 export type ResultRow = { name: string; party: string; votes: number; pct: number };
 export type StateContest = {
