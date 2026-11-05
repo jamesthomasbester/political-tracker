@@ -5494,8 +5494,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://adrianmaher.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in Mount Eliza and went to school there, and describes more than 30 years leading national technology and transformation programs. Running as an independent.",
+  "sources": [
+   {
+    "label": "Campaign website: About",
+    "url": "https://adrianmaher.com.au/about"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5509,8 +5514,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/ashli-beards",
-  "bio": null,
-  "sources": [],
+  "bio": "A lawyer who has worked in commercial and corporate law after starting out in criminal law. A One Nation member since December 2025.",
+  "sources": [
+   {
+    "label": "MP News: Lawyer enters Mornington contest for One Nation",
+    "url": "https://www.mpnews.com.au/2026/09/02/lawyer-enters-mornington-contest-for-one-nation/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5524,8 +5534,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.chriscrewther.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Mornington since 2022, and the Opposition Whip in the Legislative Assembly. Was the federal member for Dunkley from 2016 to 2019.",
+  "sources": [
+   {
+    "label": "Chris Crewther MP",
+    "url": "https://www.chriscrewther.com.au/"
+   },
+   {
+    "label": "Wikipedia: Chris Crewther",
+    "url": "https://en.wikipedia.org/wiki/Chris_Crewther"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5539,8 +5558,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/gene-brownlie",
-  "bio": null,
-  "sources": [],
+  "bio": "Moved to Mornington to help care for an elderly family member, and describes more than a decade of community organising.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/gene-brownlie"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5554,8 +5578,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/kai-titcher",
-  "bio": null,
-  "sources": [],
+  "bio": "A community volunteer and advocate who was born and raised in Mornington and went through local public schools.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/kai-titcher"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5569,8 +5598,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/kerry-macdonald",
-  "bio": null,
-  "sources": [],
+  "bio": "A Mount Martha local who began as a secondary school teacher, spent 20 years in senior public service roles across health, human services and treasury, and later worked as a management consultant.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/kerry-macdonald"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5584,8 +5618,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.goffinformorno.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Founder and owner of Red Gum BBQ in Red Hill and Southern Family Foods in Seaford, and co-founder and chair of Women in Business Mornington Peninsula and Frankston. Worked as a high school teacher after emigrating from the United States. Endorsed by Independents for Mornington Peninsula.",
+  "sources": [
+   {
+    "label": "MP News: Independents for Mornington Peninsula select Melissa Goffin",
+    "url": "https://www.mpnews.com.au/2026/09/03/independents-for-mornington-peninsula-select-melissa-goffin-for-mornington-contest/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8923,8 +8962,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.johnlister.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Werribee since winning the February 2025 by-election. Grew up in Werribee and was school captain at MacKillop College.",
+  "sources": [
+   {
+    "label": "John Lister MP",
+    "url": "https://www.johnlister.com.au/"
+   },
+   {
+    "label": "VEC: 2025 Werribee by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/werribee-district-results/results-by-district/werribee-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8938,8 +8986,17 @@
   "party": "Family First",
   "status": "announced",
   "website": "https://www.familyfirstparty.org.au/matthew_emerson_vic_2026",
-  "bio": null,
-  "sources": [],
+  "bio": "Works locally in IT. Was Family First's candidate at the 2025 Werribee by-election, winning 4.3% of first preferences.",
+  "sources": [
+   {
+    "label": "Family First: Family First to contest Werribee by-election (Jan 2025)",
+    "url": "https://newshub.medianet.com.au/2025/01/family-first-to-contest-werribee-by-election/84522/"
+   },
+   {
+    "label": "VEC: 2025 Werribee by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/werribee-district-results/results-by-district/werribee-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8953,8 +9010,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/paul-hopper/",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Werribee resident, born at the old Werribee Hospital, who runs a local business and has long supported local sporting clubs.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/paul-hopper/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8968,8 +9030,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/paul-pateras",
-  "bio": null,
-  "sources": [],
+  "bio": "A small-business owner born in Werribee, whose family has farmed in the area since the 1930s, with more than two decades in security contracting.",
+  "sources": [
+   {
+    "label": "Greek City Times: Greek Australians stand for One Nation in Victoria",
+    "url": "https://greekcitytimes.com/2026/10/09/greek-australian-one-nation-candidates-victoria/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8983,8 +9050,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/reece-clark",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Werribee local with a background in safety, facilities and project management.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/reece-clark"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8998,8 +9070,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/sue-munro",
-  "bio": null,
-  "sources": [],
+  "bio": "A nurse and activist of more than 20 years who has lived in the Werribee and Hoppers Crossing area for 20 years. Running for Werribee for the third time.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/sue-munro"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9013,8 +9090,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/tushar-kumar",
-  "bio": null,
-  "sources": [],
+  "bio": "A migrant and IT professional living in Melbourne's western suburbs.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/tushar-kumar"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
