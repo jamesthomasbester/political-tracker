@@ -14,14 +14,18 @@
   ],
   "key_dates_source": "https://www.vec.vic.gov.au/voting/2026-state-election",
   "voting": {
-    "checked": null,
+    "checked": "2026-11-05",
     "ballot_guide_url": "https://www.vec.vic.gov.au/voting/learn-to-vote/how-to-fill-out-state-ballot-papers",
-    "assembly_instructions": null,
-    "council_instructions": null,
+    "assembly_instructions": "On the smaller lower house ballot paper, you need to number every box in the order of your choice.",
+    "council_instructions": "On the larger upper house ballot paper, you can choose to vote above the line or below the line. Whether you choose to vote above the line or below the line, you need to number at least one to five in your order of choice for your vote to count.",
     "voting_options_url": "https://www.vec.vic.gov.au/voting/2026-state-election/voting-options",
     "voting_centres_url": null,
     "how_to_vote_cards_url": null,
     "notes": [
+      {
+        "text": "Use numbers only, no ticks or crosses.",
+        "source": { "label": "VEC", "url": "https://www.vec.vic.gov.au/voting/learn-to-vote/how-to-fill-out-state-ballot-papers" }
+      },
       {
         "text": "Group voting tickets have been abolished for the upper house, so its ballot paper works differently from 2022. Check the VEC's guide even if you've voted before.",
         "source": { "label": "Proportional Representation Society", "url": "https://www.prsa.org.au/news2026.html" }
