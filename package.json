@@ -17,6 +17,7 @@
     "ingest:donations": "tsx scripts/ingest-donations.ts",
     "ingest:donor-summaries": "tsx scripts/ingest-donor-summaries.ts",
     "ingest:vic": "tsx scripts/ingest-vic.ts",
+    "results:vic": "tsx scripts/vic/fetch-live-results.ts",
     "ingest:service": "tsx scripts/ingest-service.ts",
     "ingest:photos": "tsx scripts/ingest-photos.ts",
     "publish-db": "tsx scripts/publish-db.ts",

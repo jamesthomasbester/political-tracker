@@ -375,6 +375,19 @@ CREATE TABLE IF NOT EXISTS state_candidates (
   PRIMARY KEY (election_id, district, name)
 );
 
+CREATE TABLE IF NOT EXISTS state_results (
+  election_id  TEXT NOT NULL REFERENCES state_elections(id),
+  district     TEXT NOT NULL,
+  source_url   TEXT NOT NULL,
+  fetched_at   TEXT NOT NULL,
+  elected      TEXT,                      -- JSON {name, party}; NULL until the VEC declares the result
+  counted      TEXT NOT NULL,             -- JSON {enrolment, formal, informal, total, turnout_pct}
+  first_preferences       TEXT NOT NULL,  -- JSON [{name, party, votes, pct}]
+  two_candidate_preferred TEXT NOT NULL,  -- JSON, the VEC's indicative count of the final two
+  after_preferences       TEXT NOT NULL,  -- JSON, the preference distribution once complete
+  PRIMARY KEY (election_id, district)
+);
+
 CREATE TABLE IF NOT EXISTS state_postcodes (
   jurisdiction TEXT NOT NULL,
   postcode     TEXT NOT NULL,

@@ -1,5 +1,6 @@
 import type { StateContact } from "./state-contacts";
 import type { VotingInfo } from "./voting";
+import { finalTwo, type ResultsStatus, type VecCounted, type VecRow } from "./vec-results";
 import "server-only";
 import { getDb, hasTable } from "./db";
 import { latestByDistrict } from "./candidacy";
@@ -11,7 +12,13 @@ export type StateElection = {
   name: string;
   house: string;
   date: string;
-  info: { key_dates: KeyDate[]; key_dates_source: string; official_candidates_source: string; voting?: VotingInfo | null };
+  info: {
+    key_dates: KeyDate[];
+    key_dates_source: string;
+    official_candidates_source: string;
+    voting?: VotingInfo | null;
+    results?: { status: ResultsStatus; district_url: string } | null;
+  };
 };
 export type ResultRow = { name: string; party: string; votes: number; pct: number };
 export type StateContest = {
@@ -145,4 +152,46 @@ export function stateDistrictPostcodes(jurisdiction: string, district: string) {
   return getDb()
     .prepare("SELECT postcode, share FROM state_postcodes WHERE jurisdiction = ? AND district = ? ORDER BY postcode")
     .all(jurisdiction, district) as { postcode: string; share: number }[];
+}
+
+/** Where the count is: "upcoming" until results.status in election.json says otherwise. */
+export function resultsStatus(election: StateElection): ResultsStatus {
+  return election.info.results?.status ?? "upcoming";
+}
+
+export type StateResult = {
+  district: string;
+  source_url: string;
+  fetched_at: string;
+  elected: { name: string; party: string } | null;
+  counted: VecCounted;
+  first_preferences: VecRow[];
+  two_candidate_preferred: VecRow[];
+  after_preferences: VecRow[];
+  /** The final two, from the distribution or the VEC's indicative count; empty until published. */
+  final_two: VecRow[];
+  /** Elected, or ahead after preferences; null while there are only first preferences. */
+  leader: VecRow | { name: string; party: string } | null;
+};
+
+/** The VEC's figures for each district of this election, as last fetched. */
+export function stateResults(electionId: string): Map<string, StateResult> {
+  if (!hasTable("state_results")) return new Map();
+  const rows = getDb().prepare("SELECT * FROM state_results WHERE election_id = ?").all(electionId) as Record<string, string | null>[];
+  return new Map(
+    rows.map((r) => {
+      const base = {
+        district: r.district!,
+        source_url: r.source_url!,
+        fetched_at: r.fetched_at!,
+        elected: r.elected ? JSON.parse(r.elected) : null,
+        counted: JSON.parse(r.counted!),
+        first_preferences: JSON.parse(r.first_preferences!),
+        two_candidate_preferred: JSON.parse(r.two_candidate_preferred!),
+        after_preferences: JSON.parse(r.after_preferences!),
+      };
+      const two = finalTwo(base);
+      return [base.district, { ...base, final_two: two, leader: base.elected ?? two[0] ?? null }];
+    }),
+  );
 }

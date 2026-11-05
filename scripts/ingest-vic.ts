@@ -14,6 +14,8 @@ import { isSameMember, parseContact } from "../src/lib/state-contacts";
 const DIR = "data/vic";
 /** Made by scripts/vic/build-contacts.ts from the Parliament of Victoria's contact list. */
 const CONTACTS = `${DIR}/member-contacts.csv`;
+/** Made by scripts/vic/fetch-live-results.ts during the count. */
+const LIVE_RESULTS = `${DIR}/live-results.json`;
 const J = "vic";
 const read = (f: string) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8"));
 
@@ -64,6 +66,7 @@ export function ingestVic(db: Database.Database) {
         key_dates_source: election.key_dates_source,
         official_candidates_source: election.official_candidates_source,
         voting: election.voting ?? null,
+        results: election.results ?? null,
       }),
     );
 
@@ -117,6 +120,19 @@ export function ingestVic(db: Database.Database) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const c of candidates) {
       insertCandidate.run(election.id, c.district, c.name, c.party, c.status, c.ballot_position ?? null, c.website, c.bio, JSON.stringify(c.sources), c.reviewed ? 1 : 0, JSON.stringify(c.listed_by), c.no_longer_listed ? 1 : 0);
+    }
+
+    db.prepare("DELETE FROM state_results WHERE election_id = ?").run(election.id);
+    const live = fs.existsSync(LIVE_RESULTS) ? JSON.parse(fs.readFileSync(LIVE_RESULTS, "utf8")) : null;
+    if (live?.election_id === election.id) {
+      const insertResult = db.prepare(`
+        INSERT INTO state_results (election_id, district, source_url, fetched_at, elected, counted, first_preferences, two_candidate_preferred, after_preferences)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      for (const r of live.results) {
+        insertResult.run(election.id, r.district, r.source_url, r.fetched_at, r.elected ? JSON.stringify(r.elected) : null, JSON.stringify(r.counted),
+          JSON.stringify(r.first_preferences), JSON.stringify(r.two_candidate_preferred), JSON.stringify(r.after_preferences));
+      }
+      console.log(`Victoria: ${live.results.length} districts of 2026 results (fetched ${live.fetched_at})`);
     }
   })();
 
