@@ -3084,8 +3084,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/elena-pereyra",
-  "bio": null,
-  "sources": [],
+  "bio": "Maribyrnong City councillor for Wattle Ward, a PhD candidate and foster carer, and a long-time local.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/elena-pereyra"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3099,8 +3104,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jasmine-duff",
-  "bio": null,
-  "sources": [],
+  "bio": "A community organiser, lighting technician and trade unionist, who worked for years with the NSW State Emergency Service, including during major floods.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jasmine-duff"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3114,8 +3124,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.jessmarsh.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A Yarraville mum, human rights lawyer and climate campaigner, running as a community independent.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.jessmarsh.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3129,8 +3144,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.katiehallmp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Footscray, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Katie Hall MP",
+    "url": "https://www.katiehallmp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Footscray results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/footscray-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3144,8 +3168,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/minhquannguyen/",
-  "bio": null,
-  "sources": [],
+  "bio": "Born in South Vietnam, migrated to Australia and has long lived in Melbourne's west; holds a master's degree in innovation and leadership from Torrens University.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/minhquannguyen/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3159,8 +3188,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/tim-chang",
-  "bio": null,
-  "sources": [],
+  "bio": "A long-time Yarraville local, dentist and small business owner, who set up a dental practice in Yarraville nearly two decades ago.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/tim-chang"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5915,8 +5949,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.martincameron.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Nationals member for Morwell, who won the seat in 2022. Born and raised in Traralgon, a plumber who ran a small business for 20 years, with a lifelong involvement in the Traralgon Football Netball Club.",
+  "sources": [
+   {
+    "label": "Martin Cameron MP",
+    "url": "https://www.martincameron.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Morwell results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/morwell-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5930,8 +5973,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/natalie-acreman",
-  "bio": null,
-  "sources": [],
+  "bio": "Born and raised in the Latrobe Valley, and describes the Hazelwood mine fire as what led to socialist politics.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/natalie-acreman"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5945,8 +5993,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/rochelle-hine",
-  "bio": null,
-  "sources": [],
+  "bio": "A health professional and academic with more than 30 years working in rural health.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/rochelle-hine"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5960,8 +6013,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/tracie-lund",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in the Latrobe Valley since 2011 and raised a family there.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/tracie-lund"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9645,8 +9703,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/amanda-dow",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher at one of Yan Yean's largest schools and a community volunteer, who lives in Doreen.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/amanda-dow"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9660,8 +9723,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/andrew-bell",
-  "bio": null,
-  "sources": [],
+  "bio": "A Mernda local and community organiser who works in the public sector and is a member of the Community and Public Sector Union.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/andrew-bell"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9675,8 +9743,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/gufran-mohammed",
-  "bio": null,
-  "sources": [],
+  "bio": "Moved to Melbourne in 2017 and worked as a business manager at a school, after years working in large firms.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/gufran-mohammed"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9705,8 +9778,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.laurenkathage.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Yan Yean, who won the seat in 2022. Describes a career delivering health and education projects, and grew up in a family that ran a small business.",
+  "sources": [
+   {
+    "label": "Lauren Kathage MP",
+    "url": "https://www.laurenkathage.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Yan Yean results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/yan-yean-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9735,8 +9817,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Yan Yean 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/yanyean2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
