@@ -1,14 +1,18 @@
-type Party = { short: string; color: "labor" | "liberal" | "greens" | "nationals" | "onenation" | "independent" | "other" };
+type Party = { short: string; color: "labor" | "liberal" | "greens" | "nationals" | "onenation" | "socialists" | "independent" | "other" };
 
 /** Map TVFY party names to a short label and a colour token. Order matters: most specific first. */
 const PARTIES: [RegExp, Party][] = [
   [/labor/i, { short: "Labor", color: "labor" }],
   [/liberal national|^LNP$/i, { short: "LNP", color: "liberal" }],
   [/country liberal|\bCLP\b/i, { short: "CLP", color: "liberal" }],
+  // Not the Liberal Party: the Liberal Democrats renamed themselves the Libertarian Party in 2023.
+  [/liberal democrat/i, { short: "Liberal Democrats", color: "other" }],
+  [/libertarian/i, { short: "Libertarian", color: "other" }],
   [/liberal/i, { short: "Liberal", color: "liberal" }],
   [/national/i, { short: "Nationals", color: "nationals" }],
   [/green/i, { short: "Greens", color: "greens" }],
   [/one nation/i, { short: "One Nation", color: "onenation" }],
+  [/victorian socialists/i, { short: "Victorian Socialists", color: "socialists" }],
   [/katter/i, { short: "Katter's Australian", color: "other" }],
   [/independent/i, { short: "Independent", color: "independent" }],
   // Presiding officers are listed by office rather than party.
@@ -124,7 +128,7 @@ export function money(n: number, compact = false): string {
 
 const ABBREVIATIONS: Record<string, string> = {
   Labor: "ALP", Liberal: "LIB", LNP: "LNP", CLP: "CLP", Nationals: "NAT", Greens: "GRN",
-  "One Nation": "ONP", Independent: "IND",
+  "One Nation": "ONP", Independent: "IND", "Liberal Democrats": "LDP", Libertarian: "LBT",
 };
 
 /** Short party code for tables, e.g. "ALP", "GRN", "VS" (initials for smaller parties). */

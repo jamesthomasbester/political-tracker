@@ -51,6 +51,9 @@
   --party-greens: #4e8321;
   --party-nationals: #008566;
   --party-onenation: #ee7117;
+  /* Violet is the one documented step that stays clear of every party colour above in both
+     modes (normal-vision ΔE ≥ 12.7, CVD ≥ 6.7; dark 13.4 / 9.0), so it doesn't narrow the set. */
+  --party-socialists: #9085e9;
   --party-independent: #1cbfe3;
   --party-other: #898781;
 
@@ -97,6 +100,7 @@
     --party-liberal: #3987e5;
     --party-nationals: #c98500;
     --party-onenation: #d55181;
+    --party-socialists: #6250d6;
     --party-independent: #9085e9;
     --income-donations: #d95926;
     --income-public: #199e70;
@@ -138,6 +142,7 @@
   --party-liberal: #3987e5;
   --party-nationals: #c98500;
   --party-onenation: #d55181;
+  --party-socialists: #6250d6;
   --party-independent: #9085e9;
   --income-donations: #d95926;
   --income-public: #199e70;

@@ -58,10 +58,13 @@ export default async function StateElectionPage({ params, searchParams }: { para
   const marginal = [...contests.values()].filter((c) => c.two_candidate_preferred[0].pct - 50 < 6).length;
   const changedSince = [...contests.values()].filter((c) => c.contest !== "2022 state election").length;
 
-  // Seats contested by each party, from announcements so far.
-  const byParty = new Map<string, number>();
-  for (const c of candidates) byParty.set(party(c.party).short, (byParty.get(party(c.party).short) ?? 0) + 1);
-  const partyRows = [...byParty.entries()].sort((a, b) => b[1] - a[1]);
+  // Districts contested by each party. Count districts, not people: several independents can run in one district.
+  const byParty = new Map<string, Set<string>>();
+  for (const c of candidates) {
+    const p = party(c.party).short;
+    byParty.set(p, (byParty.get(p) ?? new Set()).add(c.district));
+  }
+  const partyRows = [...byParty.entries()].map(([p, d]) => [p, d.size] as const).sort((a, b) => b[1] - a[1]);
   const href = (q: Partial<Search>) => {
     const next = new URLSearchParams(Object.entries({ region, sort: sort === "name" ? "name" : "", ...q }).filter(([, v]) => v) as [string, string][]);
     return `${base}${next.size ? `?${next}` : ""}`;
