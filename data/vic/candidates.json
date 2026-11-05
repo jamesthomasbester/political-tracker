@@ -1268,8 +1268,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": "https://www.facebook.com/BrightonVicLibertarian",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign has a Facebook page, linked above.",
+  "sources": [
+   {
+    "label": "Tally Room: Brighton 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/brighton2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1283,8 +1288,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/bridget-mullahy",
-  "bio": null,
-  "sources": [],
+  "bio": "A business consultant and lecturer at Deakin and RMIT universities, with more than 20 years helping organisations in healthcare, education and business.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/bridget-mullahy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1298,8 +1308,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ebony-bain",
-  "bio": null,
-  "sources": [],
+  "bio": "A Bayside local, renter and educator with a background in science communication.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/ebony-bain"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1313,8 +1328,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://jamesnewbury.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Brighton since 2018.",
+  "sources": [
+   {
+    "label": "James Newbury MP",
+    "url": "https://jamesnewbury.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1328,8 +1348,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jessica-smith",
-  "bio": null,
-  "sources": [],
+  "bio": "The party's profile gives no biographical details, and we couldn't find any elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jessica-smith"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1569,8 +1594,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/dimitrios-tafidis",
-  "bio": null,
-  "sources": [],
+  "bio": "The party's profile gives no biographical details, and we couldn't find any elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/dimitrios-tafidis"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1584,8 +1614,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.gregrubleeforbulleen.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as a self-described teal independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.gregrubleeforbulleen.com/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1614,8 +1649,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.matthewguy.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Bulleen, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Matt Guy MP",
+    "url": "https://www.matthewguy.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Bulleen results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bulleen-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1629,8 +1673,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/tim-dale",
-  "bio": null,
-  "sources": [],
+  "bio": "A young worker who grew up in a large family in Melbourne's eastern suburbs, and has worked in hospitality and as a sheet metal folder.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/tim-dale"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1644,8 +1693,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/tomas-lightbody",
-  "bio": null,
-  "sources": [],
+  "bio": "A transport and land use planner and former deputy mayor of Manningham, who has taught urban planning at the University of Melbourne.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/tomas-lightbody"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3002,8 +3056,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/analise-sherlock",
-  "bio": null,
-  "sources": [],
+  "bio": "Lives in Lilydale and grew up in a working family; first job was in retail.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/analise-sherlock"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3017,8 +3076,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/andrew-henley",
-  "bio": null,
-  "sources": [],
+  "bio": "A healthcare worker who has lived in Mooroolbark for 14 years.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/andrew-henley"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3032,8 +3096,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.bridgetvallence.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Evelyn, who held the seat at the 2022 election, and Shadow Minister for Finance, for Jobs and Skills, and for Trade and Investment.",
+  "sources": [
+   {
+    "label": "Bridget Vallence MP",
+    "url": "https://www.bridgetvallence.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Evelyn results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/evelyn-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3062,8 +3135,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/james-scanlon",
-  "bio": null,
-  "sources": [],
+  "bio": "A Mooroolbark local and veteran who served as an officer in the Australian Army for nearly a decade.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/james-scanlon"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5380,8 +5458,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/matthew-katselis",
-  "bio": null,
-  "sources": [],
+  "bio": "Works in logistics.",
+  "sources": [
+   {
+    "label": "Greek City Times: Greek Australians stand for One Nation in Victoria",
+    "url": "https://greekcitytimes.com/2026/10/09/greek-australian-one-nation-candidates-victoria/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
