@@ -2437,11 +2437,19 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/AvaForEssendon/",
-  "bio": "Moonee Valley City councillor for Queens Park Ward, running for Essendon as an independent.",
+  "bio": "Moonee Valley City councillor for Queens Park Ward and the council's deputy mayor, who was mayor in the first year of the current council term. A lifelong Moonee Valley resident, running for Essendon as an independent; the council's register lists no party membership.",
   "sources": [
    {
-    "label": "VEC: Moonee Valley councillors",
-    "url": "https://www.vec.vic.gov.au/electoral-boundaries/local-councils/moonee-valley-city-council"
+    "label": "Moonee Valley City Council: Cr Ava Adams",
+    "url": "https://mvcc.vic.gov.au/my-council/councillors/cr-ava-adams/"
+   },
+   {
+    "label": "Moonee Valley City Council: Cr Ava Adams elected Mayor",
+    "url": "https://mvcc.vic.gov.au/cr-ava-adams-elected-mayor-of-moonee-valley/"
+   },
+   {
+    "label": "Moonee Valley City Council: councillors and party memberships",
+    "url": "https://mvcc.vic.gov.au/my-council/councillors/"
    },
    {
     "label": "Campaign page",
@@ -2481,19 +2489,23 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/john-barnes",
-  "bio": "Moonee Valley City councillor for Buckley Ward, and a former Essendon ruckman who played in the club's 2000 premiership side. He has lived in the Essendon and Moonee Valley area for 39 years.",
+  "bio": "Moonee Valley City councillor for Buckley Ward, elected in 2024, and a former AFL ruckman who played in Essendon's 2000 premiership side after eight seasons at Geelong. Joined One Nation in August 2026, according to the council's register of party memberships.",
   "sources": [
+   {
+    "label": "Moonee Valley City Council: councillors and party memberships",
+    "url": "https://mvcc.vic.gov.au/my-council/councillors/"
+   },
+   {
+    "label": "Tally Room: Moonee Valley council election, 2024",
+    "url": "https://www.tallyroom.com.au/archive/viccouncil2024/mooneevalley2024"
+   },
+   {
+    "label": "Essendon FC past players: John Barnes",
+    "url": "https://essendonfcpastplayers.com.au/past-player-profiles/listing/barnes-john/"
+   },
    {
     "label": "One Nation candidate profile",
     "url": "https://vic.onenation.org.au/john-barnes"
-   },
-   {
-    "label": "VEC: Moonee Valley councillors",
-    "url": "https://www.vec.vic.gov.au/electoral-boundaries/local-councils/moonee-valley-city-council"
-   },
-   {
-    "label": "Essendon FC past players",
-    "url": "https://essendonfcpastplayers.com.au/past-player-profiles/?p=1328"
    }
   ],
   "reviewed": false,
@@ -2508,12 +2520,12 @@
   "name": "Katerine Theodosis",
   "party": "Labor",
   "status": "announced",
-  "website": "https://www.viclabor.org.au/our-team/katerine-theodosis",
+  "website": "https://www.viclabor.org.au/our-team/kat-theodosis",
   "bio": "Merri-bek City councillor for Westbreen Ward, elected in 2024. She went to school at Strathmore Secondary College and describes herself as the daughter of Greek migrants and a lifelong local of Melbourne's north-west.",
   "sources": [
    {
     "label": "Victorian Labor candidate profile",
-    "url": "https://www.viclabor.org.au/our-team/katerine-theodosis"
+    "url": "https://www.viclabor.org.au/our-team/kat-theodosis"
    },
    {
     "label": "Merri-bek 2024 election results",
@@ -2553,7 +2565,7 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.oscaryildiz.com.au/",
-  "bio": "Merri-bek City councillor for Pascoe Vale South Ward, first elected in 2008 when the council was still called Moreland. He has twice been mayor and has also served as deputy mayor, and describes a background in teaching and business.",
+  "bio": "Merri-bek City councillor for Pascoe Vale South Ward, first elected in 2008 when the council was still called Moreland. Has twice been mayor and has also served as deputy mayor, and describes a background in teaching and business. Ran for Pascoe Vale as an independent at the 2018 state election, finishing second with 41.4% after preferences.",
   "sources": [
    {
     "label": "Merri-bek councillor profile",
@@ -2566,6 +2578,10 @@
    {
     "label": "Campaign website",
     "url": "https://www.oscaryildiz.com.au/"
+   },
+   {
+    "label": "Wikipedia: electoral results for Pascoe Vale (2018)",
+    "url": "https://en.wikipedia.org/wiki/Electoral_results_for_the_district_of_Pascoe_Vale"
    }
   ],
   "reviewed": false,
@@ -2581,8 +2597,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/tommy-le-deux",
-  "bio": null,
-  "sources": [],
+  "bio": "Lives and works in Essendon, in financial services and part time at the Laurel Hotel in Ascot Vale. Ran for Moonee Valley City Council in Woodlands Ward in 2024, listed as an independent Liberal; the party's profile describes a renter raised in a small-business family.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/tommy-le-deux"
+   },
+   {
+    "label": "Tally Room: Moonee Valley council election, 2024",
+    "url": "https://www.tallyroom.com.au/archive/viccouncil2024/mooneevalley2024"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
