@@ -485,8 +485,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://alisonmarchantmp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Bellarine, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Alison Marchant MP",
+    "url": "https://alisonmarchantmp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Bellarine results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bellarine-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -500,8 +509,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/callum-whitehead",
-  "bio": null,
-  "sources": [],
+  "bio": "Raised in Shepparton and now lives in Leopold.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/callum-whitehead"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -515,8 +529,13 @@
   "party": "Socialist Alliance",
   "status": "announced",
   "website": "https://socialist-alliance.org/candidates/dom-williams-bellarine",
-  "bio": null,
-  "sources": [],
+  "bio": "A Deakin University student who works part time as a cleaner, and helped organise School Strike 4 Climate at high school.",
+  "sources": [
+   {
+    "label": "Socialist Alliance candidate profile",
+    "url": "https://socialist-alliance.org/candidates/dom-williams-bellarine"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -530,8 +549,13 @@
   "party": "Family First",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "Was also Family First's candidate for Bellarine in 2022, winning 2.2% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Bellarine results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bellarine-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -545,8 +569,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/mitch-pope",
-  "bio": null,
-  "sources": [],
+  "bio": "A local community organiser and environment and social justice advocate.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/mitch-pope"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -560,8 +589,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/ronan-keogh",
-  "bio": null,
-  "sources": [],
+  "bio": "The party's profile gives no biographical details, and we couldn't find any elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/ronan-keogh"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6067,8 +6101,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/alex-breskin",
-  "bio": null,
-  "sources": [],
+  "bio": "A Mordialloc software developer who has been treasurer, vice-president and acting president of the Kingston Residents Association.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/alex-breskin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6097,8 +6136,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/mahee-hossain",
-  "bio": null,
-  "sources": [],
+  "bio": "Born in Dandenong and a lifelong resident of south-east Melbourne; a software engineer and Finance Sector Union delegate.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/mahee-hossain"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6127,8 +6171,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/paul-ohalloran",
-  "bio": null,
-  "sources": [],
+  "bio": "Raised in Mordialloc and still lives locally; spent decades working for Victoria Police.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/paul-ohalloran"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6142,8 +6191,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Mordialloc 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/mordialloc2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6157,8 +6211,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.timrichardsonmp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Mordialloc since 2014, who lives in Chelsea.",
+  "sources": [
+   {
+    "label": "Tim Richardson MP",
+    "url": "https://www.timrichardsonmp.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6848,8 +6907,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/bailey-mccracken",
-  "bio": null,
-  "sources": [],
+  "bio": "A boilermaker and unionist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/bailey-mccracken"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6863,8 +6927,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/jill-nambu",
-  "bio": null,
-  "sources": [],
+  "bio": "A school councillor and community volunteer raising a family in Hampton Park, who works in the disability sector.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/jill-nambu"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6878,8 +6947,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Narre Warren South 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/nwsth2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6893,8 +6967,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/norliah-peterson",
-  "bio": null,
-  "sources": [],
+  "bio": "A music teacher, music school owner and public health advocate who has lived in Narre Warren for more than 20 years.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/norliah-peterson"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6908,8 +6987,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://scottwatson.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in Lynbrook for more than 20 years and has been president of the Lynbrook Residents Association. Running as an independent.",
+  "sources": [
+   {
+    "label": "Campaign website: About Scott",
+    "url": "https://scottwatson.com.au/aboutscott"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6923,8 +7007,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/stefan-koomen",
-  "bio": null,
-  "sources": [],
+  "bio": "Mayor of Casey, who has worked as a truck driver, business manager and government advisor, and has a commerce degree.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/stefan-koomen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7842,8 +7931,13 @@
   "party": "The Republican",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Point Cook 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/pointcook2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7857,8 +7951,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/markgrech/",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in the City of Wyndham for 40 years and lives in Point Cook.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/markgrech/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7872,8 +7971,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/mathew-hilakari",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Point Cook since 2022, and Parliamentary Secretary for Education.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/mathew-hilakari"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7887,8 +7991,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ponraj-krishna-pandi",
-  "bio": null,
-  "sources": [],
+  "bio": "An IT consultant, first-generation migrant and community organiser in Point Cook.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/ponraj-krishna-pandi"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7902,8 +8011,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/raja-reddy",
-  "bio": null,
-  "sources": [],
+  "bio": "A local small business owner and community volunteer. Was the Liberal candidate for Laverton in 2022, winning 22.2% of first preferences.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/raja-reddy"
+   },
+   {
+    "label": "VEC: 2022 Laverton results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/laverton-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7917,8 +8035,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/taylor-laine",
-  "bio": null,
-  "sources": [],
+  "bio": "A hairdresser who has lived in Melbourne's west for five years.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/taylor-laine"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
