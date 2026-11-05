@@ -3599,8 +3599,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/jacky-sun",
-  "bio": null,
-  "sources": [],
+  "bio": "A local finance professional and CPA, and a community volunteer.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/jacky-sun"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3614,8 +3619,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://johnmullahy.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Glen Waverley since 2022.",
+  "sources": [
+   {
+    "label": "John Mullahy MP",
+    "url": "https://johnmullahy.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3629,8 +3639,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/nicholas-siow",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Glen Waverley local.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/nicholas-siow"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3644,8 +3659,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/toyo-white",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Forest Hill local and community organiser who has served on council environmental bodies and was part of the 'Stop Woodside Monash' campaign.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/toyo-white"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7561,8 +7581,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/hamza-al-katranji",
-  "bio": null,
-  "sources": [],
+  "bio": "A healthcare professional with more than two decades' experience, including eight years in Victoria's public hospitals, and a renter.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/hamza-al-katranji"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7591,8 +7616,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/loki-sangarya",
-  "bio": null,
-  "sources": [],
+  "bio": "An engineer, policy researcher and unionist who lives in Reservoir.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/loki-sangarya"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7606,8 +7636,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/nathan-lambert",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Preston, and Parliamentary Secretary for Children and for Climate Action. A former Victorian public servant who worked on forestry, energy and climate change; grew up in regional Victoria and lives in central Preston.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/nathan-lambert"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7636,8 +7671,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/serena-ashmore",
-  "bio": null,
-  "sources": [],
+  "bio": "A Reservoir resident of seven years who works in the mental health sector, and an activist and unionist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/serena-ashmore"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7651,8 +7691,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.zhengchin.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Has a PhD in urban planning and has campaigned with the Save the Preston Market action group. Running as a progressive independent.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.zhengchin.com/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7876,8 +7921,17 @@
   "party": "Independent",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "From Ararat, and also ran for Ripon as an independent in 2022.",
+  "sources": [
+   {
+    "label": "Stawell Times: Another candidate enters the race",
+    "url": "https://www.stawelltimes.com.au/another-candidate-enters-the-race-2026-06-13"
+   },
+   {
+    "label": "VEC: 2022 Ripon results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/ripon-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7906,8 +7960,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Ripon 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/ripon2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7921,8 +7980,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://vic.nationals.org.au/candidates-jo-armstrong/",
-  "bio": null,
-  "sources": [],
+  "bio": "A Tatyoon farmer and Ararat Rural City councillor of ten years, and a former mayor of Ararat.",
+  "sources": [
+   {
+    "label": "The Nationals candidate profile",
+    "url": "https://vic.nationals.org.au/candidates-jo-armstrong/"
+   },
+   {
+    "label": "Times News Group: Nats name former Ararat mayor as Ripon candidate",
+    "url": "https://timesnewsgroup.com.au/ballarat/news/nats-name-former-ararat-mayor-as-ripon-candidate/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7936,8 +8004,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.marthahaylett.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Ripon since 2022, who grew up in central Victoria.",
+  "sources": [
+   {
+    "label": "Wikipedia: Martha Haylett",
+    "url": "https://en.wikipedia.org/wiki/Martha_Haylett"
+   },
+   {
+    "label": "Martha Haylett MP",
+    "url": "https://www.marthahaylett.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7951,8 +8028,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/megan-read",
-  "bio": null,
-  "sources": [],
+  "bio": "Born in Creswick and raised in Ballarat, and now lives on a family farm near Beaufort. Has campaigned on the renewable energy infrastructure rollout and supported families through the Streatham–Skipton bushfire recovery.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/megan-read"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7966,8 +8048,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/taylah-brennan-jones",
-  "bio": null,
-  "sources": [],
+  "bio": "A young Ripon resident involved in an Ararat community initiative creating youth-focused events and opportunities.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/taylah-brennan-jones"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7981,8 +8068,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/tim-drylie",
-  "bio": null,
-  "sources": [],
+  "bio": "A Hepburn Shire councillor and former mayor, whose work helps households and small businesses cut their energy costs.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/tim-drylie"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7996,8 +8088,13 @@
   "party": "Independent",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Ripon 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/ripon2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
