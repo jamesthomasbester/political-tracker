@@ -959,8 +959,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/brenton-baldwin",
-  "bio": null,
-  "sources": [],
+  "bio": "Born and raised in Bendigo, in a working-class family.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/brenton-baldwin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -974,8 +979,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.facebook.com/p/David-Hutchings-for-Bendigo-West-61593083529132/",
-  "bio": null,
-  "sources": [],
+  "bio": "As of 5 November 2026 the Nationals' page for this candidate shows another candidate's biography, and we couldn't find one elsewhere.",
+  "sources": [
+   {
+    "label": "The Nationals candidate page",
+    "url": "https://vic.nationals.org.au/candidates-david-hutchings/"
+   },
+   {
+    "label": "Tally Room: Bendigo West 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/bendigowest2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1004,8 +1018,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/liza-shaw",
-  "bio": null,
-  "sources": [],
+  "bio": "A community health worker and climate advocate who runs a small fruit farm at Muckleford, and has lived across Bendigo West and Mount Alexander for more than a decade.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/liza-shaw"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1019,8 +1038,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/tayne-shalevski",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in and lives in the Bendigo West electorate; a building company foreman who has worked in construction across regional Victoria.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/tayne-shalevski"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1560,8 +1584,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/baris-duzova",
-  "bio": null,
-  "sources": [],
+  "bio": "A Glenroy law student who works in retail and is a Justice of the Peace. Was also the Liberal candidate for Broadmeadows in 2022, winning 23.1% of first preferences.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/baris-duzova"
+   },
+   {
+    "label": "VEC: 2022 Broadmeadows results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/broadmeadows-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1606,8 +1639,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/kathleen-matthews-ward",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Broadmeadows, who held the seat at the 2022 election. Studied public health and worked as a policy adviser on disability, ageing and care before parliament.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/kathleen-matthews-ward"
+   },
+   {
+    "label": "VEC: 2022 Broadmeadows results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/broadmeadows-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1621,8 +1663,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/maryam-nasim",
-  "bio": null,
-  "sources": [],
+  "bio": "A university student and community advocate who grew up in Melbourne's northern suburbs.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/maryam-nasim"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1636,8 +1683,17 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/mutullah-can-yolbulan",
-  "bio": null,
-  "sources": [],
+  "bio": "Moved to Australia from Türkiye in 2013 and works as an application developer, living in Jacana. Was the Victorian Socialists candidate for Greenvale in 2022, winning 6.9% of first preferences.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/mutullah-can-yolbulan"
+   },
+   {
+    "label": "VEC: 2022 Greenvale results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/greenvale-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1651,8 +1707,13 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/rachel-unicomb",
-  "bio": null,
-  "sources": [],
+  "bio": "Was the Animal Justice candidate for Preston in 2022, winning 2.1% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Preston results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/preston-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1666,8 +1727,17 @@
   "party": "Socialist Alliance",
   "status": "announced",
   "website": "https://socialist-alliance.org/candidates/sue-bolton-broadmeadows",
-  "bio": null,
-  "sources": [],
+  "bio": "A Merri-bek City councillor in a fourth term and a long-time socialist activist. Ran for Pascoe Vale as an independent in 2022, winning 4.2% of first preferences.",
+  "sources": [
+   {
+    "label": "Socialist Alliance candidate profile",
+    "url": "https://socialist-alliance.org/candidates/sue-bolton-broadmeadows"
+   },
+   {
+    "label": "VEC: 2022 Pascoe Vale results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/pascoe-vale-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3954,8 +4024,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/andy-pobjoy",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Geelong resident and small business owner.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/andy-pobjoy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3969,8 +4044,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/bree-vanderpol",
-  "bio": null,
-  "sources": [],
+  "bio": "A minimum-wage worker.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/bree-vanderpol"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3984,8 +4064,13 @@
   "party": "Socialist Alliance",
   "status": "announced",
   "website": "https://socialist-alliance.org/candidates/brenden-grull-geelong",
-  "bio": null,
-  "sources": [],
+  "bio": "A painter and decorator who has campaigned locally on library services, the environment and public housing.",
+  "sources": [
+   {
+    "label": "Socialist Alliance candidate profile",
+    "url": "https://socialist-alliance.org/candidates/brenden-grull-geelong"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3999,8 +4084,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/chris-couzens",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Geelong since 2014, and Parliamentary Secretary for First Peoples.",
+  "sources": [
+   {
+    "label": "Victorian Labor profile",
+    "url": "https://www.viclabor.org.au/our-team/chris-couzens"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4014,8 +4104,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/emilie-flynn",
-  "bio": null,
-  "sources": [],
+  "bio": "A climate advocate and former teacher from Geelong West who has worked on community-led climate action.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/emilie-flynn"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5094,8 +5189,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/donnasouthern/",
-  "bio": null,
-  "sources": [],
+  "bio": "A third-generation western suburbs local who has raised a son in a single-income family.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/donnasouthern/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5109,8 +5209,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/jack-chakoma",
-  "bio": null,
-  "sources": [],
+  "bio": "Came to Australia young and lives in Truganina; has worked supporting victims of family violence and housing insecurity.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/jack-chakoma"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5124,8 +5229,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/joyce-mcdonald",
-  "bio": null,
-  "sources": [],
+  "bio": "A young Kororoit local and trans woman.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/joyce-mcdonald"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5139,8 +5249,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.lubagrigorovitch.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Kororoit, who held the seat at the 2022 election, and Minister for Youth, Carers and Volunteers. Came to parliament from the union movement.",
+  "sources": [
+   {
+    "label": "Luba Grigorovitch MP",
+    "url": "https://www.lubagrigorovitch.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Kororoit results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/kororoit-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5154,8 +5273,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/rayan-hassan",
-  "bio": null,
-  "sources": [],
+  "bio": "A youth worker who has studied, lived and worked in Melbourne's west for many years.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/rayan-hassan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -11088,7 +11212,7 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ben-hocking",
-  "bio": "A long-time local who works in surveillance, as a union delegate, after working as a journalist.",
+  "bio": "A long-time local who works in surveillance and is a union delegate there; previously a journalist.",
   "sources": [
    {
     "label": "Greens candidate profile",
