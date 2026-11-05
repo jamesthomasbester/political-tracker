@@ -5,8 +5,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://votecommunity.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://votecommunity.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -20,8 +25,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/andrew-cook",
-  "bio": null,
-  "sources": [],
+  "bio": "A businessman whose family history and childhood are tied to the area.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/andrew-cook"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -35,8 +45,21 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/colleen-bolger",
-  "bio": null,
-  "sources": [],
+  "bio": "A union delegate and lawyer for people with asbestosis and other occupational diseases. Was the Victorian Socialists candidate for Melbourne in 2022 (5.5%) and at the 2023 Warrandyte by-election (3.8%).",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/colleen-bolger"
+   },
+   {
+    "label": "VEC: 2022 Melbourne results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melbourne-district-results"
+   },
+   {
+    "label": "VEC: 2023 Warrandyte by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/warrandyte-district-by-election-results/results-by-district/warrandyte-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -65,8 +88,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.georgie4albertpark.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Also ran for Albert Park as an independent in 2022, winning 5.9% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Albert Park results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/albert-park-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -80,8 +108,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://ninataylormp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Albert Park, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Nina Taylor MP",
+    "url": "https://ninataylormp.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Albert Park results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/albert-park-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -95,8 +132,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/sonya-semmens",
-  "bio": null,
-  "sources": [],
+  "bio": "Born and raised in Dandenong, and now lives in the bayside area with a blended family of four children.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/sonya-semmens"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -798,8 +840,13 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://vic.nationals.org.au/candidates-andrew-lethlean/",
-  "bio": null,
-  "sources": [],
+  "bio": "Was the Nationals' candidate for the federal seat of Bendigo, according to the party's page.",
+  "sources": [
+   {
+    "label": "The Nationals candidate page",
+    "url": "https://vic.nationals.org.au/candidates-andrew-lethlean/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -828,8 +875,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/denali-norsen",
-  "bio": null,
-  "sources": [],
+  "bio": "The party's profile gives no biographical details, and we couldn't find any elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/denali-norsen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -843,8 +895,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.lizwright4bendigoeast.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.lizwright4bendigoeast.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -858,8 +915,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/michael-tolhurst",
-  "bio": null,
-  "sources": [],
+  "bio": "A Bendigo civil engineer and Australian Services Union member. Was also the Greens candidate for Bendigo East in 2022, winning 8.7% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/michael-tolhurst"
+   },
+   {
+    "label": "VEC: 2022 Bendigo East results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/bendigo-east-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -873,8 +939,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.facebook.com/timforbendigoeast",
-  "bio": null,
-  "sources": [],
+  "bio": "A Bendigo teacher who lives in Spring Gully, and grew up in a single-parent household.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/tim-rickwood"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6138,8 +6209,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/binoy-zacharias",
-  "bio": null,
-  "sources": [],
+  "bio": "A self-employed parent, community worker, carer and disability rights advocate who has lived in Mill Park for 18 years.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/binoy-zacharias"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6153,8 +6229,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/elizabeth-nealy",
-  "bio": null,
-  "sources": [],
+  "bio": "A Mill Park mum, a teacher in Melbourne's north for 20 years, and a councillor.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/elizabeth-nealy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6183,8 +6264,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jesse-lambourn",
-  "bio": null,
-  "sources": [],
+  "bio": "A public school teacher and unionist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jesse-lambourn"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6198,8 +6284,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/joel-drysdale",
-  "bio": null,
-  "sources": [],
+  "bio": "A publican, brewer and small business owner, raised in regional Victoria, who lives in Epping.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/joel-drysdale"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10495,8 +10586,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/chris-meagher",
-  "bio": null,
-  "sources": [],
+  "bio": "A Ballarat local, unionist and long-term emergency services volunteer.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/chris-meagher"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10510,8 +10606,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ellen-burns",
-  "bio": null,
-  "sources": [],
+  "bio": "A sustainability educator and food security advocate who runs Smart Living Ballarat and The Hidden Orchard. Was also the Greens candidate for Wendouree in 2022, winning 10.4% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/ellen-burns"
+   },
+   {
+    "label": "VEC: 2022 Wendouree results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/wendouree-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10525,8 +10630,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/gav-ronan",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up on a family farm outside Ballarat; a businessman with experience in IT, accounting and business management.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/gav-ronan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -10540,8 +10650,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.julianaaddison.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Wendouree since November 2018.",
+  "sources": [
+   {
+    "label": "Juliana Addison MP",
+    "url": "https://www.julianaaddison.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
