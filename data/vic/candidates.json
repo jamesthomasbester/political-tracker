@@ -1821,8 +1821,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/angel-dolejsi",
-  "bio": null,
-  "sources": [],
+  "bio": "Works as a national operations manager.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/angel-dolejsi"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1836,8 +1841,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.davidsouthwick.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Caulfield since 2010, who has held several shadow ministries including police, transport infrastructure and major projects.",
+  "sources": [
+   {
+    "label": "Wikipedia: David Southwick",
+    "url": "https://en.wikipedia.org/wiki/David_Southwick"
+   },
+   {
+    "label": "David Southwick MP",
+    "url": "https://www.davidsouthwick.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1866,8 +1880,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/malak-ababneh",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong resident of south-east Melbourne with a background in healthcare, now a history student at Monash University.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/malak-ababneh"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1896,8 +1915,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/mikaela-stafrace",
-  "bio": null,
-  "sources": [],
+  "bio": "A Caulfield local of nearly two decades who moved from a legal career into the not-for-profit sector, founding an organisation that helps vulnerable women into jobs through TAFE.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/mikaela-stafrace"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3869,8 +3893,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/clive-crosby",
-  "bio": null,
-  "sources": [],
+  "bio": "A Hawthorn local and regular public transport user.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/clive-crosby"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3884,8 +3913,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.johnpesutto.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Hawthorn since 2022, having also held the seat from 2014 to 2018, and a lawyer. Was Leader of the Opposition and Victorian Liberal leader from December 2022 to December 2024.",
+  "sources": [
+   {
+    "label": "Wikipedia: John Pesutto",
+    "url": "https://en.wikipedia.org/wiki/John_Pesutto"
+   },
+   {
+    "label": "John Pesutto MP",
+    "url": "https://www.johnpesutto.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3899,8 +3937,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/kylie-rocha",
-  "bio": null,
-  "sources": [],
+  "bio": "Has lived in the Hawthorn area for 15 years.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/kylie-rocha"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3944,8 +3987,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/tess-mcenearney",
-  "bio": null,
-  "sources": [],
+  "bio": "A Hawthorn local who works in medical research and is completing a PhD in neurodegeneration.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/tess-mcenearney"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7057,8 +7105,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/angelica-panopoulos",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong resident of Melbourne's northern suburbs, and a refugee rights activist who went on to serve as a Merri-bek councillor and mayor.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/angelica-panopoulos"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7072,8 +7125,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.anthonycianflonemp.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Pascoe Vale since 2022. A lifelong local who grew up in Coburg, the son of migrant parents, and a former local Citizen of the Year.",
+  "sources": [
+   {
+    "label": "Anthony Cianflone MP",
+    "url": "https://www.anthonycianflonemp.com.au/"
+   },
+   {
+    "label": "Wikipedia: Anthony Cianflone",
+    "url": "https://en.wikipedia.org/wiki/Anthony_Cianflone"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7087,8 +7149,13 @@
   "party": "Socialist Alliance",
   "status": "announced",
   "website": "https://socialist-alliance.org/candidates/jacob-andrewartha-pascoe-vale",
-  "bio": null,
-  "sources": [],
+  "bio": "A childcare worker, union member and long-time activist, involved in campaigns for public housing, climate justice and Palestine solidarity.",
+  "sources": [
+   {
+    "label": "Socialist Alliance candidate profile",
+    "url": "https://socialist-alliance.org/candidates/jacob-andrewartha-pascoe-vale"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7117,8 +7184,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/yasemin-shamsili",
-  "bio": null,
-  "sources": [],
+  "bio": "Lives and works in the electorate, and describes 15 years as a socialist and community activist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/yasemin-shamsili"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7267,8 +7339,13 @@
   "party": "Citizens Party",
   "status": "announced",
   "website": "https://vic.citizensparty.org.au/brenton-carbins",
-  "bio": null,
-  "sources": [],
+  "bio": "Describes more than thirty years of work across business, technology and the public sector.",
+  "sources": [
+   {
+    "label": "Citizens Party candidate profile",
+    "url": "https://vic.citizensparty.org.au/brenton-carbins"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7282,8 +7359,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/hutch-hussein",
-  "bio": null,
-  "sources": [],
+  "bio": "Lives on the coast with two young children, and has worked as a social worker, advocate and deputy chief executive, supporting young people and people experiencing family violence.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/hutch-hussein"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7297,8 +7379,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/jesse-holden",
-  "bio": null,
-  "sources": [],
+  "bio": "A Surf Coast local who has worked on climate and biodiversity programs with communities and governments.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/jesse-holden"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7312,8 +7399,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/lula-tolley",
-  "bio": null,
-  "sources": [],
+  "bio": "A student who works two jobs, in an office and in retail.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/lula-tolley"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7327,8 +7419,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.richardriordan.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Polwarth since winning the October 2015 by-election, and a businessman. Went to school at Trinity College Colac.",
+  "sources": [
+   {
+    "label": "Wikipedia: Richard Riordan (Australian politician)",
+    "url": "https://en.wikipedia.org/wiki/Richard_Riordan_(Australian_politician)"
+   },
+   {
+    "label": "Richard Riordan MP",
+    "url": "https://www.richardriordan.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
