@@ -2202,8 +2202,17 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://votecaroline.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Also ran for Clarinda as an independent in 2022, winning 7.8% of first preferences.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Clarinda results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/clarinda-district-results"
+   },
+   {
+    "label": "Campaign website",
+    "url": "https://votecaroline.com/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2217,8 +2226,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/conor-boyd-eedle",
-  "bio": null,
-  "sources": [],
+  "bio": "A local renter, public servant and union member.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/conor-boyd-eedle"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2247,8 +2261,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/john-paganis",
-  "bio": null,
-  "sources": [],
+  "bio": "A senior journalist and Monash University graduate whose family lives in Clarinda.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/john-paganis"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2262,8 +2281,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/kit-message",
-  "bio": null,
-  "sources": [],
+  "bio": "A Clayton renter studying science at Monash University.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/kit-message"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2277,8 +2301,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Clarinda 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/clarinda2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2292,8 +2321,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://mengheangtak.org.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Clarinda, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Clarinda results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/clarinda-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3222,8 +3256,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/alysia-regan",
-  "bio": null,
-  "sources": [],
+  "bio": "Works in the disability sector while studying health, after working in government in emergency management and family services. A Greens candidate of the same name stood in Sandringham in 2022, winning 14.7% of first preferences.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/alysia-regan"
+   },
+   {
+    "label": "VEC: 2022 Sandringham results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sandringham-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3237,8 +3280,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.annabellecleeland.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Nationals member for Euroa, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Annabelle Cleeland MP",
+    "url": "https://www.annabellecleeland.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Euroa results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/euroa-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3252,8 +3304,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/julian-kelly",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/julian-kelly"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3312,8 +3369,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/zoe-lyle",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in Shepparton.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/zoe-lyle"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5613,8 +5675,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/davydd-griffiths",
-  "bio": null,
-  "sources": [],
+  "bio": "A local dad, former teacher and small business owner.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/davydd-griffiths"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5628,8 +5695,17 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://ellensandell.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Greens member for Melbourne, who held the seat at the 2022 election.",
+  "sources": [
+   {
+    "label": "Ellen Sandell MP",
+    "url": "https://ellensandell.com/"
+   },
+   {
+    "label": "VEC: 2022 Melbourne results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melbourne-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5643,8 +5719,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jordan-van-den-lamb",
-  "bio": null,
-  "sources": [],
+  "bio": "Runs the website shitrentals.org and posts online as 'purplepingers', documenting poor rental housing.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jordan-van-den-lamb"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5658,8 +5739,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.mathewclarke.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A security specialist who founded and runs Melbourne Writers, a community for writers and creatives.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://www.mathewclarke.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5704,8 +5790,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/rafael-camillo",
-  "bio": null,
-  "sources": [],
+  "bio": "A long-time CBD resident who first came to Melbourne from Brazil as an international student nearly two decades ago.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/rafael-camillo"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5719,8 +5810,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Tally Room: Melbourne 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/melbourne2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5734,8 +5830,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://rowantuckfield.vote/",
-  "bio": null,
-  "sources": [],
+  "bio": "Running as an independent. The campaign website gives no biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://rowantuckfield.vote/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9413,8 +9514,13 @@
   "party": "Socialist Alliance",
   "status": "announced",
   "website": "https://socialist-alliance.org/candidates/freya-hedley-south-barwon",
-  "bio": null,
-  "sources": [],
+  "bio": "A trans woman who works in tech support and hospitality and volunteers at a homeless service in Geelong.",
+  "sources": [
+   {
+    "label": "Socialist Alliance candidate profile",
+    "url": "https://socialist-alliance.org/candidates/freya-hedley-south-barwon"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9428,8 +9534,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/izzy-scherrer",
-  "bio": null,
-  "sources": [],
+  "bio": "A Geelong teacher, women's health advocate and community organiser.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/izzy-scherrer"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9458,8 +9569,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/libby-pettit",
-  "bio": null,
-  "sources": [],
+  "bio": "Born, raised and educated in Geelong; a former national champion athlete who built a global business.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/libby-pettit"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9473,8 +9589,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/madilyn-gorman",
-  "bio": null,
-  "sources": [],
+  "bio": "A mental health worker and social worker of close to 20 years in the public health system, and a union delegate. Grew up in Geelong.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/madilyn-gorman"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -9488,8 +9609,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/rebecca-thistleton",
-  "bio": null,
-  "sources": [],
+  "bio": "An Armstrong Creek local and former community newspaper journalist. Was Labor's candidate for Melbourne in 2022, winning 30.7% of first preferences.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/rebecca-thistleton"
+   },
+   {
+    "label": "VEC: 2022 Melbourne results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/melbourne-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
