@@ -2106,8 +2106,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/beth-grimshaw",
-  "bio": null,
-  "sources": [],
+  "bio": "A disability support worker and lifelong renter in Melbourne's outer east.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/beth-grimshaw"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2121,8 +2126,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.dave4croydon.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A Croydon South local who works in the public sector, with experience across housing and homelessness and energy. Running as a community independent.",
+  "sources": [
+   {
+    "label": "Campaign website: About",
+    "url": "https://www.dave4croydon.com.au/about"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2151,8 +2161,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/lini-fernando",
-  "bio": null,
-  "sources": [],
+  "bio": "A lawyer with experience across environmental, anti-corruption and human rights law, and a migrant raising a young family in Croydon.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/lini-fernando"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2166,8 +2181,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/richard-farr",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Croydon local who grew up in the area.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/richard-farr"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -2181,8 +2201,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/toby-wooldridge",
-  "bio": null,
-  "sources": [],
+  "bio": "A Croydon resident who works as a demographer studying population change, and coaches tennis at the Croydon Tennis Club.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/toby-wooldridge"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3730,8 +3755,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/frank-schiefler",
-  "bio": null,
-  "sources": [],
+  "bio": "A former Australian Army soldier who has also worked in government, and bought a first home in the area.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/frank-schiefler"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3745,8 +3775,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/isaac-willoughby",
-  "bio": null,
-  "sources": [],
+  "bio": "A musician, teacher and Mornington Peninsula local.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/isaac-willoughby"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3760,8 +3795,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/michael-denman",
-  "bio": null,
-  "sources": [],
+  "bio": "A Crib Point local of five years who grew up on the Mornington Peninsula, and has worked in the NDIS sector for several years.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/michael-denman"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -3775,8 +3815,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.paulmercurio.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Hastings since 2022. Before politics an actor, dancer and choreographer, best known for the lead role in Strictly Ballroom (1992) and as a judge on Dancing with the Stars.",
+  "sources": [
+   {
+    "label": "Paul Mercurio MP",
+    "url": "https://www.paulmercurio.com.au/"
+   },
+   {
+    "label": "Wikipedia: Paul Mercurio",
+    "url": "https://en.wikipedia.org/wiki/Paul_Mercurio"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7293,8 +7342,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/angelica-di-camillo",
-  "bio": null,
-  "sources": [],
+  "bio": "An environmental engineer and St Kilda East local.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/angelica-di-camillo"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7308,8 +7362,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/clayton-doueihi",
-  "bio": null,
-  "sources": [],
+  "bio": "A hospitality and retail worker, a member of the United Workers Union, and a community activist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/clayton-doueihi"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7323,8 +7382,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/meghan-hopper",
-  "bio": null,
-  "sources": [],
+  "bio": "Stonnington City councillor for Como Ward, and previously a mayor and councillor in Melbourne's inner north. Describes experience as a local government manager, board director and academic.",
+  "sources": [
+   {
+    "label": "City of Stonnington: Cr Meghan Hopper",
+    "url": "https://www.stonnington.vic.gov.au/About/About-Council/Mayor-and-Councillors/Cr-Meghan-Hopper-PhD"
+   },
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/meghan-hopper"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7338,8 +7406,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.rachelwestaway.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Prahran since winning the February 2025 by-election. Previously a senior member of the Administrative Appeals Tribunal for many years.",
+  "sources": [
+   {
+    "label": "Rachel Westaway MP",
+    "url": "https://www.rachelwestaway.com.au/"
+   },
+   {
+    "label": "Wikipedia: Rachel Westaway",
+    "url": "https://en.wikipedia.org/wiki/Rachel_Westaway"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
