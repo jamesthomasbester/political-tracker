@@ -536,8 +536,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/alex-vangalen",
-  "bio": null,
-  "sources": [],
+  "bio": "A Wodonga local of 30 years who works as a behaviour support practitioner with people with disabilities, and a member of the Australian Services Union.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/alex-vangalen"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -566,8 +571,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/graham-parton",
-  "bio": null,
-  "sources": [],
+  "bio": "Retired after a career in human resources and environmental management. Works as a tour guide at the Old Beechworth Gaol and is writing biographies of local residents.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/graham-parton"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -596,8 +606,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://drlachiemckeeman.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "A GP in Wodonga who has lived in north-east Victoria since 2013 and now lives on a farm at Wooragee, where he volunteers with the CFA. Plays football for Yackandandah and sits on the club's committee.",
+  "sources": [
+   {
+    "label": "Campaign website",
+    "url": "https://drlachiemckeeman.com.au/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -611,8 +626,17 @@
   "party": "Animal Justice",
   "status": "announced",
   "website": "https://vic.animaljusticeparty.org/mike-fuery",
-  "bio": null,
-  "sources": [],
+  "bio": "A paramedic of 39 years who had lived in Wodonga for 27 years when profiled in 2022. Was also the Animal Justice candidate for Benambra in 2022.",
+  "sources": [
+   {
+    "label": "Vote Climate One: 2022 candidate profile",
+    "url": "https://voteclimateone.org.au/candidate-state/fuery-mike-2022-vic/"
+   },
+   {
+    "label": "VEC: 2022 Benambra results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/benambra-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -626,8 +650,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/ollie-young",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/ollie-young"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -641,8 +670,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/steve-martin",
-  "bio": null,
-  "sources": [],
+  "bio": "A Wodonga engineer who has worked on infrastructure projects across Victoria, including highway upgrades, and in the housing sector.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/steve-martin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -656,8 +690,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "A Liberal Democrats member of the Legislative Council for Northern Victoria from 2018 to 2022, and before that a City of Wodonga councillor.",
+  "sources": [
+   {
+    "label": "Wikipedia: Tim Quilty",
+    "url": "https://en.wikipedia.org/wiki/Tim_Quilty"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5104,8 +5143,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/AliCupperIndependent/",
-  "bio": null,
-  "sources": [],
+  "bio": "Independent member for Mildura from 2018 to 2022, the first woman to hold the seat. Before that a Mildura Rural City councillor from 2013, twice deputy mayor, and a candidate for Mildura in 2010 (for Labor) and 2014 (as an independent).",
+  "sources": [
+   {
+    "label": "Wikipedia: Ali Cupper",
+    "url": "https://en.wikipedia.org/wiki/Ali_Cupper"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5134,8 +5178,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.jadebenham.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Nationals member for Mildura since 2022. Born in Swan Hill, and mayor of Swan Hill Rural City Council before entering parliament.",
+  "sources": [
+   {
+    "label": "Jade Benham MP",
+    "url": "https://www.jadebenham.com.au/"
+   },
+   {
+    "label": "Wikipedia: Jade Benham",
+    "url": "https://en.wikipedia.org/wiki/Jade_Benham"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5149,8 +5202,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/katie-clements",
-  "bio": null,
-  "sources": [],
+  "bio": "A senior high school teacher and Mildura Rural City councillor, who moved to Mildura 25 years ago.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/katie-clements"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5164,8 +5222,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/renee-nayef",
-  "bio": null,
-  "sources": [],
+  "bio": "Spent much of a childhood in Robinvale, where grandparents had migrated to pick grapes.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/renee-nayef"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5179,8 +5242,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/stella-zigouras",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor's candidate for Mildura in 2022 as well. Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "VEC: 2022 Mildura results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/mildura-district-results"
+   },
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/stella-zigouras"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
