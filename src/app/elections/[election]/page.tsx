@@ -1,7 +1,9 @@
 import { isOpenEndedSearch, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStateElection, latestContests, officialListStatus, stateCandidates, stateDistricts, stateMembers, statePostcodeDistricts } from "@/lib/state";
+import { getStateElection, latestContests, officialListStatus, resultsStatus, stateCandidates, stateDistricts, stateMembers, statePostcodeDistricts, stateResults } from "@/lib/state";
+import { seatTally } from "@/lib/vec-results";
+import { displayName } from "@/lib/format";
 import { formatDate, party, residentShare, slugify, formatMargin } from "@/lib/format";
 import { BarList, Callout, Card, PageHeader, SegmentedLinks, StatStrip, WithAside } from "@/components/ui";
 import { KeyDates } from "@/components/StateElection";
@@ -38,6 +40,10 @@ export default async function StateElectionPage({ params, searchParams }: { para
   const candidates = stateCandidates(election.id);
   const official = officialListStatus(candidates, districts.length);
   const today = new Date().toISOString().slice(0, 10);
+  const status = resultsStatus(election);
+  const live = status === "upcoming" ? new Map() : stateResults(election.id);
+  const majority = Math.floor(districts.length / 2) + 1;
+  const tally = seatTally([...live.values()]);
 
   const regions = [...new Set(districts.map((d) => d.region).filter(Boolean))].sort() as string[];
   const region = regions.includes(sp.region ?? "") ? sp.region! : "";
@@ -51,8 +57,11 @@ export default async function StateElectionPage({ params, searchParams }: { para
   const rows = districts
     .filter((d) => !region || d.region === region)
     .map((d) => {
-      const tcp = contests.get(d.district)?.two_candidate_preferred ?? [];
-      return { ...d, tcp, margin: tcp.length === 2 ? tcp[0].pct - 50 : 99, member: members.get(d.district) };
+      const prev = contests.get(d.district)?.two_candidate_preferred ?? [];
+      const now = live.get(d.district);
+      // During the count, the 2026 final two where the VEC has published one; otherwise nothing (not the old margin).
+      const tcp = status === "upcoming" ? prev : (now?.final_two ?? []);
+      return { ...d, tcp, prev, now, margin: tcp.length === 2 ? tcp[0].pct - 50 : 99, member: members.get(d.district) };
     })
     .sort((a, b) => (sort === "name" ? a.district.localeCompare(b.district) : a.margin - b.margin));
 
@@ -78,7 +87,13 @@ export default async function StateElectionPage({ params, searchParams }: { para
         crumbs={[{ label: "Elections", href: "/elections" }, { label: election.name }]}
         kicker={`Victorian state election · ${election.house}`}
         title={election.name}
-        lede={`${new Date(election.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}. All ${districts.length} Legislative Assembly districts: who is running, and how close each seat was last time.`}
+        lede={`${new Date(election.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}. ${
+          status === "counting"
+            ? `Counting is under way in all ${districts.length} Legislative Assembly districts: who is ahead, and how each seat has moved since the last election.`
+            : status === "final"
+              ? `Results in all ${districts.length} Legislative Assembly districts, and how each seat moved since the last election.`
+              : `All ${districts.length} Legislative Assembly districts: who is running, and how close each seat was last time.`
+        }`}
       />
 
       <Card boxed title="Find your district">
@@ -128,6 +143,28 @@ export default async function StateElectionPage({ params, searchParams }: { para
 
       <KeyDates dates={election.info.key_dates} today={today} />
 
+      {status !== "upcoming" ? (
+        <Card
+          boxed
+          title={status === "final" ? "Seats won" : "Seats so far"}
+          subtitle={`${majority} seats are needed for a majority. ${status === "final" ? "Declared results" : "Won means declared by the VEC; ahead means leading after preferences in the count so far"}. ${live.size} of ${districts.length} districts have figures.`}
+        >
+          {tally.length === 0 ? (
+            <p className="text-ink-2">No district has a count after preferences yet.</p>
+          ) : (
+            <BarList
+              max={majority}
+              items={tally.map((t) => ({
+                key: t.party,
+                label: t.party,
+                value: t.total,
+                display: status === "final" ? `${t.won}` : `${t.won} won · ${t.leading} ahead`,
+                color: partyColor(t.party),
+              }))}
+            />
+          )}
+        </Card>
+      ) : (
       <StatStrip
         items={[
           official === "complete"
@@ -141,13 +178,18 @@ export default async function StateElectionPage({ params, searchParams }: { para
           { label: "Changed since 2022", value: String(changedSince), note: "By-elections or a supplementary election" },
         ]}
       />
+      )}
 
       <WithAside
         main={
           <>
             <Card
               title="Every district"
-              subtitle="Margin at the last contest after preferences. Bar colour shows the party that won it."
+              subtitle={
+                status === "upcoming"
+                  ? "Margin at the last contest after preferences. Bar colour shows the party that won it."
+                  : "Margin after preferences in the 2026 count so far, where the VEC has published one. Bar colour shows the party ahead or elected."
+              }
             >
               <SegmentedLinks
                 active={sort}
@@ -176,10 +218,24 @@ export default async function StateElectionPage({ params, searchParams }: { para
                     value: r.margin === 99 ? 0 : r.margin,
                     display: r.margin === 99 ? "—" : formatMargin(r.margin),
                     color: r.tcp[0] ? partyColor(r.tcp[0].party) : undefined,
-                    sub: r.member?.name
-                      ? `${r.member.name} (${party(r.member.party!).short})`
-                      : `Vacant since ${formatDate(r.member?.as_of ?? "")}`,
-                    subRight: `${countBy.get(r.district) ?? 0} candidates · ${r.margin === 99 ? "" : marginLabel(r.margin)}`,
+                    sub:
+                      status !== "upcoming"
+                        ? r.now?.elected
+                          ? `Elected: ${displayName(r.now.elected.name)} (${party(r.now.elected.party).short})`
+                          : r.now?.leader
+                            ? `Ahead: ${displayName(r.now.leader.name)} (${party(r.now.leader.party).short})`
+                            : r.now
+                              ? "First preferences only so far"
+                              : "No figures yet"
+                        : r.member?.name
+                          ? `${r.member.name} (${party(r.member.party!).short})`
+                          : `Vacant since ${formatDate(r.member?.as_of ?? "")}`,
+                    subRight:
+                      status !== "upcoming"
+                        ? r.prev.length === 2
+                          ? `Last time: ${party(r.prev[0].party).short} by ${formatMargin(r.prev[0].pct - 50)}`
+                          : ""
+                        : `${countBy.get(r.district) ?? 0} candidates · ${r.margin === 99 ? "" : marginLabel(r.margin)}`,
                     tip: r.tcp.length === 2 ? `${r.district}: ${party(r.tcp[0].party).short} ${r.tcp[0].pct}% v ${party(r.tcp[1].party).short} ${r.tcp[1].pct}%` : undefined,
                   }))}
                 />
@@ -190,7 +246,7 @@ export default async function StateElectionPage({ params, searchParams }: { para
         aside={
           <>
             <Card
-              title={<span className="text-lg">Who&apos;s running</span>}
+              title={<span className="text-lg">{election.date >= today ? "Who's running" : "Who ran"}</span>}
               subtitle={official === "complete" ? "Districts each party is contesting, from the VEC's official list." : "Districts each party has announced a candidate in so far."}
             >
               <BarList

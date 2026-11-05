@@ -1,5 +1,6 @@
-import type { KeyDate, StateCandidate } from "@/lib/state";
-import { displayName, formatDate, partyAbbr } from "@/lib/format";
+import type { KeyDate, StateCandidate, StateContest, StateResult } from "@/lib/state";
+import { displayName, formatDate, party, partyAbbr } from "@/lib/format";
+import { firstPreferenceSwing, twoCandidateSwing, type ResultsStatus } from "@/lib/vec-results";
 import { districtUrl, type VotingInfo } from "@/lib/voting";
 import { partyColor } from "./viz";
 import { Chip, Initials, Kicker } from "./ui";
@@ -20,7 +21,17 @@ export type ResultTableRow = {
  * and a bar on a fixed 0–100% track. Lays out by its container's width, so the
  * same table works in a side column and full width. Shared by federal and state pages.
  */
-export function ResultTable({ rows, showSwing = false, caption }: { rows: ResultTableRow[]; showSwing?: boolean; caption?: string }) {
+export function ResultTable({
+  rows,
+  showSwing = false,
+  caption,
+  swingNote = "Swing is the change in share, in percentage points, as published by the AEC.",
+}: {
+  rows: ResultTableRow[];
+  showSwing?: boolean;
+  caption?: string;
+  swingNote?: string;
+}) {
   const cols = showSwing
     ? "grid-cols-[minmax(0,1fr)_auto_3.75rem] @xl:grid-cols-[minmax(0,15rem)_5rem_minmax(0,1fr)_3.75rem_3.75rem]"
     : "grid-cols-[minmax(0,1fr)_auto_3.75rem] @xl:grid-cols-[minmax(0,15rem)_5rem_minmax(0,1fr)_3.75rem]";
@@ -70,7 +81,7 @@ export function ResultTable({ rows, showSwing = false, caption }: { rows: Result
       </div>
       <p className="mt-2 text-xs text-ink-2">
         Bars show each candidate&apos;s share of formal first-preference votes on a 0–100% scale.
-        {showSwing && " Swing is the change in share, in percentage points, as published by the AEC."}
+        {showSwing && ` ${swingNote}`}
       </p>
     </div>
   );
@@ -297,6 +308,102 @@ export function VotingHelp({
       <p className="mt-5 text-xs text-ink-2">
         {instructions.length > 0 ? "Instructions are quoted from the Victorian Electoral Commission" : "Links go to the Victorian Electoral Commission"}
         {voting.checked ? `, checked ${formatDate(voting.checked)}.` : "."}
+      </p>
+    </section>
+  );
+}
+
+const fetchedAt = (iso: string) =>
+  new Date(iso).toLocaleString("en-AU", { timeZone: "Australia/Melbourne", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+/**
+ * The 2026 count for one district: who is elected or ahead, the final two, first
+ * preferences with the change since the previous contest, and how many votes are in.
+ * "Ahead" only ever comes from a count after preferences, never from first preferences.
+ */
+export function DistrictResult({
+  district,
+  status,
+  result,
+  previous,
+}: {
+  district: string;
+  status: ResultsStatus;
+  result: StateResult | undefined;
+  previous: StateContest | undefined;
+}) {
+  if (!result) {
+    return (
+      <section aria-labelledby="result" className="border-t border-ink/80 pt-5">
+        <Kicker>Count in progress</Kicker>
+        <h2 id="result" className="serif mt-1 text-2xl font-semibold sm:text-3xl">No figures for {district} yet</h2>
+        <p className="mt-2 text-ink-2">The VEC hasn&apos;t published results for this district yet. This page updates as the count is loaded.</p>
+      </section>
+    );
+  }
+  const declared = status === "final" && result.elected;
+  const lead = result.elected ?? result.leader;
+  const fpSwing = previous ? firstPreferenceSwing(result.first_preferences, previous.first_preferences) : [];
+  const tcpSwing = previous && result.final_two.length === 2 ? twoCandidateSwing(result.final_two, previous.two_candidate_preferred) : null;
+  const since = previous ? (previous.contest === "2022 state election" ? "the 2022 election" : `the ${previous.contest}`) : null;
+  const total = result.counted.total;
+  return (
+    <section aria-labelledby="result" className="space-y-5 border-t border-ink/80 pt-5">
+      <div>
+        <Kicker>{declared ? "Result" : "Count in progress"}</Kicker>
+        <h2 id="result" className="serif mt-1 text-3xl font-semibold sm:text-4xl">
+          {declared
+            ? `${displayName(result.elected!.name)} elected`
+            : lead
+              ? `${displayName(lead.name)} ahead after preferences`
+              : "First preferences so far"}
+        </h2>
+        {lead && (
+          <p className="mt-1 flex items-center gap-2 text-ink-2">
+            <span className="h-4 w-1 rounded-sm" style={{ background: partyColor(lead.party) }} aria-hidden />
+            {lead.party}
+          </p>
+        )}
+        {!declared && !lead && (
+          <p className="mt-2 max-w-3xl text-ink-2">
+            The VEC hasn&apos;t published a count after preferences yet. Under preferential voting the candidate leading on first preferences
+            doesn&apos;t always win, so no one is shown as ahead.
+          </p>
+        )}
+      </div>
+
+      {result.final_two.length === 2 && (
+        <div>
+          <h3 className="mb-2 font-semibold">After preferences</h3>
+          <TcpBar rows={result.final_two} />
+          {since && (
+            <p className="mt-2 text-sm text-ink-2">
+              {tcpSwing === null
+                ? `A different final two from ${since}, so there's no like-for-like swing.`
+                : `A swing of ${Math.abs(tcpSwing).toFixed(1)} points ${tcpSwing >= 0 ? "to" : "against"} ${party(result.final_two[0].party).short} since ${since}.`}
+              {!declared && " Figures from the VEC's indicative count, which changes as votes are added."}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div>
+        <h3 className="mb-2 font-semibold">First preferences</h3>
+        <ResultTable
+          rows={result.first_preferences.map((r, i) => ({ ...r, swing: fpSwing[i] ?? null, elected: declared ? r.name === result.elected!.name : false }))}
+          showSwing={!!previous}
+          caption={`${district} 2026, first preferences`}
+          swingNote={since ? `Swing is the change in share since ${since}, in percentage points: for a party, against its candidate then; for an independent, against their own result. A dash means they didn't run.` : ""}
+        />
+      </div>
+
+      <p className="text-sm text-ink-2">
+        {total !== null &&
+          (declared
+            ? `${total.toLocaleString()} votes, a turnout of ${result.counted.turnout_pct ?? "–"}% of enrolled voters. `
+            : `${total.toLocaleString()} votes counted so far, ${result.counted.turnout_pct ?? "–"}% of enrolled voters. `)}
+        Figures from the <a className="link" href={result.source_url}>Victorian Electoral Commission</a>, fetched {fetchedAt(result.fetched_at)}.
+        {!declared && " They change as counting continues, until the VEC declares the result."}
       </p>
     </section>
   );

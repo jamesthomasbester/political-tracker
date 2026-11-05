@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listSenators, lookupPostcode, lookupSuburb, type PostcodeMatch, type Person, type Suburb } from "@/lib/queries";
 import { PartyBadge, partyColor } from "./viz";
-import { listStateElections, statePostcodeDistricts, stateSuburbDistricts } from "@/lib/state";
+import { listStateElections, resultsStatus, statePostcodeDistricts, stateSuburbDistricts } from "@/lib/state";
 import { participation, residentShare, slugify } from "@/lib/format";
 
 const AEC_FINDER = "https://electorate.aec.gov.au/";
@@ -176,7 +176,7 @@ function StateElections({
 }) {
   const today = new Date().toISOString().slice(0, 10);
   const items = listStateElections()
-    .filter((e) => e.date >= today)
+    .filter((e) => e.date >= today || resultsStatus(e) === "counting")
     .map((e) => ({ e, districts: stateDistricts(e.jurisdiction) }))
     .filter((x) => x.districts.length > 0);
   if (items.length === 0) return null;
@@ -185,7 +185,7 @@ function StateElections({
       {items.map(({ e, districts }) => (
         <section key={e.id} className="card border-l-4 p-5" style={{ borderLeftColor: "var(--accent)" }}>
           <p className="text-xs font-semibold tracking-wider text-ink-2 uppercase">
-            Upcoming · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long" })}
+            {resultsStatus(e) === "counting" ? "Counting" : "Upcoming"} · {new Date(e.date + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long" })}
           </p>
           <h2 className="mt-1 text-xl font-semibold">{e.name}</h2>
           <p className="mt-1 text-sm text-ink-2">
