@@ -215,8 +215,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/chris-buckingham",
-  "bio": null,
-  "sources": [],
+  "bio": "Chief executive of Casey Cardinia Libraries, who has raised a family in the area.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/chris-buckingham"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -230,8 +235,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/chris-jobe",
-  "bio": null,
-  "sources": [],
+  "bio": "A public school teacher and musician, and a member of the Australian Education Union and the Socialists in Schools rank-and-file group.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/chris-jobe"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -260,8 +270,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/rochelle-halstead",
-  "bio": null,
-  "sources": [],
+  "bio": "Twice elected mayor of Bass Coast Shire Council, according to the Liberal Party, and co-owned Tides Bar & Grill in Tooradin for sixteen years.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/rochelle-halstead"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -275,8 +290,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/sophie-thorn",
-  "bio": null,
-  "sources": [],
+  "bio": "A youth mental health worker in Bass Coast who has lived and worked in the electorate throughout a professional career.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/sophie-thorn"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6391,8 +6411,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/campbell-gome",
-  "bio": null,
-  "sources": [],
+  "bio": "A public school teacher who has lived in Northcote for nearly 30 years and raised a family there.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/campbell-gome"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6406,8 +6431,21 @@
   "party": "Libertarian",
   "status": "announced",
   "website": "https://jimpenman.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Founder of the Jim's Group franchise network, which grew from a lawn-mowing business. Launched his own Jim's Party in 2024, and was endorsed by the Libertarian Party to contest Northcote in February 2026.",
+  "sources": [
+   {
+    "label": "Invigorate PR: Jim Penman to stand for Northcote (Feb 2026)",
+    "url": "https://prwire.com.au/pr/126903/jim-penman-to-stand-for-the-seat-of-northcote-in-the-2026-victorian-state-election"
+   },
+   {
+    "label": "Invigorate PR: Jim Penman launches political party (Apr 2024)",
+    "url": "https://prwire.com.au/pr/114937/breaking-news-jim-penman-launches-political-party-in-bid-to-become-premier-of-victoria"
+   },
+   {
+    "label": "Forbes Australia",
+    "url": "https://www.forbes.com.au/covers/entrepreneurs/my-house-is-worth-too-much-jim-penman-runs-for-libertarians/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6421,8 +6459,17 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.kattheophanous.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor member for Northcote since 2018, who describes Northcote as a lifelong home.",
+  "sources": [
+   {
+    "label": "Kat Theophanous MP",
+    "url": "https://www.kattheophanous.com.au/"
+   },
+   {
+    "label": "Tally Room: Northcote 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/northcote2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6436,8 +6483,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/kath-larkin",
-  "bio": null,
-  "sources": [],
+  "bio": "A Northcote local, renter and trade unionist who grew up in the area. Worked on the railways for almost a decade and describes being the first female Rail, Tram and Bus Union delegate at Flinders Street Station.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/kath-larkin"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6451,8 +6503,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/lynda-awad",
-  "bio": null,
-  "sources": [],
+  "bio": "Has worked as a financial consultant and as an international arts curator, and returned to Melbourne in 2019 after more than a decade working overseas. Volunteers at St Joseph's Melkite Catholic Church in Fairfield and with its seniors' group.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/lynda-awad"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6661,8 +6718,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/alessandra-soliven",
-  "bio": null,
-  "sources": [],
+  "bio": "A Pakenham local who migrated from the Philippines with family and grew up in Melbourne's outer south-east, and describes being the daughter of a nurse.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/alessandra-soliven"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6676,8 +6738,13 @@
   "party": "Libertarian",
   "status": "announced",
   "website": "https://www.facebook.com/PakenhamVicLibertarian/",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign has a Facebook page, linked above.",
+  "sources": [
+   {
+    "label": "Tally Room: Pakenham 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/pakenham2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6691,8 +6758,17 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://marykateforpakenham.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "We couldn't find a published biography as of 5 November 2026. The campaign website, linked above, has no biography yet.",
+  "sources": [
+   {
+    "label": "Tally Room: Pakenham 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/pakenham2026"
+   },
+   {
+    "label": "Campaign website",
+    "url": "https://marykateforpakenham.com/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6706,8 +6782,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/nasser-yawari",
-  "bio": null,
-  "sources": [],
+  "bio": "Came to Australia as a refugee, and describes professional work with people facing unemployment, homelessness and a lack of access to essential services.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/nasser-yawari"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6721,8 +6802,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vicliberal.org.au/team/radmila-dyson",
-  "bio": null,
-  "sources": [],
+  "bio": "A businesswoman who has been involved in the Officer community for over a decade, co-founding the Officer soccer club and founding the Officer table tennis and badminton clubs.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/radmila-dyson"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6736,8 +6822,13 @@
   "party": "Independent",
   "status": "announced",
   "website": "https://www.facebook.com/RaymondFrenchPakenham/",
-  "bio": null,
-  "sources": [],
+  "bio": "A 49-year-old Pakenham business owner and father, who announced an independent candidacy in June 2026.",
+  "sources": [
+   {
+    "label": "Star Community: New independent enters the election battleground",
+    "url": "https://starcommunity.com.au/news/19-06-2026/new-independent-enters-the-election-battleground-claims-seat-could-decide-victorias-next-government/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6751,8 +6842,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/stephanie-grigg",
-  "bio": null,
-  "sources": [],
+  "bio": "A local graphic designer and self-described queer, disabled activist, and a member of the Public Housing Defence Network.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/stephanie-grigg"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -6766,8 +6862,13 @@
   "party": "One Nation",
   "status": "announced",
   "website": "https://vic.onenation.org.au/warren-pickering",
-  "bio": null,
-  "sources": [],
+  "bio": "One Nation's Victorian state leader. Federal leader Pauline Hanson announced the Pakenham candidacy on 3 August 2026.",
+  "sources": [
+   {
+    "label": "Dandenong Star Journal: One Nation Victoria leader to run for Pakenham",
+    "url": "https://dandenong.starcommunity.com.au/news/2026-08-07/one-nation-victoria-leader-to-run-for-pakenham/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
