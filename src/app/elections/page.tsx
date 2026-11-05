@@ -65,8 +65,9 @@ export default function ElectionsPage() {
                 </Kicker>
                 <p className="serif mt-1 text-2xl font-semibold group-hover:underline">{e.name} →</p>
                 <p className="mt-1 text-ink-2">
-                  {e.house}: {candidates.length} {official ? "candidates on the VEC's official list" : "candidates listed so far"}, with previous
-                  results for every district and profiles as they&apos;re written.
+                  {resultsStatus(e) === "upcoming"
+                    ? `${e.house}: ${candidates.length} ${official ? "candidates on the VEC's official list" : "candidates listed so far"}, with previous results for every district and profiles as they're written.`
+                    : `${e.house}: ${resultsStatus(e) === "final" ? "results" : "the count so far"} in every district, with the swing since the last election.`}
                 </p>
               </Link>
             );

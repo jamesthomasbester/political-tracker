@@ -21,6 +21,8 @@ import { parseVecDistrict, type VecDistrictResult } from "../../src/lib/vec-resu
 
 const DIR = "data/vic";
 export const LIVE_RESULTS = `${DIR}/live-results.json`;
+/** A copy in data/cache, which the nightly ingest keeps in S3 between runs, so each run builds on the last. */
+const CACHE_COPY = "data/cache/vic-live-results.json";
 
 export type LiveResult = VecDistrictResult & { source_url: string; fetched_at: string };
 export type LiveResultsFile = { election_id: string; fetched_at: string; results: LiveResult[] };
@@ -40,8 +42,13 @@ export async function fetchLiveResults({ only, dryRun = false, log = console.log
   const districts = [...new Set(read<{ district: string }[]>("results.json").map((r) => r.district))].sort().filter((d) => !only || d === only);
   if (only && !districts.length) throw new Error(`Unknown district "${only}"`);
 
-  const previous: LiveResultsFile | null = fs.existsSync(LIVE_RESULTS) ? JSON.parse(fs.readFileSync(LIVE_RESULTS, "utf8")) : null;
-  const kept = new Map((previous?.election_id === election.id ? previous.results : []).map((r) => [r.district, r]));
+  // The newest earlier fetch: the committed file, or the cached copy from the last ingest run.
+  const previous = [LIVE_RESULTS, CACHE_COPY]
+    .filter((f) => fs.existsSync(f))
+    .map((f) => JSON.parse(fs.readFileSync(f, "utf8")) as LiveResultsFile)
+    .filter((f) => f.election_id === election.id)
+    .sort((a, b) => b.fetched_at.localeCompare(a.fetched_at))[0];
+  const kept = new Map((previous?.results ?? []).map((r) => [r.district, r]));
   const now = new Date().toISOString();
   const report = { fetched: 0, notYet: [] as string[], failed: [] as string[] };
 
@@ -78,6 +85,8 @@ export async function fetchLiveResults({ only, dryRun = false, log = console.log
 
   const out: LiveResultsFile = { election_id: election.id, fetched_at: now, results: [...kept.values()].sort((a, b) => a.district.localeCompare(b.district)) };
   fs.writeFileSync(LIVE_RESULTS, JSON.stringify(out, null, 1) + "\n");
+  fs.mkdirSync("data/cache", { recursive: true });
+  fs.writeFileSync(CACHE_COPY, JSON.stringify(out) + "\n");
   log(`Wrote ${out.results.length} districts to ${LIVE_RESULTS}`);
   return report;
 }

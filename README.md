@@ -98,6 +98,7 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles; after nominations close, the VEC's official list with ballot positions | Before: `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts`. After: `npx tsx scripts/vic/import-nominations.ts` (below) |
 | `election.json` | Key dates from the VEC, and the "How to vote" section's links and instructions (`voting`) | Edit by hand (below) |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
+| `live-results.json` | 2026 results from each VEC district results page, during and after the count (not there before) | `npm run results:vic` (below) |
 
 **Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,
 and each lists its sources. New profiles are saved with `"reviewed": false` and shown as "Draft profile ·
@@ -131,6 +132,24 @@ names can't come back in.
   never a paraphrase or an older guide (the upper house rules changed in 2026).
 - `checked`: the date you last checked all of it against the VEC. A test fails if there are instructions
   without it.
+
+**Election night and the count.** Results mode is switched by `results.status` in `election.json`:
+`"upcoming"` (until polls close), `"counting"`, then `"final"`. While it's `"counting"`, district pages lead with
+the 2026 count (who is elected or ahead after preferences, the final two, first preferences with the swing since
+the last contest) and the overview shows seats won and ahead against the majority. Nobody is ever shown as ahead
+on first preferences alone. Swing compares with each district's most recent contest, by-elections included.
+
+1. **Before 6 pm on 28 November:** open one district's results page on the VEC site and check its address
+   matches `results.district_url` (`{slug}` is the district, e.g. `albert-park`). Fix it if the VEC has moved
+   things, then check what's read: `npm run results:vic -- --district "Albert Park" --dry-run`.
+2. **When polls close:** set `results.status` to `"counting"`, commit and push.
+3. **Each refresh:** start the ingest (AWS console → CodeBuild → `political-tracker-ingest` → Start build).
+   While counting, `npm run ingest` fetches every district from the VEC first, then publishes and starts a site
+   build, so each refresh takes as long as an ingest plus a build. A district that fails keeps its last figures,
+   and so does the final two in seats where the finished page drops the two-candidate count; the last fetch is
+   kept between runs in `data/cache`, which the ingest saves to S3.
+4. **When every seat is declared:** run `npm run results:vic` locally, set `results.status` to `"final"`, and
+   commit both files. Once final, the ingest stops fetching and uses the committed `live-results.json`.
 
 ## Candidates for the next federal election
 
