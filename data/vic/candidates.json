@@ -4183,8 +4183,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/amy-espeseth",
-  "bio": null,
-  "sources": [],
+  "bio": "Raised in a working-class family in a rural small town.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/amy-espeseth"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4198,8 +4203,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/ash-munro",
-  "bio": null,
-  "sources": [],
+  "bio": "Works, studies and raises children in East Gippsland.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/ash-munro"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4213,8 +4223,13 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://vic.nationals.org.au/candidates-gemma-rendell/",
-  "bio": null,
-  "sources": [],
+  "bio": "Born and educated in East Gippsland; a school teacher, community volunteer and farmer raising a family in Bairnsdale.",
+  "sources": [
+   {
+    "label": "The Nationals candidate profile",
+    "url": "https://vic.nationals.org.au/candidates-gemma-rendell/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4228,8 +4243,17 @@
   "party": "Shooters, Fishers and Farmers",
   "status": "announced",
   "website": "https://www.facebook.com/RickyMuirofficial/",
-  "bio": null,
-  "sources": [],
+  "bio": "A senator for Victoria from 2014 to 2016, elected for the Australian Motoring Enthusiast Party. Ran for Gippsland East for the Shooters, Fishers and Farmers in 2022, winning 5.8% of first preferences.",
+  "sources": [
+   {
+    "label": "Wikipedia: Ricky Muir",
+    "url": "https://en.wikipedia.org/wiki/Ricky_Muir"
+   },
+   {
+    "label": "VEC: 2022 Gippsland East results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/gippsland-east-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -4243,8 +4267,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/sonny-stephens",
-  "bio": null,
-  "sources": [],
+  "bio": "Labor hasn't published a biography, and we couldn't find one elsewhere, as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate page",
+    "url": "https://www.viclabor.org.au/our-team/sonny-stephens"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5741,8 +5770,17 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://www.emmakealy.com/",
-  "bio": null,
-  "sources": [],
+  "bio": "Nationals member for Lowan, who held the seat at the 2022 election. Grew up in a farming family at Edenhope and has a degree in biomedical science.",
+  "sources": [
+   {
+    "label": "Emma Kealy MP",
+    "url": "https://www.emmakealy.com/"
+   },
+   {
+    "label": "VEC: 2022 Lowan results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/lowan-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5756,8 +5794,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/jeff-moran",
-  "bio": null,
-  "sources": [],
+  "bio": "A civil engineer and former road construction engineer whose first job was with the Country Roads Board in Horsham.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/jeff-moran"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5771,8 +5814,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/jos-downey",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up in rural Western Victoria, where family still lives.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/jos-downey"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5817,8 +5865,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/sue-pavlovich",
-  "bio": null,
-  "sources": [],
+  "bio": "A Murtoa local and the daughter of Polish post-war migrants.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/sue-pavlovich"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7348,8 +7401,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/asyiqin-sanif",
-  "bio": null,
-  "sources": [],
+  "bio": "A community activist, retail worker and trade unionist.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/asyiqin-sanif"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7363,8 +7421,13 @@
   "party": "Nationals",
   "status": "announced",
   "website": "https://vic.nationals.org.au/candidates-brett-hosking/",
-  "bio": null,
-  "sources": [],
+  "bio": "From a family that has lived and worked in the area for five generations; has run a local business and raised a family there for 30 years.",
+  "sources": [
+   {
+    "label": "The Nationals candidate profile",
+    "url": "https://vic.nationals.org.au/candidates-brett-hosking/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7378,8 +7441,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/christine-grundy",
-  "bio": null,
-  "sources": [],
+  "bio": "A water engineer who has also worked as a support worker for people with an intellectual disability.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/christine-grundy"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -7424,8 +7492,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/zoe-cook",
-  "bio": null,
-  "sources": [],
+  "bio": "A Campaspe Shire councillor.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/zoe-cook"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
