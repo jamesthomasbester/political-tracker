@@ -990,8 +990,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.bradbattin.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Berwick, who held the seat at the 2022 election. A former police officer and small business owner raising a family in the electorate.",
+  "sources": [
+   {
+    "label": "Brad Battin MP",
+    "url": "https://www.bradbattin.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Berwick results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/berwick-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1005,8 +1014,17 @@
   "party": "Libertarian",
   "status": "announced",
   "website": null,
-  "bio": null,
-  "sources": [],
+  "bio": "A Libertarian candidate named Ethelyn King stood at the 2023 Mulgrave by-election, winning 2.9% of first preferences. We couldn't find a published biography as of 5 November 2026.",
+  "sources": [
+   {
+    "label": "VEC: 2023 Mulgrave by-election results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/state-by-elections-timeline/mulgrave-district-by-election-results/results-by-district/mulgrave-district-by-election-results"
+   },
+   {
+    "label": "Tally Room: Berwick 2026",
+    "url": "https://www.tallyroom.com.au/vic2026/berwick2026"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1035,8 +1053,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/nalinda-amarasiri-gunawardana",
-  "bio": null,
-  "sources": [],
+  "bio": "A civil engineer and member of Engineers Australia who has lived in Clyde North for four years, after living in Beaconsfield.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/nalinda-amarasiri-gunawardana"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1050,8 +1073,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/rana-khan",
-  "bio": null,
-  "sources": [],
+  "bio": "A Victoria Police officer of more than 13 years and a Berwick local, who came to Australia from Pakistan more than two decades ago.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/rana-khan"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1065,8 +1093,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/roshan-de-silva",
-  "bio": null,
-  "sources": [],
+  "bio": "A local high school teacher with 20 years' teaching experience.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/roshan-de-silva"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -1080,8 +1113,13 @@
   "party": "Citizens Party",
   "status": "announced",
   "website": "https://vic.citizensparty.org.au/scott-dowling",
-  "bio": null,
-  "sources": [],
+  "bio": "A small business owner and local councillor, according to the Citizens Party.",
+  "sources": [
+   {
+    "label": "Citizens Party candidate profile",
+    "url": "https://vic.citizensparty.org.au/scott-dowling"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5232,8 +5270,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/broden-borg",
-  "bio": null,
-  "sources": [],
+  "bio": "A teacher who grew up in Melton, was raised by grandparents, and went to Melton Secondary College.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/broden-borg"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5247,8 +5290,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/daire-kelly",
-  "bio": null,
-  "sources": [],
+  "bio": "A delegate for the Retail and Fast Food Workers Union, whose family has lived in Melton since moving to Australia more than a decade ago.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/daire-kelly"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5277,8 +5325,13 @@
   "party": "West Party",
   "status": "announced",
   "website": "https://thewestparty.org.au/local-representation/haydenlegro/",
-  "bio": null,
-  "sources": [],
+  "bio": "A solicitor of 25 years who owns a legal practice in Melton, and a life member and former director of the charity Reclink Australia.",
+  "sources": [
+   {
+    "label": "The West Party candidate profile",
+    "url": "https://thewestparty.org.au/local-representation/haydenlegro/"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5292,8 +5345,13 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://vic.liberal.org.au/team/jarrod-bingham",
-  "bio": null,
-  "sources": [],
+  "bio": "A volunteer firefighter and snake catcher in Melton.",
+  "sources": [
+   {
+    "label": "Liberal Victoria candidate profile",
+    "url": "https://vicliberal.org.au/team/jarrod-bingham"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -5337,8 +5395,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/veronika-levchenkova",
-  "bio": null,
-  "sources": [],
+  "bio": "A local community organiser who cares for an elderly parent, and came within 22 votes of winning at the 2024 council election.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/veronika-levchenkova"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8339,8 +8402,13 @@
   "party": "Labor",
   "status": "announced",
   "website": "https://www.viclabor.org.au/our-team/anastasia-sagris-desmond",
-  "bio": null,
-  "sources": [],
+  "bio": "A psychologist who has worked with local families for more than 30 years, raising a family in Sandringham.",
+  "sources": [
+   {
+    "label": "Victorian Labor candidate profile",
+    "url": "https://www.viclabor.org.au/our-team/anastasia-sagris-desmond"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8369,8 +8437,17 @@
   "party": "Liberal",
   "status": "announced",
   "website": "https://www.bradrowswell.com.au/",
-  "bio": null,
-  "sources": [],
+  "bio": "Liberal member for Sandringham, who held the seat at the 2022 election. Born at Sandringham Hospital, grew up in Beaumaris, went to school in Mentone and lives in Sandringham.",
+  "sources": [
+   {
+    "label": "Brad Rowswell MP",
+    "url": "https://www.bradrowswell.com.au/"
+   },
+   {
+    "label": "VEC: 2022 Sandringham results",
+    "url": "https://www.vec.vic.gov.au/results/state-election-results/2022-state-election-results/results-by-district/sandringham-district-results"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8384,8 +8461,13 @@
   "party": "Victorian Socialists",
   "status": "announced",
   "website": "https://www.victoriansocialists.org.au/candidates/lauren-stevenson",
-  "bio": null,
-  "sources": [],
+  "bio": "Grew up locally and has lived in the area for more than 20 years.",
+  "sources": [
+   {
+    "label": "Victorian Socialists candidate profile",
+    "url": "https://www.victoriansocialists.org.au/candidates/lauren-stevenson"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
@@ -8399,8 +8481,13 @@
   "party": "Greens",
   "status": "announced",
   "website": "https://greens.org.au/vic/person/timon-fotakis",
-  "bio": null,
-  "sources": [],
+  "bio": "A lifelong Sandringham resident who describes working as a student, labourer, warehouse worker and researcher.",
+  "sources": [
+   {
+    "label": "Greens candidate profile",
+    "url": "https://greens.org.au/vic/person/timon-fotakis"
+   }
+  ],
   "reviewed": false,
   "listed_by": {
    "label": "Tally Room 2026 seat guide",
