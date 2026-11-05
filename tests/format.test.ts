@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatMargin, residentShare, partyAbbr, displayName, parseSuburbQuery, localityRegion } from "../src/lib/format";
+import { formatMargin, residentShare, party, partyAbbr, displayName, parseSuburbQuery, localityRegion } from "../src/lib/format";
 
 test("close margins never round to zero", () => {
   assert.equal(formatMargin(0.0384), "0.04 pts");
@@ -17,6 +17,20 @@ test("party codes and electoral-commission names", () => {
   assert.equal(partyAbbr("Australian Labor Party - Victorian Branch"), "ALP");
   assert.equal(partyAbbr("Victorian Socialists"), "VS");
   assert.equal(displayName("McLELLAND-HOWE, Vyonne"), "Vyonne McLelland-Howe");
+});
+
+test("the Liberal Democrats and Libertarians are never labelled as Liberals", () => {
+  assert.equal(partyAbbr("Liberal Democrats"), "LDP");
+  assert.equal(partyAbbr("Liberal Democratic Party"), "LDP");
+  assert.equal(partyAbbr("Libertarian Party"), "LBT");
+  assert.equal(party("Liberal Democrats").color, "other");
+  assert.equal(partyAbbr("Liberal"), "LIB");
+  assert.equal(party("Liberal National Party of Queensland").short, "LNP");
+});
+
+test("Victorian Socialists have their own colour; Socialist Alliance doesn't borrow it", () => {
+  assert.equal(party("Victorian Socialists").color, "socialists");
+  assert.equal(party("Socialist Alliance").color, "other");
 });
 
 import { positionLabel, isNotEnough } from "../src/lib/format";

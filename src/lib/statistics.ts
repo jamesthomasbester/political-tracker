@@ -44,8 +44,13 @@ export function seats(house: House): SeatGroup[] {
   const rows = getDb()
     .prepare("SELECT party, COUNT(*) AS n FROM people WHERE house = ? AND votes_possible IS NOT NULL GROUP BY party ORDER BY n DESC")
     .all(house) as { party: string; n: number }[];
+  // A party whose colour has no family of its own here counts with the other parties.
+  const family = (name: string) => {
+    const color = party(name).color;
+    return FAMILIES.some((f) => f.key === color) ? color : "other";
+  };
   return FAMILIES.map((f) => {
-    const parties = rows.filter((r) => party(r.party).color === f.key).map((r) => ({ name: r.party, seats: r.n }));
+    const parties = rows.filter((r) => family(r.party) === f.key).map((r) => ({ name: r.party, seats: r.n }));
     // Families of several parties are named after the parties actually present ("Liberal and LNP").
     const names = [...new Set(parties.map((p) => party(p.name).short))];
     const label = f.key === "liberal" ? names.join(", ").replace(/, ([^,]+)$/, " and $1") : f.label;

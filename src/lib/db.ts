@@ -365,6 +365,7 @@ CREATE TABLE IF NOT EXISTS state_candidates (
   name         TEXT NOT NULL,
   party        TEXT NOT NULL,
   status       TEXT NOT NULL,             -- 'announced' | 'nominated'
+  ballot_position INTEGER,                -- from the VEC's ballot draw; NULL until nominated
   website      TEXT,
   bio          TEXT,
   sources      TEXT NOT NULL,             -- JSON array of {label, url}
@@ -372,6 +373,19 @@ CREATE TABLE IF NOT EXISTS state_candidates (
   listed_by    TEXT NOT NULL,             -- JSON {label, url, accessed}
   no_longer_listed INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (election_id, district, name)
+);
+
+CREATE TABLE IF NOT EXISTS state_results (
+  election_id  TEXT NOT NULL REFERENCES state_elections(id),
+  district     TEXT NOT NULL,
+  source_url   TEXT NOT NULL,
+  fetched_at   TEXT NOT NULL,
+  elected      TEXT,                      -- JSON {name, party}; NULL until the VEC declares the result
+  counted      TEXT NOT NULL,             -- JSON {enrolment, formal, informal, total, turnout_pct}
+  first_preferences       TEXT NOT NULL,  -- JSON [{name, party, votes, pct}]
+  two_candidate_preferred TEXT NOT NULL,  -- JSON, the VEC's indicative count of the final two
+  after_preferences       TEXT NOT NULL,  -- JSON, the preference distribution once complete
+  PRIMARY KEY (election_id, district)
 );
 
 CREATE TABLE IF NOT EXISTS state_postcodes (
@@ -493,6 +507,7 @@ function migrate(db: Database.Database) {
   if (!columns("votes").includes("party")) db.exec("ALTER TABLE votes ADD COLUMN party TEXT");
   if (!columns("donor_gifts").includes("date_lodged")) db.exec("ALTER TABLE donor_gifts ADD COLUMN date_lodged TEXT");
   if (!columns("person_party_branch").includes("basis")) db.exec("ALTER TABLE person_party_branch ADD COLUMN basis TEXT");
+  if (!columns("state_candidates").includes("ballot_position")) db.exec("ALTER TABLE state_candidates ADD COLUMN ballot_position INTEGER");
 }
 
 export function setMeta(db: Database.Database, key: string, value: string) {

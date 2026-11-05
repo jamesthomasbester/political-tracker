@@ -45,12 +45,15 @@
   --band-5: #6a7f9f;
   --band-6: #3b4c6b;
 
-  /* Parties (identity only; never recoloured to match the brand) */
+  /* Parties (identity only; never recoloured to match the brand). The parties' own colours, so the
+     same in both themes: the dark theme doesn't redefine them. Each is >= 3.4:1 on the dark surface. */
   --party-labor: #e34948;
   --party-liberal: #2a78d6;
   --party-greens: #4e8321;
   --party-nationals: #008566;
   --party-onenation: #ee7117;
+  /* Victorian Socialists: violet stays clear of every party colour here (normal-vision ΔE ≥ 12.7, CVD ≥ 6.7). */
+  --party-socialists: #9085e9;
   --party-independent: #1cbfe3;
   --party-other: #898781;
 
@@ -93,11 +96,6 @@
     --band-4: #46597b;
     --band-5: #6b80a2;
     --band-6: #a5b6d0;
-    --party-labor: #e66767;
-    --party-liberal: #3987e5;
-    --party-nationals: #c98500;
-    --party-onenation: #d55181;
-    --party-independent: #9085e9;
     --income-donations: #d95926;
     --income-public: #199e70;
     --income-other: #a77bbb;
@@ -134,11 +132,6 @@
   --band-4: #46597b;
   --band-5: #6b80a2;
   --band-6: #a5b6d0;
-  --party-labor: #e66767;
-  --party-liberal: #3987e5;
-  --party-nationals: #c98500;
-  --party-onenation: #d55181;
-  --party-independent: #9085e9;
   --income-donations: #d95926;
   --income-public: #199e70;
   --income-other: #a77bbb;

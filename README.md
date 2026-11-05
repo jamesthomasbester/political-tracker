@@ -95,17 +95,61 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | --- | --- | --- |
 | `results.json` | VEC 2022 district results, plus by-elections since then; final-two counts from the VEC's indicative distributions | `npx tsx scripts/vic/fetch-results.ts` then `uv run scripts/vic/fill_tcp.py` (only when there's a new by-election) |
 | `members.json` | Current members, from the Hansard members list (corrected edition, 15 Oct 2026) | Edit by hand when a seat changes |
-| `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles | `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts` |
-| `election.json` | Key dates from the VEC | Edit by hand |
+| `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles; after nominations close, the VEC's official list with ballot positions | Before: `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts`. After: `npx tsx scripts/vic/import-nominations.ts` (below) |
+| `election.json` | Key dates from the VEC, and the "How to vote" section's links and instructions (`voting`) | Edit by hand (below) |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
+| `live-results.json` | 2026 results from each VEC district results page, during and after the count (not there before) | `npm run results:vic` (below) |
 
 **Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,
 and each lists its sources. New profiles are saved with `"reviewed": false` and shown as "Draft profile ·
 not yet reviewed" until a person checks them against the sources and sets `"reviewed": true`. No photos are
 used, because candidate photos are copyrighted; the cards show initials instead.
 
-**After nominations close** (12 noon, 9 November 2026), the VEC publishes the official list. Import it,
-set `status` to `"nominated"`, and add ballot positions.
+**After nominations close** (12 noon, 9 November 2026), the VEC draws ballot positions and publishes the
+official list. Save it as a CSV (one row per candidate: district, ballot position, name, party; the usual
+header spellings are recognised) and import it:
+
+```bash
+npx tsx scripts/vic/import-nominations.ts vec-candidates.csv --source <VEC page for the list> --dry-run
+npx tsx scripts/vic/import-nominations.ts vec-candidates.csv --source <VEC page for the list>
+npm run ingest:vic
+```
+
+The import refuses a list with an unknown district, a gap in ballot positions or a district left out
+(`--partial` allows the last). Announced candidates are matched by name within their district and keep
+their profiles; where the names differ ("Tim" announced, "Timothy" on the ballot) the dry run lists the
+match so you can check it. Anyone announced who didn't nominate is flagged `no_longer_listed`, not deleted.
+Pages then list candidates in ballot paper order, and `fetch-candidates.ts` stops running, so Tally Room
+names can't come back in.
+
+**How to vote.** Each district page has a "How to vote" section until election day, built from `voting` in
+`election.json`. A field left `null` isn't shown, so fill each in as the VEC publishes it:
+
+- `voting_centres_url` and `how_to_vote_cards_url`: the VEC's pages, with `{slug}` standing for the district
+  (e.g. `.../how-to-vote-cards/{slug}-district` becomes `.../albert-park-district`). Registered cards are
+  due from about 16 November.
+- `assembly_instructions` and `council_instructions`: copy the VEC's own words from `ballot_guide_url`,
+  never a paraphrase or an older guide (the upper house rules changed in 2026).
+- `checked`: the date you last checked all of it against the VEC. A test fails if there are instructions
+  without it.
+
+**Election night and the count.** Results mode is switched by `results.status` in `election.json`:
+`"upcoming"` (until polls close), `"counting"`, then `"final"`. While it's `"counting"`, district pages lead with
+the 2026 count (who is elected or ahead after preferences, the final two, first preferences with the swing since
+the last contest) and the overview shows seats won and ahead against the majority. Nobody is ever shown as ahead
+on first preferences alone. Swing compares with each district's most recent contest, by-elections included.
+
+1. **Before 6 pm on 28 November:** open one district's results page on the VEC site and check its address
+   matches `results.district_url` (`{slug}` is the district, e.g. `albert-park`). Fix it if the VEC has moved
+   things, then check what's read: `npm run results:vic -- --district "Albert Park" --dry-run`.
+2. **When polls close:** set `results.status` to `"counting"`, commit and push.
+3. **Each refresh:** start the ingest (AWS console → CodeBuild → `political-tracker-ingest` → Start build).
+   While counting, `npm run ingest` fetches every district from the VEC first, then publishes and starts a site
+   build, so each refresh takes as long as an ingest plus a build. A district that fails keeps its last figures,
+   and so does the final two in seats where the finished page drops the two-candidate count; the last fetch is
+   kept between runs in `data/cache`, which the ingest saves to S3.
+4. **When every seat is declared:** run `npm run results:vic` locally, set `results.status` to `"final"`, and
+   commit both files. Once final, the ingest stops fetching and uses the committed `live-results.json`.
 
 ## Candidates for the next federal election
 

@@ -1,12 +1,12 @@
 import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { districtContests, getStateElection, listStateElections, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMemberContact, stateMembers } from "@/lib/state";
+import { districtContests, getStateElection, listStateElections, resultsStatus, stateCandidates, stateDistrictPostcodes, stateDistricts, stateMemberContact, stateMembers, stateResults } from "@/lib/state";
 import { telHref } from "@/lib/state-contacts";
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
 import { Kicker, PageHeader, ReportCorrection, RowList, WithAside } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
-import { CandidateCard, ResultTable, TcpBar } from "@/components/StateElection";
+import { CandidateCard, DistrictResult, ResultTable, TcpBar, VotingHelp } from "@/components/StateElection";
 import { incumbentStatus } from "@/lib/candidacy";
 import { marginLabel } from "@/components/ElectionResult";
 import { ElectorateMap } from "@/components/ElectorateMap";
@@ -31,11 +31,14 @@ export async function generateMetadata({ params }: { params: Promise<{ election:
   const lastYear = districtContests(election.jurisdiction, name)[0]?.date.slice(0, 4);
   const compare = lastYear ? ` and compare the ${lastYear} result` : "";
   const upcoming = election.date >= new Date().toISOString().slice(0, 10);
+  const counting = resultsStatus(election) !== "upcoming";
   return pageMeta({
-    title: `${name} district candidates | ${election.name}`,
-    description: upcoming
-      ? `See who is running in ${name} at the ${election.name}, check nomination status${compare}.`
-      : `The candidates in ${name} at the ${election.name}${lastYear ? `, with the ${lastYear} result for comparison` : ""}.`,
+    title: counting ? `${name} results and candidates | ${election.name}` : `${name} district candidates | ${election.name}`,
+    description: counting
+      ? `Results for ${name} at the ${election.name}: first preferences, the count after preferences and the swing since ${lastYear ?? "the last election"}.`
+      : upcoming
+        ? `See who is running in ${name} at the ${election.name}, check nomination status${compare}.`
+        : `The candidates in ${name} at the ${election.name}${lastYear ? `, with the ${lastYear} result for comparison` : ""}.`,
     path: `/elections/${election.id}/${slugify(name)}`,
   });
 }
@@ -57,12 +60,20 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const [last, ...earlier] = districtContests(j, name);
   const member = stateMembers(j).get(name);
   const contact = member?.name ? stateMemberContact(j, name) : null;
-  const candidates = stateCandidates(election.id, name).sort((a, b) => surnameKey(a.name).localeCompare(surnameKey(b.name)));
+  const listed = stateCandidates(election.id, name);
+  const official = listed.some((c) => c.status === "nominated");
+  // Ballot paper order once the VEC has drawn it; until then by surname, so no order is implied.
+  const candidates = official
+    ? listed.sort((a, b) => (a.ballot_position ?? Infinity) - (b.ballot_position ?? Infinity))
+    : listed.sort((a, b) => surnameKey(a.name).localeCompare(surnameKey(b.name)));
   const postcodes = stateDistrictPostcodes(j, name);
   const tcp = last?.two_candidate_preferred ?? [];
   const margin = tcp.length === 2 ? tcp[0].pct - 50 : null;
   const base = `/elections/${election.id}`;
   const electionDay = new Date(election.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const upcoming = election.date >= new Date().toISOString().slice(0, 10);
+  const status = resultsStatus(election);
+  const result = status === "upcoming" ? undefined : stateResults(election.id).get(name);
 
   // Flags: the sitting member, or a person who ran here last time (matched by name, never by party).
   const lastNames = new Map((last?.first_preferences ?? []).map((r) => [nameKey(r.name), r]));
@@ -70,7 +81,6 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const sitting = member?.name ? nameKey(member.name) : null;
   const incumbent = incumbentStatus(member?.name ?? null, candidates);
   const isByElection = last && last.contest !== "2022 state election";
-  const official = candidates.some((c) => c.status === "nominated");
   const withProfile = candidates.filter((c) => c.bio).length;
   const listedBy = candidates[0]?.listed_by;
 
@@ -84,7 +94,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
         title={name}
         lede={
           <>
-            A Legislative Assembly district{district.region ? ` in the ${district.region} region` : ""}. Election day is {electionDay}.
+            A Legislative Assembly district{district.region ? ` in the ${district.region} region` : ""}. Election day {upcoming ? "is" : "was"} {electionDay}.
           </>
         }
         meta={
@@ -116,17 +126,18 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
       <WithAside
         main={
           <>
+            {status !== "upcoming" && <DistrictResult district={name} status={status} result={result} previous={last} />}
             <section aria-labelledby="candidates">
               <div className="border-t border-ink/80 pt-5">
                 <Kicker>Candidates</Kicker>
                 <h2 id="candidates" className="serif mt-1 text-3xl font-semibold sm:text-4xl">
-                  Who&apos;s running
+                  {upcoming ? "Who's running" : "Who ran"}
                 </h2>
                 <p className="mt-2 max-w-3xl text-ink-2">
                   {candidates.length === 0
                     ? "No candidates have been announced yet."
                     : official
-                      ? `${candidates.length} candidates on the VEC's official list for ${name}, listed by surname.`
+                      ? `${candidates.length} candidates ${upcoming ? "on" : "were on"} the VEC's official list for ${name}, in ballot paper order.`
                       : `${candidates.length} candidates have been announced or preselected for ${name}, listed by surname. The VEC draws ballot order and publishes the official list after nominations close at 12 noon on 9 November.`}
                 </p>
                 {listedBy && (
@@ -154,6 +165,9 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                 })}
               </div>
             </section>
+            {upcoming && election.info.voting && (
+              <VotingHelp district={name} region={district.region} keyDates={election.info.key_dates} voting={election.info.voting} />
+            )}
             {contact && (
               <section aria-labelledby="contact" className="border-t border-ink/80 pt-5">
                 <Kicker>Your state member</Kicker>

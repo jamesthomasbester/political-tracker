@@ -1,7 +1,9 @@
-import type { KeyDate, StateCandidate } from "@/lib/state";
-import { displayName, partyAbbr } from "@/lib/format";
+import type { KeyDate, StateCandidate, StateContest, StateResult } from "@/lib/state";
+import { displayName, formatDate, party, partyAbbr } from "@/lib/format";
+import { firstPreferenceSwing, twoCandidateSwing, type ResultsStatus } from "@/lib/vec-results";
+import { districtUrl, type VotingInfo } from "@/lib/voting";
 import { partyColor } from "./viz";
-import { Chip, Initials } from "./ui";
+import { Chip, Initials, Kicker } from "./ui";
 
 export type ResultTableRow = {
   name: string;
@@ -19,7 +21,17 @@ export type ResultTableRow = {
  * and a bar on a fixed 0–100% track. Lays out by its container's width, so the
  * same table works in a side column and full width. Shared by federal and state pages.
  */
-export function ResultTable({ rows, showSwing = false, caption }: { rows: ResultTableRow[]; showSwing?: boolean; caption?: string }) {
+export function ResultTable({
+  rows,
+  showSwing = false,
+  caption,
+  swingNote = "Swing is the change in share, in percentage points, as published by the AEC.",
+}: {
+  rows: ResultTableRow[];
+  showSwing?: boolean;
+  caption?: string;
+  swingNote?: string;
+}) {
   const cols = showSwing
     ? "grid-cols-[minmax(0,1fr)_auto_3.75rem] @xl:grid-cols-[minmax(0,15rem)_5rem_minmax(0,1fr)_3.75rem_3.75rem]"
     : "grid-cols-[minmax(0,1fr)_auto_3.75rem] @xl:grid-cols-[minmax(0,15rem)_5rem_minmax(0,1fr)_3.75rem]";
@@ -69,7 +81,7 @@ export function ResultTable({ rows, showSwing = false, caption }: { rows: Result
       </div>
       <p className="mt-2 text-xs text-ink-2">
         Bars show each candidate&apos;s share of formal first-preference votes on a 0–100% scale.
-        {showSwing && " Swing is the change in share, in percentage points, as published by the AEC."}
+        {showSwing && ` ${swingNote}`}
       </p>
     </div>
   );
@@ -116,6 +128,10 @@ export function CandidateCard({ c, sitting, ranBefore }: { c: StateCandidate; si
     <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 py-5 sm:gap-x-5">
       <Initials name={c.name} size={64} edge={partyColor(c.party)} />
       <div className="min-w-0 space-y-1.5">
+        {/* Written out, never a numbered box: a number in a box reads like a how-to-vote preference. */}
+        {c.ballot_position != null && (
+          <p className="text-xs font-semibold tracking-wider text-ink-2 uppercase tabular">Ballot position {c.ballot_position}</p>
+        )}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className="serif text-xl font-semibold sm:text-2xl">{c.name}</h3>
           {c.website && (
@@ -183,5 +199,212 @@ export function KeyDates({ dates, today }: { dates: KeyDate[]; today: string }) 
         );
       })}
     </ol>
+  );
+}
+
+/**
+ * "How to vote in <district>": the two ballot papers, when and where to vote, how-to-vote cards
+ * and how to fill in each paper. Instructions and links come from election.json (VotingInfo) and
+ * are shown only once filled in; voting instructions are the VEC's own words, never ours.
+ */
+export function VotingHelp({
+  district,
+  region,
+  keyDates,
+  voting,
+}: {
+  district: string;
+  region: string | null;
+  keyDates: KeyDate[];
+  voting: VotingInfo;
+}) {
+  const early = keyDates.find((d) => /early voting/i.test(d.label));
+  const day = keyDates.find((d) => /election day/i.test(d.label));
+  const centres = districtUrl(voting.voting_centres_url, district);
+  const cards = districtUrl(voting.how_to_vote_cards_url, district);
+  const instructions = [
+    { house: "Lower house", text: voting.assembly_instructions },
+    { house: "Upper house", text: voting.council_instructions },
+  ].filter((i): i is { house: string; text: string } => !!i.text);
+  const h3 = "font-semibold";
+  return (
+    <section aria-labelledby="how-to-vote" className="border-t border-ink/80 pt-5">
+      <Kicker>Voting</Kicker>
+      <h2 id="how-to-vote" className="serif mt-1 mb-5 text-2xl font-semibold sm:text-3xl">How to vote in {district}</h2>
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <h3 className={h3}>Two ballot papers</h3>
+          <p className="text-ink-2">
+            <span className="text-ink">Lower house (Legislative Assembly):</span> you choose the member for {district}, from the candidates
+            above.
+          </p>
+          {region && (
+            <p className="text-ink-2">
+              <span className="text-ink">Upper house (Legislative Council):</span> you help elect the five members for the {region} Region.
+            </p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <h3 className={h3}>When and where</h3>
+          <ul className="space-y-1 text-ink-2">
+            {early && (
+              <li>
+                <span className="text-ink">Early voting:</span> {early.detail}
+              </li>
+            )}
+            {day && (
+              <li>
+                <span className="text-ink">Election day:</span> {day.detail}
+              </li>
+            )}
+          </ul>
+          <p className="flex flex-col gap-1 text-sm">
+            {centres && (
+              <a className="link" href={centres} data-track="outbound" data-track-label="vec-voting-centres">
+                Voting centres for {district} (VEC)<span aria-hidden> ↗</span>
+              </a>
+            )}
+            <a className="link" href={voting.voting_options_url} data-track="outbound" data-track-label="vec-voting-options">
+              Early, postal and election-day voting (VEC)<span aria-hidden> ↗</span>
+            </a>
+          </p>
+        </div>
+        <div className="space-y-2">
+          <h3 className={h3}>How-to-vote cards</h3>
+          <p className="text-ink-2">
+            Parties and candidates hand out cards showing the order they suggest. They&apos;re only suggestions: you can number the boxes in
+            any order you choose.{!cards && " The VEC publishes every registered card on its website."}
+          </p>
+          {cards && (
+            <p className="text-sm">
+              <a className="link" href={cards} data-track="outbound" data-track-label="vec-how-to-vote-cards">
+                Registered how-to-vote cards for {district} (VEC)<span aria-hidden> ↗</span>
+              </a>
+            </p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <h3 className={h3}>Filling in your ballot papers</h3>
+          {instructions.map((i) => (
+            <p key={i.house} className="text-ink-2">
+              <span className="text-ink">{i.house}:</span> {i.text}
+            </p>
+          ))}
+          {voting.notes.map((n) => (
+            <p key={n.text} className="text-ink-2">
+              {n.text}{" "}
+              <span className="text-xs">
+                (Source: <a className="link" href={n.source.url}>{n.source.label}</a>)
+              </span>
+            </p>
+          ))}
+          <p className="text-sm">
+            <a className="link" href={voting.ballot_guide_url} data-track="outbound" data-track-label="vec-ballot-guide">
+              The VEC&apos;s guide to filling in both ballot papers<span aria-hidden> ↗</span>
+            </a>
+          </p>
+        </div>
+      </div>
+      <p className="mt-5 text-xs text-ink-2">
+        {instructions.length > 0 ? "Instructions are quoted from the Victorian Electoral Commission" : "Links go to the Victorian Electoral Commission"}
+        {voting.checked ? `, checked ${formatDate(voting.checked)}.` : "."}
+      </p>
+    </section>
+  );
+}
+
+const fetchedAt = (iso: string) =>
+  new Date(iso).toLocaleString("en-AU", { timeZone: "Australia/Melbourne", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+/**
+ * The 2026 count for one district: who is elected or ahead, the final two, first
+ * preferences with the change since the previous contest, and how many votes are in.
+ * "Ahead" only ever comes from a count after preferences, never from first preferences.
+ */
+export function DistrictResult({
+  district,
+  status,
+  result,
+  previous,
+}: {
+  district: string;
+  status: ResultsStatus;
+  result: StateResult | undefined;
+  previous: StateContest | undefined;
+}) {
+  if (!result) {
+    return (
+      <section aria-labelledby="result" className="border-t border-ink/80 pt-5">
+        <Kicker>Count in progress</Kicker>
+        <h2 id="result" className="serif mt-1 text-2xl font-semibold sm:text-3xl">No figures for {district} yet</h2>
+        <p className="mt-2 text-ink-2">The VEC hasn&apos;t published results for this district yet. This page updates as the count is loaded.</p>
+      </section>
+    );
+  }
+  const declared = status === "final" && result.elected;
+  const lead = result.elected ?? result.leader;
+  const fpSwing = previous ? firstPreferenceSwing(result.first_preferences, previous.first_preferences) : [];
+  const tcpSwing = previous && result.final_two.length === 2 ? twoCandidateSwing(result.final_two, previous.two_candidate_preferred) : null;
+  const since = previous ? (previous.contest === "2022 state election" ? "the 2022 election" : `the ${previous.contest}`) : null;
+  const total = result.counted.total;
+  return (
+    <section aria-labelledby="result" className="space-y-5 border-t border-ink/80 pt-5">
+      <div>
+        <Kicker>{declared ? "Result" : "Count in progress"}</Kicker>
+        <h2 id="result" className="serif mt-1 text-3xl font-semibold sm:text-4xl">
+          {declared
+            ? `${displayName(result.elected!.name)} elected`
+            : lead
+              ? `${displayName(lead.name)} ahead after preferences`
+              : "First preferences so far"}
+        </h2>
+        {lead && (
+          <p className="mt-1 flex items-center gap-2 text-ink-2">
+            <span className="h-4 w-1 rounded-sm" style={{ background: partyColor(lead.party) }} aria-hidden />
+            {lead.party}
+          </p>
+        )}
+        {!declared && !lead && (
+          <p className="mt-2 max-w-3xl text-ink-2">
+            The VEC hasn&apos;t published a count after preferences yet. Under preferential voting the candidate leading on first preferences
+            doesn&apos;t always win, so no one is shown as ahead.
+          </p>
+        )}
+      </div>
+
+      {result.final_two.length === 2 && (
+        <div>
+          <h3 className="mb-2 font-semibold">After preferences</h3>
+          <TcpBar rows={result.final_two} />
+          {since && (
+            <p className="mt-2 text-sm text-ink-2">
+              {tcpSwing === null
+                ? `A different final two from ${since}, so there's no like-for-like swing.`
+                : `A swing of ${Math.abs(tcpSwing).toFixed(1)} points ${tcpSwing >= 0 ? "to" : "against"} ${party(result.final_two[0].party).short} since ${since}.`}
+              {!declared && " Figures from the VEC's indicative count, which changes as votes are added."}
+            </p>
+          )}
+        </div>
+      )}
+
+      <div>
+        <h3 className="mb-2 font-semibold">First preferences</h3>
+        <ResultTable
+          rows={result.first_preferences.map((r, i) => ({ ...r, swing: fpSwing[i] ?? null, elected: declared ? r.name === result.elected!.name : false }))}
+          showSwing={!!previous}
+          caption={`${district} 2026, first preferences`}
+          swingNote={since ? `Swing is the change in share since ${since}, in percentage points: for a party, against its candidate then; for an independent, against their own result. A dash means they didn't run.` : ""}
+        />
+      </div>
+
+      <p className="text-sm text-ink-2">
+        {total !== null &&
+          (declared
+            ? `${total.toLocaleString()} votes, a turnout of ${result.counted.turnout_pct ?? "–"}% of enrolled voters. `
+            : `${total.toLocaleString()} votes counted so far, ${result.counted.turnout_pct ?? "–"}% of enrolled voters. `)}
+        Figures from the <a className="link" href={result.source_url}>Victorian Electoral Commission</a>, fetched {fetchedAt(result.fetched_at)}.
+        {!declared && " They change as counting continues, until the VEC declares the result."}
+      </p>
+    </section>
   );
 }

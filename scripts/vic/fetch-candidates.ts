@@ -75,6 +75,10 @@ async function main() {
   if (guides.length !== 88) throw new Error(`Expected 88 seat guides, found ${guides.length}`);
 
   const existing: Candidate[] = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : [];
+  if (existing.some((c) => c.status === "nominated")) {
+    // Merging announcements back in would re-add people under the names they announced with.
+    throw new Error(`${OUT} already has the VEC's official list. Re-run scripts/vic/import-nominations.ts with the VEC's latest list instead.`);
+  }
   const byKey = new Map(existing.map((c) => [key(c.district, c.name), c]));
   const seen = new Set<string>();
 
