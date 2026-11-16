@@ -19,6 +19,7 @@ import { ingestVic } from "./ingest-vic";
 import { maybeRefreshLiveResults } from "./vic/fetch-live-results";
 import { ingestService } from "./ingest-service";
 import { ingestPhotos } from "./ingest-photos";
+import { ingestExpenses } from "./ingest-expenses";
 
 const API = "https://theyvoteforyou.org.au/api/v1";
 const CACHE_DIR = path.resolve("data/cache");
@@ -362,6 +363,7 @@ async function main() {
   await ingestElections(db);
   await ingestDonations(db);
   await ingestDonorSummaries(db);
+  await ingestExpenses(db);
   await maybeRefreshLiveResults(); // only while the Victorian count is on
   ingestVic(db);
   setMeta(db, "source", "theyvoteforyou");

@@ -33,7 +33,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
         />
         <div className="flex flex-wrap items-start gap-5">
           <Avatar name={`${person.first_name} ${person.last_name}`} photo={photo} size={88} edge={partyColor(person.party)} />
-          <div className="min-w-0 flex-1 space-y-2">
+          <div className="min-w-0 flex-1 basis-60 space-y-2">
             <Kicker>Federal Parliament · {houseLabel(person.house)}</Kicker>
             <h1 className="serif text-[2.25rem] leading-tight font-semibold sm:text-5xl">
               {`${person.first_name} ${person.last_name}`}
@@ -79,6 +79,7 @@ export default async function MemberLayout({ children, params }: { children: Rea
             { href: base, label: "Voting record" },
             { href: `${base}/donations`, label: "Donations" },
             { href: `${base}/interests`, label: "Declared interests" },
+            { href: `${base}/expenses`, label: "Expenses" },
             { href: `${base}/election`, label: "Election" },
           ]}
         />

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getDb } from "@/lib/db";
+import { getDb, hasTable } from "@/lib/db";
 import { rankingsLoaded, donorSlug } from "@/lib/donation-rankings";
 import { hasPartyRecord, partySlug, slugify } from "@/lib/format";
 import { listPolicies, partyNamesInParliament } from "@/lib/queries";
@@ -29,6 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ids("SELECT id FROM people").map((id) => `/members/${id}`),
     ...ids("SELECT id FROM people WHERE votes_possible IS NOT NULL").map((id) => `/members/${id}/donations`),
     ...ids("SELECT DISTINCT person_id AS id FROM interest_statements").map((id) => `/members/${id}/interests`),
+    ...(hasTable("expense_claimants")
+      ? ids("SELECT DISTINCT person_id AS id FROM expense_claimants WHERE person_id IS NOT NULL AND role = 'Parliamentarian'").map((id) => `/members/${id}/expenses`)
+      : []),
     ...ids("SELECT DISTINCT c.person_id AS id FROM election_candidates c JOIN elections e ON e.id = c.election_id WHERE c.person_id IS NOT NULL AND e.status = 'final'").map((id) => `/members/${id}/election`),
     ...values("SELECT DISTINCT electorate AS value FROM postcode_electorates").map((name) => `/electorates/${encodeURIComponent(name)}`),
     ...listStateElections().flatMap((e) => [`/elections/${e.id}`, ...stateDistricts(e.jurisdiction).map((d) => `/elections/${e.id}/${slugify(d.district)}`)]),
