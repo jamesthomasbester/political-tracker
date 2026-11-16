@@ -4,6 +4,7 @@ import { finalTwo, type ResultsStatus, type VecCounted, type VecRow } from "./ve
 import "server-only";
 import { getDb, hasTable } from "./db";
 import { latestByDistrict } from "./candidacy";
+import type { HtvCard } from "./htv-cards";
 
 export type KeyDate = { date: string; end?: string; label: string; detail: string };
 export type StateElection = {
@@ -194,4 +195,13 @@ export function stateResults(electionId: string): Map<string, StateResult> {
       return [base.district, { ...base, final_two: two, leader: base.elected ?? two[0] ?? null }];
     }),
   );
+}
+
+/** How-to-vote cards registered with the VEC for one district, as last fetched (empty before then). */
+export function stateHtvCards(electionId: string, district: string): { cards: HtvCard[]; fetched_at: string | null } {
+  if (!hasTable("state_htv_cards")) return { cards: [], fetched_at: null };
+  const rows = getDb()
+    .prepare("SELECT * FROM state_htv_cards WHERE election_id = ? AND district = ? ORDER BY registered, number")
+    .all(electionId, district) as (HtvCard & { fetched_at: string })[];
+  return { cards: rows.map(({ fetched_at: _, ...c }) => c), fetched_at: rows[0]?.fetched_at ?? null };
 }

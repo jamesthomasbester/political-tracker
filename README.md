@@ -98,6 +98,7 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles; after nominations close, the VEC's official list with ballot positions | Before: `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts`. After: `npx tsx scripts/vic/import-nominations.ts` (below) |
 | `election.json` | Key dates from the VEC, and the "How to vote" section's links and instructions (`voting`) | Edit by hand (below) |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
+| `how-to-vote-cards.json` | The VEC's list of registered how-to-vote cards for each district: who registered each, its number and type, and a link to the VEC's copy (the cards aren't downloaded) | `npx tsx scripts/vic/fetch-htv-cards.ts` (the VEC updates its list twice a day until 20 November) |
 | `live-results.json` | 2026 results from each VEC district results page, during and after the count (not there before) | `npm run results:vic` (below) |
 
 **Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,

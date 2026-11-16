@@ -10,12 +10,15 @@ import type Database from "better-sqlite3";
 import { openWritableDb, setMeta } from "../src/lib/db";
 import { csvRecords } from "../src/lib/csv";
 import { isSameMember, parseContact } from "../src/lib/state-contacts";
+import type { HtvCardsFile } from "../src/lib/htv-cards";
 
 const DIR = "data/vic";
 /** Made by scripts/vic/build-contacts.ts from the Parliament of Victoria's contact list. */
 const CONTACTS = `${DIR}/member-contacts.csv`;
 /** Made by scripts/vic/fetch-live-results.ts during the count. */
 const LIVE_RESULTS = `${DIR}/live-results.json`;
+/** Made by scripts/vic/fetch-htv-cards.ts while cards are registered. */
+const HTV_CARDS = `${DIR}/how-to-vote-cards.json`;
 const J = "vic";
 const read = (f: string) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8"));
 
@@ -135,6 +138,16 @@ export function ingestVic(db: Database.Database) {
           JSON.stringify(r.first_preferences), JSON.stringify(r.two_candidate_preferred), JSON.stringify(r.after_preferences));
       }
       console.log(`Victoria: ${live.results.length} districts of 2026 results (fetched ${live.fetched_at})`);
+    }
+
+    db.prepare("DELETE FROM state_htv_cards WHERE election_id = ?").run(election.id);
+    const htv = fs.existsSync(HTV_CARDS) ? (JSON.parse(fs.readFileSync(HTV_CARDS, "utf8")) as HtvCardsFile) : null;
+    if (htv && htv.election_id === election.id) {
+      const insertCard = db.prepare(`
+        INSERT INTO state_htv_cards (election_id, district, category, registered_by, registered, number, type, url, fetched_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      for (const c of htv.cards) insertCard.run(election.id, c.district, c.category, c.registered_by, c.registered, c.number, c.type, c.url, htv.fetched_at);
+      console.log(`Victoria: ${htv.cards.length} how-to-vote cards (fetched ${htv.fetched_at})`);
     }
   })();
 

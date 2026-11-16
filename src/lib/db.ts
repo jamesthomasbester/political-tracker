@@ -389,6 +389,19 @@ CREATE TABLE IF NOT EXISTS state_results (
   PRIMARY KEY (election_id, district)
 );
 
+CREATE TABLE IF NOT EXISTS state_htv_cards (
+  election_id  TEXT NOT NULL REFERENCES state_elections(id),
+  district     TEXT NOT NULL,
+  category     TEXT NOT NULL,             -- 'party' | 'independent' | 'non-candidate', as the VEC files them
+  registered_by TEXT NOT NULL,
+  registered   TEXT NOT NULL,             -- ISO date
+  number       INTEGER NOT NULL,          -- the VEC's registration number; a combined card has one across districts
+  type         TEXT NOT NULL,             -- 'Single' | 'Combined' | 'Multiple'
+  url          TEXT NOT NULL,             -- the VEC's copy; we don't keep the cards themselves
+  fetched_at   TEXT NOT NULL,
+  PRIMARY KEY (election_id, district, number)
+);
+
 CREATE TABLE IF NOT EXISTS state_postcodes (
   jurisdiction TEXT NOT NULL,
   postcode     TEXT NOT NULL,
