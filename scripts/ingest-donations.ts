@@ -23,6 +23,7 @@ import { openWritableDb, setMeta } from "../src/lib/db";
 import { csvRecords } from "../src/lib/csv";
 import { party } from "../src/lib/format";
 import { donorKey, receiptCategory, recipientType } from "../src/lib/donations";
+import { firstNameForms } from "../src/lib/names";
 
 const DOWNLOADS = "https://transparency.aec.gov.au/Download";
 const FIRST_EVENT_YEAR = 2022;
@@ -302,39 +303,6 @@ function loadDisclosureEntities(db: Database.Database, annual: Record<string, Ro
     insert.run(donorKey(clean(r.Name)), clean(r.Name), type, null);
   }
 }
-
-/** Formal first names on returns vs the short forms members are known by. */
-const NICKNAMES: Record<string, string[]> = {
-  anthony: ["tony"],
-  antony: ["tony"],
-  antonio: ["tony"],
-  robert: ["bob", "rob"],
-  james: ["jim", "jimmy"],
-  william: ["bill", "will"],
-  michael: ["mike"],
-  richard: ["dick", "rick"],
-  edward: ["ted", "ed"],
-  joseph: ["joe"],
-  daniel: ["dan"],
-  matthew: ["matt"],
-  patrick: ["pat"],
-  christopher: ["chris"],
-  nicholas: ["nick"],
-  benjamin: ["ben"],
-  samuel: ["sam"],
-  thomas: ["tom"],
-  andrew: ["andy"],
-  catherine: ["kate", "cathy"],
-  katherine: ["kate"],
-  elizabeth: ["liz", "libby"],
-  jennifer: ["jenny"],
-  susan: ["sue"],
-  deborah: ["deb"],
-  patricia: ["trish"],
-  rebecca: ["bec"],
-  penelope: ["penny"],
-};
-const firstNameForms = (n: string) => [n.toLowerCase(), ...(NICKNAMES[n.toLowerCase()] ?? [])];
 
 /** Link returns to They Vote For You people. */
 function personMatcher(db: Database.Database) {

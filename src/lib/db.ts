@@ -472,6 +472,47 @@ CREATE TABLE IF NOT EXISTS presiding_terms (
   end_date   TEXT,
   PRIMARY KEY (person_id, house, start_date)
 );
+
+-- Work expenses from IPEA's quarterly extracts on data.gov.au (see scripts/ingest-expenses.ts).
+-- Each published quarter, with its dataset page.
+CREATE TABLE IF NOT EXISTS expense_periods (
+  period       TEXT PRIMARY KEY,          -- '2026Q03'
+  start_date   TEXT NOT NULL,
+  end_date     TEXT NOT NULL,
+  dataset_url  TEXT NOT NULL
+);
+-- One person's office as IPEA records it (an office code can be reused, so the name is part of the key).
+CREATE TABLE IF NOT EXISTS expense_claimants (
+  id           INTEGER PRIMARY KEY,
+  key          TEXT NOT NULL UNIQUE,      -- office code|SURNAME|First name|role
+  office_code  TEXT NOT NULL,
+  full_name    TEXT NOT NULL,
+  role         TEXT NOT NULL,             -- 'Parliamentarian', 'Former Prime Minister', ...
+  electorate   TEXT,
+  state        TEXT,
+  party        TEXT,
+  person_id    INTEGER REFERENCES people(id)
+);
+CREATE INDEX IF NOT EXISTS expense_claimants_person ON expense_claimants(person_id);
+-- What each office claimed, summed by quarter and category.
+CREATE TABLE IF NOT EXISTS expense_totals (
+  claimant_id  INTEGER NOT NULL REFERENCES expense_claimants(id),
+  period       TEXT NOT NULL,
+  category     TEXT NOT NULL,
+  subcategory  TEXT NOT NULL,
+  amount       REAL NOT NULL,
+  items        INTEGER NOT NULL,          -- line items summed
+  PRIMARY KEY (claimant_id, period, category, subcategory)
+);
+CREATE INDEX IF NOT EXISTS expense_totals_period ON expense_totals(period);
+-- Money paid back, by the quarter IPEA reported the repayment (it may relate to an earlier claim).
+CREATE TABLE IF NOT EXISTS expense_repayments (
+  claimant_id  INTEGER NOT NULL REFERENCES expense_claimants(id),
+  period       TEXT NOT NULL,
+  amount       REAL NOT NULL,
+  items        INTEGER NOT NULL,
+  PRIMARY KEY (claimant_id, period)
+);
 `;
 
 let readonlyDb: Database.Database | null = null;

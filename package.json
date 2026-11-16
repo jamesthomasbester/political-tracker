@@ -20,6 +20,7 @@
     "results:vic": "tsx scripts/vic/fetch-live-results.ts",
     "ingest:service": "tsx scripts/ingest-service.ts",
     "ingest:photos": "tsx scripts/ingest-photos.ts",
+    "ingest:expenses": "tsx scripts/ingest-expenses.ts",
     "publish-db": "tsx scripts/publish-db.ts",
     "build:postcodes": "uv run scripts/build_postcodes.py",
     "build:boundaries": "uv run scripts/build_boundaries.py"

@@ -18,6 +18,8 @@ results and candidates, and postcodes. You can refresh parts on their own:
 - `npm run ingest:interests`: registers of interests (a few seconds; the source updates nightly)
 - `npm run ingest:elections`: AEC results, the official candidate list, and `data/candidates.csv`
 - `npm run ingest:donations`: AEC Transparency Register (a few seconds; run after `ingest:elections`)
+- `npm run ingest:expenses`: IPEA expense reports from data.gov.au (about 15 seconds the first time, then
+  only changed quarters are downloaded; sums are cached in `data/cache/ipea/`)
 
 Ingest options:
 
@@ -32,6 +34,7 @@ Ingest options:
 | `/members/[id]` | Attendance, votes against their party, declared interests, last election result, position on every policy, recent votes |
 | `/members/[id]/donations` | Their own candidate and annual returns, plus their party branch's donors, each shown as a separate recipient |
 | `/members/[id]/interests` | Their full register of interests, plus every change notified since |
+| `/members/[id]/expenses` | Work expenses claimed since July 2022 (IPEA), by category and quarter, beside the median for their chamber |
 | `/interests` | Search every parliamentarian's declarations (e.g. "Qantas"), category overview, latest declarations |
 | `/donations` | Who gave and who received the most declared donations each financial year (AEC annual returns); donor-reported gifts by month with the largest in the 90 days before polling day; where each party branch's money came from; candidates' election-return gifts |
 | `/donations/donors/[slug]` | One donor, all years: what recipients declared beside the dated gifts the donor reported itself (never added together) |
@@ -199,6 +202,10 @@ Vote results come from `divisionOutcome()` (`src/lib/division-outcome.ts`), whic
 - Donations: [AEC Transparency Register](https://transparency.aec.gov.au/). This includes candidate
   election returns since 2022 (by-elections too), MPs' own annual returns, and party-branch receipts for the
   latest three financial years. Donor names appear exactly as the AEC publishes them.
+- Parliamentary expenses: [Independent Parliamentary Expenses Authority](https://www.ipea.gov.au/reporting/expenditure),
+  from its quarterly [expenditure data on data.gov.au](https://data.gov.au/data/organization/ipea), CC BY 4.0.
+  Quarters from July 2022 (the current file layout) are loaded, summed by office, category and subcategory.
+  Staff salaries aren't part of the data. Offices are matched to members by name and electorate or state.
 - Postcodes and electorates: Australian Bureau of Statistics, ASGS Edition 3 and Census 2021 Mesh Block
   counts, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

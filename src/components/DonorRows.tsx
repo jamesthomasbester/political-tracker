@@ -6,12 +6,12 @@ export type DonorRow = { key: string; name: React.ReactNode; value: number; note
  * Ranked donors: name (wraps freely), amount and share in aligned columns, and a
  * bar whose length is the amount on one scale (the largest row).
  */
-export function DonorRows({ rows, total, shareLabel = "of total" }: { rows: DonorRow[]; total: number; shareLabel?: string }) {
+export function DonorRows({ rows, total, shareLabel = "of total", label = "Donor" }: { rows: DonorRow[]; total: number; shareLabel?: string; label?: string }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
     <div>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_4.5rem] gap-x-4 border-b border-line pb-2 text-xs font-semibold text-ink-2" aria-hidden>
-        <span>Donor</span>
+        <span>{label}</span>
         <span className="text-right">Amount</span>
         <span className="text-right">Share</span>
       </div>
