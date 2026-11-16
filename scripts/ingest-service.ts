@@ -20,7 +20,10 @@ import { TVFY_ID_OFFSET, applyCorrections, nameIndex, parseOffices, parseTerms, 
 const REPO = "openaustralia/openaustralia-parser";
 
 async function text(url: string): Promise<string> {
-  const res = await fetch(url, { headers: { "User-Agent": "political-tracker" } });
+  // GitHub allows 60 unauthenticated API requests an hour per IP, and CodeBuild's IPs are shared,
+  // so the nightly ingest sends the GITHUB_TOKEN it already has. Raw file downloads don't need it.
+  const token = url.startsWith("https://api.github.com/") ? process.env.GITHUB_TOKEN : undefined;
+  const res = await fetch(url, { headers: { "User-Agent": "political-tracker", ...(token && { Authorization: `Bearer ${token}` }) } });
   if (!res.ok) throw new Error(`GET ${url} failed: ${res.status}`);
   return res.text();
 }
