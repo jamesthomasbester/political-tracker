@@ -167,6 +167,15 @@ The AEC only publishes the official candidate list after nominations close. Unti
 Candidates who are, or were, MPs link to their own voting record. A name only matches when it's in the same
 state, so a namesake elsewhere isn't linked. Other candidates link to their party's average record.
 
+
+## Editing candidate profiles
+
+With `npm run dev` running, open <http://localhost:3000/admin/candidates> to edit a candidate's summary, sources, campaign website and photo. The editor only works through localhost in development, and returns "not found" on the live site.
+
+Saves go to `data/vic/candidates.json` and `public/candidates/`, and update your local database straight away. Commit and push to publish: new photo files deploy with the push, but profile changes appear on the live site after the next nightly ingest (or start `political-tracker-ingest` in CodeBuild by hand).
+
+A summary needs at least one source, and a photo needs a record of the candidate's permission. Keep candidate photos in `public/candidates/`, because the Amplify build deletes anything in `public/photos/` that isn't in S3.
+
 ## Search and sharing
 
 Every public page sets its title, description, canonical address and share preview with `pageMeta()` (`src/lib/seo.ts`), from the same records the page shows. `src/app/sitemap.ts` lists the preferred address of each useful record, rebuilt from the database at every deployment; `www` redirects to the bare domain in `next.config.ts`.

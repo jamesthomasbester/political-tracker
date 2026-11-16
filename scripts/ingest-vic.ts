@@ -45,6 +45,7 @@ export function ingestVic(db: Database.Database) {
     reviewed: boolean;
     listed_by: unknown;
     no_longer_listed?: boolean;
+    photo?: { file: string; credit: string } | null;
   }[];
   const postcodes = csvRecords(fs.readFileSync("data/postcodes-vic.csv", "utf8"));
   const suburbs = csvRecords(fs.readFileSync("data/suburbs-vic.csv", "utf8"));
@@ -116,10 +117,11 @@ export function ingestVic(db: Database.Database) {
     }
 
     const insertCandidate = db.prepare(`
-      INSERT INTO state_candidates (election_id, district, name, party, status, ballot_position, website, bio, sources, reviewed, listed_by, no_longer_listed)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      INSERT INTO state_candidates (election_id, district, name, party, status, ballot_position, website, bio, sources, reviewed, listed_by, no_longer_listed, photo)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const c of candidates) {
-      insertCandidate.run(election.id, c.district, c.name, c.party, c.status, c.ballot_position ?? null, c.website, c.bio, JSON.stringify(c.sources), c.reviewed ? 1 : 0, JSON.stringify(c.listed_by), c.no_longer_listed ? 1 : 0);
+      insertCandidate.run(election.id, c.district, c.name, c.party, c.status, c.ballot_position ?? null, c.website, c.bio, JSON.stringify(c.sources), c.reviewed ? 1 : 0, JSON.stringify(c.listed_by), c.no_longer_listed ? 1 : 0,
+        c.photo ? JSON.stringify({ file: c.photo.file, credit: c.photo.credit }) : null);
     }
 
     db.prepare("DELETE FROM state_results WHERE election_id = ?").run(election.id);

@@ -372,6 +372,7 @@ CREATE TABLE IF NOT EXISTS state_candidates (
   reviewed     INTEGER NOT NULL,
   listed_by    TEXT NOT NULL,             -- JSON {label, url, accessed}
   no_longer_listed INTEGER NOT NULL DEFAULT 0,
+  photo        TEXT,                      -- JSON {file, credit}; only with the candidate's permission
   PRIMARY KEY (election_id, district, name)
 );
 
@@ -502,6 +503,7 @@ export function applySchema(db: Database.Database) {
 /** Columns added after a table was first created (CREATE TABLE IF NOT EXISTS won't add them). */
 function migrate(db: Database.Database) {
   const columns = (table: string) => (db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((c) => c.name);
+  if (!columns("state_candidates").includes("photo")) db.exec("ALTER TABLE state_candidates ADD COLUMN photo TEXT");
   if (!columns("divisions").includes("edited")) db.exec("ALTER TABLE divisions ADD COLUMN edited INTEGER");
   if (!columns("person_policy").includes("category")) db.exec("ALTER TABLE person_policy ADD COLUMN category TEXT");
   if (!columns("votes").includes("party")) db.exec("ALTER TABLE votes ADD COLUMN party TEXT");
