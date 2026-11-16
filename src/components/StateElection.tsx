@@ -2,6 +2,7 @@ import type { KeyDate, StateCandidate, StateContest, StateResult } from "@/lib/s
 import { displayName, formatDate, party, partyAbbr } from "@/lib/format";
 import { firstPreferenceSwing, twoCandidateSwing, type ResultsStatus } from "@/lib/vec-results";
 import { districtUrl, type VotingInfo } from "@/lib/voting";
+import type { CandidateCards, HtvCard } from "@/lib/htv-cards";
 import { partyColor } from "./viz";
 import { Chip, Initials, Kicker } from "./ui";
 
@@ -212,16 +213,21 @@ export function VotingHelp({
   region,
   keyDates,
   voting,
+  htv,
 }: {
   district: string;
   region: string | null;
   keyDates: KeyDate[];
   voting: VotingInfo;
+  /** Registered cards matched to the candidates, in ballot order; omitted before any are fetched. */
+  htv?: { byCandidate: CandidateCards<StateCandidate>[]; others: HtvCard[]; fetched_at: string | null };
 }) {
   const early = keyDates.find((d) => /early voting/i.test(d.label));
   const day = keyDates.find((d) => /election day/i.test(d.label));
   const centres = districtUrl(voting.voting_centres_url, district);
   const cards = districtUrl(voting.how_to_vote_cards_url, district);
+  const cardsLabel = voting.how_to_vote_cards_url?.includes("{slug}") ? `Registered how-to-vote cards for ${district} (VEC)` : "Every registered how-to-vote card (VEC)";
+  const anyCards = !!htv && (htv.others.length > 0 || htv.byCandidate.some((b) => b.cards.length > 0));
   const instructions = [
     { house: "Lower house", text: voting.assembly_instructions },
     { house: "Upper house", text: voting.council_instructions },
@@ -273,12 +279,13 @@ export function VotingHelp({
           <h3 className={h3}>How-to-vote cards</h3>
           <p className="text-ink-2">
             Parties and candidates hand out cards showing the order they suggest. They&apos;re only suggestions: you can number the boxes in
-            any order you choose.{!cards && " The VEC publishes every registered card on its website."}
+            any order you choose.{!cards && !anyCards && " The VEC publishes every registered card on its website."}
+            {anyCards && " The cards registered for this district are listed below."}
           </p>
           {cards && (
             <p className="text-sm">
               <a className="link" href={cards} data-track="outbound" data-track-label="vec-how-to-vote-cards">
-                Registered how-to-vote cards for {district} (VEC)<span aria-hidden> ↗</span>
+                {cardsLabel}<span aria-hidden> ↗</span>
               </a>
             </p>
           )}
@@ -305,11 +312,82 @@ export function VotingHelp({
           </p>
         </div>
       </div>
+      {anyCards && htv && <HtvCardList district={district} htv={htv} />}
       <p className="mt-5 text-xs text-ink-2">
         {instructions.length > 0 ? "Instructions are quoted from the Victorian Electoral Commission" : "Links go to the Victorian Electoral Commission"}
         {voting.checked ? `, checked ${formatDate(voting.checked)}.` : "."}
       </p>
     </section>
+  );
+}
+
+const CARD_TYPES: Record<HtvCard["type"], string> = { Single: "single", Combined: "combined", Multiple: "multiple" };
+
+function CardLinks({ cards, by }: { cards: HtvCard[]; by: string }) {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {cards.map((card) => (
+        <li key={card.number}>
+          <a
+            className="link"
+            href={card.url}
+            data-track="outbound"
+            data-track-label="vec-htv-card"
+            aria-label={`How-to-vote card ${card.number} from ${by}, ${CARD_TYPES[card.type]}, registered ${formatDate(card.registered)} (opens the VEC's copy)`}
+          >
+            Card {card.number}
+            <span className="text-ink-2"> · {CARD_TYPES[card.type]}</span>
+            <span aria-hidden> ↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Every how-to-vote card registered for a district, by candidate in ballot order, then cards from
+ * people and groups who aren't candidates. Links go to the VEC's copies; we don't keep the cards.
+ */
+function HtvCardList({ district, htv }: { district: string; htv: NonNullable<Parameters<typeof VotingHelp>[0]["htv"]> }) {
+  const label = (c: StateCandidate) => (/^independent$/i.test(c.party) ? "Independent" : party(c.party).short);
+  return (
+    <div className="mt-6 border-t border-rule pt-4">
+      <h3 id="htv-cards" className="font-semibold">Registered how-to-vote cards for {district}</h3>
+      <p className="mt-1 max-w-3xl text-sm text-ink-2">
+        Each card is registered with the VEC, which publishes them. Some candidates have several: a combined card also covers nearby districts or the
+        upper house, and a multiple card covers every district a party contests.
+      </p>
+      <ul className="mt-3 divide-y divide-rule" aria-labelledby="htv-cards">
+        {htv.byCandidate.map(({ candidate: c, cards }) => (
+          <li key={c.name} className="grid gap-x-6 gap-y-1 py-2.5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+            <p>
+              <span className="font-semibold">{c.name}</span> <span className="text-sm text-ink-2">{label(c)}</span>
+            </p>
+            {cards.length ? <CardLinks cards={cards} by={c.name} /> : <p className="text-sm text-ink-2">No card registered yet</p>}
+          </li>
+        ))}
+        {htv.others.length > 0 && (
+          <li className="grid gap-x-6 gap-y-1 py-2.5 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+            <p>
+              <span className="font-semibold">Not candidates</span>{" "}
+              <span className="text-sm text-ink-2">Registered by unions, campaign groups and others</span>
+            </p>
+            <ul className="space-y-1 text-sm">
+              {[...new Set(htv.others.map((o) => o.registered_by))].map((by) => (
+                <li key={by}>
+                  <span className="text-ink-2">{by}: </span>
+                  <span className="inline-block">
+                    <CardLinks cards={htv.others.filter((o) => o.registered_by === by)} by={by} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        )}
+      </ul>
+      {htv.fetched_at && <p className="mt-2 text-xs text-ink-2">List from the VEC, checked {fetchedAt(htv.fetched_at)}.</p>}
+    </div>
   );
 }
 

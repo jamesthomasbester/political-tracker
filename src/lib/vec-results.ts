@@ -22,7 +22,7 @@ export type VecDistrictResult = {
   after_preferences: VecRow[];
 };
 
-function decode(s: string): string {
+export function decode(s: string): string {
   return s
     .replace(/<[^>]+>/g, " ")
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))

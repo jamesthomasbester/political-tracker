@@ -98,6 +98,7 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | `candidates.json` | Announced candidates from the Tally Room seat guides, plus our researched profiles; after nominations close, the VEC's official list with ballot positions | Before: `npx tsx scripts/vic/fetch-candidates.ts` (keeps profiles), then `npx tsx scripts/vic/check-links.ts`. After: `npx tsx scripts/vic/import-nominations.ts` (below) |
 | `election.json` | Key dates from the VEC, and the "How to vote" section's links and instructions (`voting`) | Edit by hand (below) |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
+| `how-to-vote-cards.json` | The VEC's list of registered how-to-vote cards for each district: who registered each, its number and type, and a link to the VEC's copy (the cards aren't downloaded) | `npx tsx scripts/vic/fetch-htv-cards.ts` (the VEC updates its list twice a day until 20 November) |
 | `live-results.json` | 2026 results from each VEC district results page, during and after the count (not there before) | `npm run results:vic` (below) |
 
 **Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,
@@ -166,6 +167,15 @@ The AEC only publishes the official candidate list after nominations close. Unti
 
 Candidates who are, or were, MPs link to their own voting record. A name only matches when it's in the same
 state, so a namesake elsewhere isn't linked. Other candidates link to their party's average record.
+
+
+## Editing candidate profiles
+
+With `npm run dev` running, open <http://localhost:3000/admin/candidates> to edit a candidate's summary, sources, campaign website and photo. The editor only works through localhost in development, and returns "not found" on the live site.
+
+Saves go to `data/vic/candidates.json` and `public/candidates/`, and update your local database straight away. Commit and push to publish: new photo files deploy with the push, but profile changes appear on the live site after the next nightly ingest (or start `political-tracker-ingest` in CodeBuild by hand).
+
+A summary needs at least one source, and a photo needs a record of the candidate's permission. Keep candidate photos in `public/candidates/`, because the Amplify build deletes anything in `public/photos/` that isn't in S3.
 
 ## Search and sharing
 
