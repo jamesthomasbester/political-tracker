@@ -205,3 +205,14 @@ export function stateHtvCards(electionId: string, district: string): { cards: Ht
     .all(electionId, district) as (HtvCard & { fetched_at: string })[];
   return { cards: rows.map(({ fetched_at: _, ...c }) => c), fetched_at: rows[0]?.fetched_at ?? null };
 }
+
+export type CardPreferences = { number: number; candidate: string | null; status: "complete" | "first-only"; order: string[] };
+
+/** Reviewed preference orders from one district's how-to-vote cards (empty before any are loaded). */
+export function stateHtvPreferences(electionId: string, district: string): CardPreferences[] {
+  if (!hasTable("state_htv_preferences")) return [];
+  const rows = getDb()
+    .prepare("SELECT number, candidate, status, preferences FROM state_htv_preferences WHERE election_id = ? AND district = ? ORDER BY number")
+    .all(electionId, district) as { number: number; candidate: string | null; status: CardPreferences["status"]; preferences: string }[];
+  return rows.map(({ preferences, ...r }) => ({ ...r, order: JSON.parse(preferences) as string[] }));
+}

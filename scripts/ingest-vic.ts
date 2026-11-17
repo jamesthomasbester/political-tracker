@@ -11,6 +11,7 @@ import { openWritableDb, setMeta } from "../src/lib/db";
 import { csvRecords } from "../src/lib/csv";
 import { isSameMember, parseContact } from "../src/lib/state-contacts";
 import type { HtvCardsFile } from "../src/lib/htv-cards";
+import { isPublishable, type HtvPreferencesFile } from "../src/lib/htv-preferences";
 
 const DIR = "data/vic";
 /** Made by scripts/vic/build-contacts.ts from the Parliament of Victoria's contact list. */
@@ -19,6 +20,8 @@ const CONTACTS = `${DIR}/member-contacts.csv`;
 const LIVE_RESULTS = `${DIR}/live-results.json`;
 /** Made by scripts/vic/fetch-htv-cards.ts while cards are registered. */
 const HTV_CARDS = `${DIR}/how-to-vote-cards.json`;
+/** Made by scripts/vic/extract-htv-preferences.ts and checked in the local editor. */
+const HTV_PREFERENCES = `${DIR}/htv-preferences.json`;
 const J = "vic";
 const read = (f: string) => JSON.parse(fs.readFileSync(`${DIR}/${f}`, "utf8"));
 
@@ -141,6 +144,7 @@ export function ingestVic(db: Database.Database) {
     }
 
     db.prepare("DELETE FROM state_htv_cards WHERE election_id = ?").run(election.id);
+    db.prepare("DELETE FROM state_htv_preferences WHERE election_id = ?").run(election.id);
     const htv = fs.existsSync(HTV_CARDS) ? (JSON.parse(fs.readFileSync(HTV_CARDS, "utf8")) as HtvCardsFile) : null;
     if (htv && htv.election_id === election.id) {
       const insertCard = db.prepare(`
@@ -148,6 +152,18 @@ export function ingestVic(db: Database.Database) {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
       for (const c of htv.cards) insertCard.run(election.id, c.district, c.category, c.registered_by, c.registered, c.number, c.type, c.url, htv.fetched_at);
       console.log(`Victoria: ${htv.cards.length} how-to-vote cards (fetched ${htv.fetched_at})`);
+
+      // Only reviewed orders, and only for cards still registered at the same address.
+      const prefs = fs.existsSync(HTV_PREFERENCES) ? (JSON.parse(fs.readFileSync(HTV_PREFERENCES, "utf8")) as HtvPreferencesFile) : null;
+      if (prefs && prefs.election_id === election.id) {
+        const current = new Set(htv.cards.map((c) => `${c.district}|${c.number}|${c.url}`));
+        const insertPref = db.prepare("INSERT INTO state_htv_preferences (election_id, district, number, candidate, status, preferences) VALUES (?, ?, ?, ?, ?, ?)");
+        const shown = prefs.cards.filter(
+          (p) => isPublishable(p) && current.has(`${p.district}|${p.number}|${p.url}`),
+        );
+        for (const p of shown) insertPref.run(election.id, p.district, p.number, p.candidate, p.status, JSON.stringify(p.order));
+        console.log(`Victoria: ${shown.length} reviewed card preference orders (of ${prefs.cards.length} cards read)`);
+      }
     }
   })();
 
