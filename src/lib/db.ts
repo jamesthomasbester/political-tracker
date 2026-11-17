@@ -402,6 +402,17 @@ CREATE TABLE IF NOT EXISTS state_htv_cards (
   PRIMARY KEY (election_id, district, number)
 );
 
+-- The lower-house order a how-to-vote card recommends: only orders checked against the card are loaded.
+CREATE TABLE IF NOT EXISTS state_htv_preferences (
+  election_id  TEXT NOT NULL REFERENCES state_elections(id),
+  district     TEXT NOT NULL,
+  number       INTEGER NOT NULL,          -- the card's VEC registration number (state_htv_cards.number)
+  candidate    TEXT,                      -- whose card it is, or NULL for a non-candidate's card
+  status       TEXT NOT NULL,             -- 'complete' | 'first-only'
+  preferences  TEXT NOT NULL,             -- JSON array of candidate names, best first
+  PRIMARY KEY (election_id, district, number)
+);
+
 CREATE TABLE IF NOT EXISTS state_postcodes (
   jurisdiction TEXT NOT NULL,
   postcode     TEXT NOT NULL,

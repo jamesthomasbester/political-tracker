@@ -1,8 +1,9 @@
 import { TrackOpen } from "@/components/Telemetry";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { districtContests, getStateElection, listStateElections, resultsStatus, stateCandidates, stateDistrictPostcodes, stateDistricts, stateHtvCards, stateMemberContact, stateMembers, stateResults } from "@/lib/state";
+import { districtContests, getStateElection, listStateElections, resultsStatus, stateCandidates, stateDistrictPostcodes, stateDistricts, stateHtvCards, stateHtvPreferences, stateMemberContact, stateMembers, stateResults } from "@/lib/state";
 import { matchCards } from "@/lib/htv-cards";
+import { HtvPreferences } from "@/components/HtvPreferences";
 import { telHref } from "@/lib/state-contacts";
 import { displayName, formatDate, formatMargin, nameKey, party, partyName, slugify } from "@/lib/format";
 import { Kicker, PageHeader, ReportCorrection, RowList, WithAside } from "@/components/ui";
@@ -85,6 +86,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
   const withProfile = candidates.filter((c) => c.bio).length;
   const listedBy = candidates[0]?.listed_by;
   const htvCards = stateHtvCards(election.id, name);
+  const htvPreferences = stateHtvPreferences(election.id, name);
 
   return (
     <div className="space-y-10">
@@ -176,6 +178,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ elect
                 htv={htvCards.fetched_at ? { ...matchCards(candidates, htvCards.cards), fetched_at: htvCards.fetched_at } : undefined}
               />
             )}
+            <HtvPreferences district={name} prefs={htvPreferences} cards={htvCards.cards} candidates={candidates} />
             {contact && (
               <section aria-labelledby="contact" className="border-t border-ink/80 pt-5">
                 <Kicker>Your state member</Kicker>

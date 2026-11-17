@@ -102,6 +102,7 @@ Everything lives in `data/vic/` (committed) and loads with `npm run ingest:vic`,
 | `election.json` | Key dates from the VEC, and the "How to vote" section's links and instructions (`voting`) | Edit by hand (below) |
 | `../postcodes-vic.csv` | ABS state districts (SED 2025) by 2021 Census population | `npm run build:postcodes` |
 | `how-to-vote-cards.json` | The VEC's list of registered how-to-vote cards for each district: who registered each, its number and type, and a link to the VEC's copy (the cards aren't downloaded) | `npx tsx scripts/vic/fetch-htv-cards.ts` (the VEC updates its list twice a day until 20 November) |
+| `htv-preferences.json` | The lower-house order each card recommends, read from the PDF's text (cards are cached in `data/cache/htv/`, not committed). Only orders marked reviewed in the local editor at `/admin/preferences` are published | `npx tsx scripts/vic/extract-htv-preferences.ts` after fetching the cards (needs poppler's `pdftotext`) |
 | `live-results.json` | 2026 results from each VEC district results page, during and after the count (not there before) | `npm run results:vic` (below) |
 
 **Candidate profiles.** Each one is written in our own words, so nothing is copied from the ABC or others,

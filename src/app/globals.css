@@ -33,6 +33,9 @@
   --bar: #285347;
   --inline: #2f3b40;
   --offline: #8d9088;
+  --pref-high: #b9dfbf;
+  --pref-mid: #f1e6b8;
+  --pref-low: #f2bdb3;
   --marker-a: #182822;
   --marker-b: #182822;
 
@@ -87,6 +90,9 @@
     --bar: #8fc3ae;
     --inline: #d9dcd2;
     --offline: #6f7268;
+    --pref-high: #2e5a38;
+    --pref-mid: #5a5229;
+    --pref-low: #6a3029;
     --marker-a: #ece8dd;
     --marker-b: #ece8dd;
     --band-0: #7a5420;
@@ -123,6 +129,9 @@
   --bar: #8fc3ae;
   --inline: #d9dcd2;
   --offline: #6f7268;
+  --pref-high: #2e5a38;
+  --pref-mid: #5a5229;
+  --pref-low: #6a3029;
   --marker-a: #ece8dd;
   --marker-b: #ece8dd;
   --band-0: #7a5420;
