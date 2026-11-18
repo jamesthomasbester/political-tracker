@@ -18,7 +18,7 @@ import { ElectorateMap } from "@/components/ElectorateMap";
 import { federalCandidacy } from "@/lib/candidacy";
 import { pageMeta } from "@/lib/seo";
 
-/** Left out of the build to stay within Amplify's size limit: each renders on first visit and is then cached until the next build. */
+/** Left out of the build to keep it quick and the image small: each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
 }

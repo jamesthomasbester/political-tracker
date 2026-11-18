@@ -1,0 +1,18 @@
+# Keep the build context small: data/cache alone is several GB of downloads.
+.git
+.next
+.idea
+node_modules
+infra
+tests
+data/cache
+data/abs
+data/contact
+data/publish
+data/*.db-*
+data/*.log
+.env
+.env.*
+*.docx
+victoria-2026-*.csv
+*.tsbuildinfo

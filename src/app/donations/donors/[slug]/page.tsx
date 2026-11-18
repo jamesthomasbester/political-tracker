@@ -8,7 +8,7 @@ import { Callout, PageHeader, ReportCorrection, StatStrip } from "@/components/u
 import { PartyBadge } from "@/components/viz";
 import { clip, pageMeta } from "@/lib/seo";
 
-/** Too many to prerender within Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+/** Too many to prerender without making the build slow and the image large, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
 }
