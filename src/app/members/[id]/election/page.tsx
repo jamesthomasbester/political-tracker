@@ -7,7 +7,7 @@ import { Callout, Card, RowList, StatStrip, WithAside } from "@/components/ui";
 import { ElectionResultCard, finalTwo, marginLabel } from "@/components/ElectionResult";
 import { PartyBadge } from "@/components/viz";
 
-/** At about 1 MB of build output per member these would pass Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+/** At about 1 MB of build output per member these would make the build slow and the image large, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
 }

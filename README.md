@@ -179,11 +179,11 @@ With `npm run dev` running, open <http://localhost:3000/admin/candidates> to edi
 
 Saves go to `data/vic/candidates.json` and `public/candidates/`, and update your local database straight away. Commit and push to publish: new photo files deploy with the push, but profile changes appear on the live site after the next nightly ingest (or start `political-tracker-ingest` in CodeBuild by hand).
 
-A summary needs at least one source, and a photo needs a record of the candidate's permission. Keep candidate photos in `public/candidates/`, because the Amplify build deletes anything in `public/photos/` that isn't in S3.
+A summary needs at least one source, and a photo needs a record of the candidate's permission. Keep candidate photos in `public/candidates/`, because the deploy build deletes anything in `public/photos/` that isn't in S3.
 
 ## Search and sharing
 
-Every public page sets its title, description, canonical address and share preview with `pageMeta()` (`src/lib/seo.ts`), from the same records the page shows. `src/app/sitemap.ts` lists the preferred address of each useful record, rebuilt from the database at every deployment; `www` redirects to the bare domain in `next.config.ts`.
+Every public page sets its title, description, canonical address and share preview with `pageMeta()` (`src/lib/seo.ts`), from the same records the page shows. `src/app/sitemap.ts` lists the preferred address of each useful record, rebuilt from the database at every deployment; `www` redirects to the bare domain in CloudFront (`infra/lib/site-stack.ts`).
 
 Filtered and sorted views point their canonical at the unfiltered page, and open-ended searches (`/?q=`, `/divisions?q=`) are `noindex`. Donors appear in the sitemap only above $100,000 all-time, so private individuals who gave small amounts aren't pushed into search results; their pages still exist.
 

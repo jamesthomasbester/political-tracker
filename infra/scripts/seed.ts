@@ -1,6 +1,6 @@
 /**
  * One-off: upload the local database, ingest cache and photos to the data
- * bucket, so the first nightly run and first Amplify build don't start from
+ * bucket, so the first nightly run and first deploy build don't start from
  * nothing. Run from infra/ after `npm run publish-db` in the project root:
  *
  *   npm run seed -- <DataBucket output>

@@ -9,7 +9,7 @@ import { Callout, Card, Chip, RowList, StatStrip, WithAside } from "@/components
 import { PolicyRecord } from "@/components/PolicyRecord";
 import { Career } from "@/components/Career";
 
-/** At about 1 MB of build output per member these would pass Amplify's size limit, so each renders on first visit and is then cached until the next build. */
+/** At about 1 MB of build output per member these would make the build slow and the image large, so each renders on first visit and is then cached until the next build. */
 export function generateStaticParams() {
   return [];
 }
