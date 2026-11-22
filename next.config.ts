@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     // Lambda's filesystem is read-only, so pages rendered on first visit are kept in memory, not
     // written to disk. CloudFront holds them until the next deployment anyway.
     isrFlushToDisk: false,
+    // `next dev` points out upgrades only when the installed version has a published security advisory.
+    agentUpgrade: "security",
   },
   // The www -> apex redirect happens in CloudFront (infra/lib/site-stack.ts), before the cache.
   // The database is opened at runtime by path, so tracing can't see it; ship it with every server route.
